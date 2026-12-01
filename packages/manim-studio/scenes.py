@@ -203,16 +203,23 @@ class EmotionShowcaseScene(Scene):
             )
         )
 
-        # Animate scene sequence
-        self.play(FadeIn(header, shift=DOWN * 0.2), FadeIn(eq_group, shift=UP * 0.15), run_time=0.65)
-        self.play(Create(axes), Create(curve), run_time=0.7)
-        self.play(FadeIn(tracer_dot), GrowArrow(tangent_vec), run_time=0.4)
+        # Animate scene sequence scaled to target durationSeconds
+        target_dur = max(2.6, float(props.get("durationSeconds") or 3.8))
+        intro_t = 0.65
+        axes_t = 0.7
+        dot_t = 0.4
+        tail_t = 0.25
+        sweep_t = max(0.8, target_dur - (intro_t + axes_t + dot_t + tail_t))
+
+        self.play(FadeIn(header, shift=DOWN * 0.2), FadeIn(eq_group, shift=UP * 0.15), run_time=intro_t)
+        self.play(Create(axes), Create(curve), run_time=axes_t)
+        self.play(FadeIn(tracer_dot), GrowArrow(tangent_vec), run_time=dot_t)
         self.play(
             probe_x.animate.set_value(6.4),
             phase.animate.set_value(2.8),
-            run_time=1.8,
+            run_time=sweep_t,
         )
-        self.wait(0.25)
+        self.wait(tail_t)
 
 
 class EmotionVectorScene(Scene):
@@ -270,8 +277,14 @@ class EmotionVectorScene(Scene):
             font_size=28,
         ).next_to(title, DOWN, buff=0.25)
 
+        target_dur = max(2.4, float(props.get("durationSeconds") or 3.6))
+        intro_t = 0.6
+        arrow_t = 0.5
+        outro_t = 0.3
+        orbit_t = max(1.0, target_dur - (intro_t + arrow_t + outro_t))
+
         self.add(plane, circle)
-        self.play(Write(title), FadeIn(eq), run_time=0.6)
-        self.play(GrowArrow(vec_r), Create(proj_x), run_time=0.5)
-        self.play(theta.animate.set_value(math.tau + 0.35), run_time=2.2)
-        self.play(FadeOut(proj_x), run_time=0.3)
+        self.play(Write(title), FadeIn(eq), run_time=intro_t)
+        self.play(GrowArrow(vec_r), Create(proj_x), run_time=arrow_t)
+        self.play(theta.animate.set_value(math.tau + 0.35), run_time=orbit_t)
+        self.play(FadeOut(proj_x), run_time=outro_t)

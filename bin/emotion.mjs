@@ -733,6 +733,7 @@ async function renderHybrid(opts) {
         props: {
           ...props,
           ...sc,
+          captionText: sc.captionText || sc.text || sc.narration || sc.subtitle || '',
           scenes: [sc],
           durationSeconds: scDur,
         },
@@ -746,7 +747,9 @@ async function renderHybrid(opts) {
         '-i',
         scClip,
         '-vf',
-        `scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2,fps=${fps},format=yuv420p`,
+        `scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2,fps=${fps},tpad=stop_mode=clone:stop_duration=2,format=yuv420p`,
+        '-t',
+        scDur.toFixed(3),
         '-an',
         '-c:v',
         'libx264',
@@ -937,10 +940,10 @@ async function cmdRun(argv) {
   const srtPath = audioReport.outputs.captionsSrt;
   const measuredDuration = Number(audioReport.duration || captions.duration || 4);
 
-  // Align scene start/end timestamps to measured cues (supporting 1:1 or multi-line scenes)
+  // Align scene start/end timestamps to measured cues (continuous timeline up to measuredDuration)
   const builtCues = Array.isArray(captions.cues) ? captions.cues : [];
   let cueCursor = 0;
-  const alignedScenes = Array.isArray(effectiveManifest.scenes)
+  const rawAligned = Array.isArray(effectiveManifest.scenes)
     ? effectiveManifest.scenes.map((sc, idx) => {
         const lineCount = Array.isArray(sc.lines) && sc.lines.length > 0 ? sc.lines.length : 1;
         const slice = builtCues.slice(cueCursor, cueCursor + lineCount);
@@ -960,6 +963,17 @@ async function cmdRun(argv) {
         };
       })
     : [];
+  const alignedScenes = rawAligned.map((sc, idx) => {
+    const start = idx === 0 ? 0 : Number(sc.start ?? 0);
+    const nextStart = rawAligned[idx + 1]?.start;
+    const end = idx === rawAligned.length - 1 ? measuredDuration : Number(nextStart ?? sc.end ?? measuredDuration);
+    return {
+      ...sc,
+      start,
+      end: Math.max(start + 0.5, end),
+      duration: Math.max(0.5, end - start),
+    };
+  });
 
   // Step 2: Render video via selected engine
   console.error(`[emotion run] Step 2/3: Rendering ${measuredDuration.toFixed(2)}s (${ratio} @ ${fps}fps) with "${engine}"...`);
