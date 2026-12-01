@@ -19,7 +19,6 @@ import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {renderDrawnVideo} from './drawn_render.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -807,8 +806,10 @@ async function dispatchRender(opts) {
     case 'manim':
       return await renderWithManim(opts);
     case 'drawn':
-    case 'rive':
+    case 'rive': {
+      const {renderDrawnVideo} = await import('./drawn_render.mjs');
       return await renderDrawnVideo({...opts, engine});
+    }
     case 'hybrid':
       return await renderHybrid(opts);
     default:

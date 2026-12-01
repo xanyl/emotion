@@ -1,8 +1,46 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SKILL_SRC="$SCRIPT_DIR/skills/emotion"
+REPO_URL="${EMOTION_REPO_URL:-https://github.com/xanyl/emotion.git}"
+REPO_BRANCH="${EMOTION_BRANCH:-main}"
+EMOTION_HOME="${EMOTION_HOME:-$HOME/.local/share/emotion}"
+
+SOURCE_PATH="${BASH_SOURCE[0]:-}"
+SCRIPT_DIR=""
+if [ -n "$SOURCE_PATH" ] && [ -f "$SOURCE_PATH" ]; then
+  SCRIPT_DIR="$(cd "$(dirname "$SOURCE_PATH")" && pwd)"
+fi
+
+if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/skills/emotion/SKILL.md" ]; then
+  REPO_ROOT="$SCRIPT_DIR"
+else
+  # Remote curl | bash mode: clone or fast-forward local cache into $EMOTION_HOME
+  if command -v git >/dev/null 2>&1; then
+    if [ -d "$EMOTION_HOME/.git" ]; then
+      git -C "$EMOTION_HOME" fetch --depth 1 origin "$REPO_BRANCH" >/dev/null 2>&1 || true
+      git -C "$EMOTION_HOME" checkout -q "$REPO_BRANCH" >/dev/null 2>&1 || true
+      git -C "$EMOTION_HOME" reset --hard "origin/$REPO_BRANCH" >/dev/null 2>&1 || true
+    else
+      mkdir -p "$(dirname "$EMOTION_HOME")"
+      rm -rf "$EMOTION_HOME"
+      git clone --depth 1 --branch "$REPO_BRANCH" "$REPO_URL" "$EMOTION_HOME"
+    fi
+    REPO_ROOT="$EMOTION_HOME"
+  else
+    TAR_URL="${EMOTION_TARBALL_URL:-https://github.com/xanyl/emotion/archive/refs/heads/$REPO_BRANCH.tar.gz}"
+    TMP_DIR="$(mktemp -d)"
+    trap 'rm -rf "$TMP_DIR"' EXIT
+    curl -fsSL "$TAR_URL" -o "$TMP_DIR/emotion.tar.gz"
+    tar -xzf "$TMP_DIR/emotion.tar.gz" -C "$TMP_DIR"
+    EXTRACTED="$(find "$TMP_DIR" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+    mkdir -p "$(dirname "$EMOTION_HOME")"
+    rm -rf "$EMOTION_HOME"
+    mv "$EXTRACTED" "$EMOTION_HOME"
+    REPO_ROOT="$EMOTION_HOME"
+  fi
+fi
+
+SKILL_SRC="$REPO_ROOT/skills/emotion"
 INSTALLER_JS="$SKILL_SRC/scripts/install.mjs"
 
 if command -v node >/dev/null 2>&1 && [ -f "$INSTALLER_JS" ]; then

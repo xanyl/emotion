@@ -12,6 +12,8 @@ All three sample videos below were generated **100% locally and free** using `no
 - **Audio & QA:** `-16.3 LUFS`, `-1.4 dBTP`, `0` blank/frozen frames — **Visual QA: PASS**
 - **Files:** [manifest.json](01-emotion-rig-lipsync/manifest.json) · [final.mp4](01-emotion-rig-lipsync/out/final.mp4) · [captions.srt](01-emotion-rig-lipsync/out/audio/captions.srt) · [qa-report.json](01-emotion-rig-lipsync/out/qa/qa-report.json)
 
+![Sample 01 Preview](01-emotion-rig-lipsync/preview.gif)
+
 ![Sample 01 Contact Sheet](01-emotion-rig-lipsync/out/qa/contact-sheet.png)
 
 Re-render locally:
@@ -29,6 +31,8 @@ node bin/emotion.mjs run samples/01-emotion-rig-lipsync/manifest.json --out samp
 - **Audio & QA:** `-16.3 LUFS`, `-4.5 dBTP`, `0` blank/frozen frames — **Visual QA: PASS**
 - **Files:** [manifest.json](02-remotion-lottie-motion/manifest.json) · [badge.lottie.json](02-remotion-lottie-motion/badge.lottie.json) · [final.mp4](02-remotion-lottie-motion/out/final.mp4) · [captions.srt](02-remotion-lottie-motion/out/audio/captions.srt) · [qa-report.json](02-remotion-lottie-motion/out/qa/qa-report.json)
 
+![Sample 02 Preview](02-remotion-lottie-motion/preview.gif)
+
 ![Sample 02 Contact Sheet](02-remotion-lottie-motion/out/qa/contact-sheet.png)
 
 Re-render locally:
@@ -45,6 +49,8 @@ node bin/emotion.mjs run samples/02-remotion-lottie-motion/manifest.json --out s
 - **Cast & Emotions:** `sage` (`curious`, `thinking`), `nova` (`excited`, `happy`)
 - **Audio & QA:** `-16.1 LUFS`, `-1.5 dBTP`, `0` blank/frozen frames — **Visual QA: PASS**
 - **Files:** [manifest.json](03-manim-motioncanvas-explainer/manifest.json) · [final.mp4](03-manim-motioncanvas-explainer/out/final.mp4) · [captions.srt](03-manim-motioncanvas-explainer/out/audio/captions.srt) · [qa-report.json](03-manim-motioncanvas-explainer/out/qa/qa-report.json)
+
+![Sample 03 Preview](03-manim-motioncanvas-explainer/preview.gif)
 
 ![Sample 03 Contact Sheet](03-manim-motioncanvas-explainer/out/qa/contact-sheet.png)
 

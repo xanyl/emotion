@@ -1,8 +1,24 @@
 # eMotion — Open-Source AI Animation & Video Studio
 
+[![eMotion CI](https://github.com/xanyl/emotion/actions/workflows/ci.yml/badge.svg)](https://github.com/xanyl/emotion/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release v0.1.0](https://img.shields.io/github/v/release/xanyl/emotion)](https://github.com/xanyl/emotion/releases)
+
 **100% Free & Open-Source** multi-engine AI animation, voiceover, offline lip-sync, procedural sound design, and automated Visual QA pipeline — built for **Codex**, **Muse AI / Muse Code**, **Gemini CLI / Antigravity (`agy`)**, **Claude Code**, **DeepSeek (Ollama R1/V3, OpenCode, Cline/Roo)**, and **`/swarm`** multi-agent workflows.
 
 > **Zero Paid Media APIs:** Only your coding agent drives the pipeline. All voice synthesis (Kokoro-ONNX v1.0, Piper ONNX, macOS `say`, `espeak-ng`), animation engines (Remotion OSS, Motion Canvas, Manim CE, Lottie, Rive/Open State Machine, Node Canvas2D/SVG), Foley/music synthesis, and Visual QA run locally and free under open-source licenses.
+
+---
+
+## Showcase Samples (100% Free & Offline Rendered)
+
+| 1. Drawn Rig & Multi-Speaker Lip-Sync (`16:9`) | 2. Native Portrait Remotion + Lottie + Rive (`9:16`) | 3. Hybrid Motion Canvas + Manim CE (`16:9`) |
+| :---: | :---: | :---: |
+| ![Sample 01 Preview](samples/01-emotion-rig-lipsync/preview.gif) | ![Sample 02 Preview](samples/02-remotion-lottie-motion/preview.gif) | ![Sample 03 Preview](samples/03-manim-motioncanvas-explainer/preview.gif) |
+| Kokoro `nova`/`atlas`/`spark` · `CharacterRig2D` · Line Boil · `-16.3 LUFS` | Remotion v4 · `@remotion/lottie` · `OpenStateMachine` · `-16.3 LUFS` | Motion Canvas v3 + Manim CE v0.22 · `sage`/`nova` · `-16.1 LUFS` |
+| [Watch MP4](samples/01-emotion-rig-lipsync/out/final.mp4) · [QA Sheet](samples/01-emotion-rig-lipsync/out/qa/contact-sheet.png) | [Watch MP4](samples/02-remotion-lottie-motion/out/final.mp4) · [QA Sheet](samples/02-remotion-lottie-motion/out/qa/contact-sheet.png) | [Watch MP4](samples/03-manim-motioncanvas-explainer/out/final.mp4) · [QA Sheet](samples/03-manim-motioncanvas-explainer/out/qa/contact-sheet.png) |
+
+See [`samples/README.md`](samples/README.md) or download standalone assets from the [v0.1.0 Release](https://github.com/xanyl/emotion/releases/tag/v0.1.0).
 
 ---
 
@@ -10,7 +26,15 @@
 
 ### 1. Install the `emotion` Agent Skill
 
-Install globally across **Codex**, **Muse AI / Muse Code**, **Gemini CLI**, **Antigravity (`agy`)**, **Claude Code**, and **DeepSeek** in one command:
+One-line remote install across **Codex**, **Muse AI / Muse Code**, **Gemini CLI**, **Antigravity (`agy`)**, **Claude Code**, and **DeepSeek** (no manual clone required):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/xanyl/emotion/main/install.sh | bash
+# or via npx:
+npx --yes -p github:xanyl/emotion emotion-skill --all
+```
+
+Or from a local clone:
 
 ```bash
 ./install.sh

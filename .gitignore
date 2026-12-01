@@ -10,6 +10,7 @@ tmp/
 *.log
 *.wav.tmp
 !samples/**/*.mp4
+!samples/**/*.gif
 !samples/**/*.png
 !samples/**/*.srt
 !samples/**/*.json

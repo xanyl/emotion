@@ -1,0 +1,77 @@
+name: eMotion CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-smoke:
+    name: Core, Audio, Skill & Visual QA Smoke
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install Node package dependencies
+        run: |
+          npm install --prefix packages/core --no-audit --no-fund
+          npm install --prefix packages/qa --no-audit --no-fund
+
+      - name: Run Core & Visual QA tests
+        run: npm test
+
+      - name: Run Audio, Lip-Sync & Sound Design tests
+        run: uv run --python 3.12 --with numpy --with scipy --with pytest pytest packages/audio/tests/
+
+      - name: Validate Skill Installer & DeepSeek Helper
+        run: |
+          node skills/emotion/scripts/install.mjs --dry-run
+          HOME="$RUNNER_TEMP/emotion-ci-home" node skills/emotion/scripts/install.mjs --all --project "$RUNNER_TEMP/emotion-ci-proj"
+          HOME="$RUNNER_TEMP/emotion-ci-home" node skills/emotion/scripts/install.mjs --all --project "$RUNNER_TEMP/emotion-ci-proj" --verify
+          python3 skills/emotion/deepseek/manifest_from_deepseek.py --prompt "Explain spring physics" --dry-run
+
+      - name: Run End-to-End Drawn Video + Visual QA Smoke Pipeline
+        run: |
+          cat > "$RUNNER_TEMP/ci-manifest.json" << 'EOF'
+          {
+            "title": "CI Smoke Test",
+            "engine": "drawn",
+            "ratio": "16:9",
+            "fps": 24,
+            "character": "nova",
+            "speaker": "nova",
+            "emotion": "excited",
+            "musicMood": "upbeat_pulse",
+            "scenes": [
+              {
+                "id": "s1",
+                "title": "Zero Paid APIs",
+                "subtitle": "CI Automated Render & Visual QA",
+                "speaker": "nova",
+                "emotion": "excited",
+                "text": "eMotion renders free offline videos!",
+                "sfx": [{ "name": "pop", "time": 0.05, "intensity": 0.7 }]
+              }
+            ]
+          }
+          EOF
+          node bin/emotion.mjs run "$RUNNER_TEMP/ci-manifest.json" --out "$RUNNER_TEMP/ci-out" --backend synthetic
+          test -f "$RUNNER_TEMP/ci-out/final.mp4"
+          test -f "$RUNNER_TEMP/ci-out/qa/contact-sheet.png"
+          node -e 'const r = require(process.argv[1]); if (!r.passed) process.exit(1); console.log("CI Visual QA passed:", r.audio.integratedLufs, "LUFS");' "$RUNNER_TEMP/ci-out/qa/qa-report.json"
