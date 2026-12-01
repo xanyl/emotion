@@ -1,0 +1,23 @@
+{
+  "name": "emotion-video-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "100% free & open-source AI video & animation creation studio skill for Codex, Muse AI, and /swarm",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "bin": {
+    "emotion": "./bin/emotion.mjs",
+    "emotion-skill": "./skills/emotion/scripts/install.mjs"
+  },
+  "scripts": {
+    "doctor": "node bin/emotion.mjs doctor",
+    "install-skill": "node skills/emotion/scripts/install.mjs --all",
+    "test": "node --test packages/core/tests/*.test.mjs packages/qa/tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
