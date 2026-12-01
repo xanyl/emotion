@@ -1,0 +1,45 @@
+# 06 — Procedural Sound Design & Mastering (`packages/audio/sound_design.py`)
+
+Build rich, story-synced audio mixes 100% offline using NumPy/SciPy synthesis and FFmpeg mastering — zero paid SFX libraries, zero paid music subscriptions.
+
+## Procedural Foley & SFX Library (`packages/audio/sound_design.py`)
+
+Trigger named synthesized sound effects at exact visual action timestamps (e.g., pop-ins, diagram draws, character jumps, transitions):
+
+| SFX Name | Sonic Character | Ideal Visual Cue |
+| :--- | :--- | :--- |
+| `whoosh` | Bandpass filtered noise sweep | Camera pan, fast slide-in, transition |
+| `pop` | Short pitch-drop sine/triangle | UI badge, speech bubble, character blink/appear |
+| `tap` | Crisp transient click | Button press, pointer landing, step tick |
+| `chalk` | High-passed granular friction burst | Hand-drawn stroke reveal, chalkboard diagram |
+| `paper` | Rustling dual-band noise envelope | Card flip, sketch page turn |
+| `footstep` | Low-mid damped thump + scuff | Character walk cycle contact frame |
+| `sparkle` | Harmonic FM/bell arpeggio shimmer | Insight moment, equation solved, highlight |
+| `thud` | Sub-bass sine sweep + transient | Heavy drop, squash impact frame |
+| `bell` | Clear inharmonic partial chime | Notification, milestone, countdown hit |
+| `chime` | Warm harmonic chord ring | Scene completion, positive emotional beat |
+
+## Mood-Aware Procedural Music Beds & Multi-Speaker Dialogue
+
+Generate continuous loopable backing beds matched to script emotion tags (`excited`, `warm`, `curious`, `sad`, `angry`, `dramatic`, `surprised`, `skeptical`, `whisper`) and scene BPM:
+- `ambient_pad` — warm evolving harmonic pad (calm explainers, technical narratives, `warm`/`sad`)
+- `curious_pluck` — rhythmic plucked synth motifs (discovery, science/math puzzles, `curious`/`skeptical`)
+- `upbeat_pulse` — energetic rhythmic pulse (fast Shorts/Reels hooks, `excited`/`surprised`)
+- `calm_chords` — gentle felt-like chord progression (storytelling, reflective endings)
+
+Multi-speaker dialogue lines (voiced via Kokoro-ONNX v1.0 or Piper ONNX after `emotion setup-voices`) are stitched cleanly with natural conversational pauses before mixing under the bed.
+
+## Auto-Ducking & Broadcast Mastering
+
+1. **Auto-Ducking Mixer:** Compute speech activity envelope from the narration track and smoothly attenuate the music bed by `~10–14 dB` during spoken phrases, releasing cleanly during pauses.
+2. **FFmpeg `loudnorm` Mastering:** Normalize final mix (`mix.wav`) to **`-16.0 LUFS`** integrated loudness and **`-1.5 dBTP`** true peak ceiling (preventing AAC/MP4 clipping).
+3. **Verification:** Measure final audio with `ffmpeg -af ebur128` (also checked automatically by `packages/qa/src/visual_qa.mjs`).
+
+## CLI Commands (`packages/audio/cli.py`)
+
+```bash
+uv run --python 3.12 python -m packages.audio.cli sfx --name whoosh --out out/whoosh.wav
+uv run --python 3.12 python -m packages.audio.cli music --mood curious_pluck --duration 12 --out out/bed.wav
+uv run --python 3.12 python -m packages.audio.cli master --in out/raw_mix.wav --out out/mix.wav --lufs -16 --tp -1.5
+uv run --python 3.12 python -m packages.audio.cli measure --in out/mix.wav
+```

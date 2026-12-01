@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "1.0",
+  "name": "emotion",
+  "display_name": "eMotion Video Studio (DeepSeek Tool & Manifest Schema)",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "100% free & open-source AI video creation schema for DeepSeek R1/V3/Chat, local Ollama (deepseek-r1 / deepseek-coder), Cline, OpenCode, and Roo Code.",
+  "endpoints": {
+    "ollama_default": "http://localhost:11434/v1",
+    "deepseek_api": "https://api.deepseek.com/v1"
+  },
+  "recommended_models": {
+    "ollama": ["deepseek-r1", "deepseek-r1:14b", "deepseek-coder-v2"],
+    "api": ["deepseek-chat", "deepseek-reasoner"]
+  },
+  "tool_definitions": [
+    {
+      "type": "function",
+      "function": {
+        "name": "emotion_build_manifest",
+        "description": "Generate a validated eMotion Video Studio manifest.json for zero-touch local open-source video production.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["title", "ratio", "fps", "engine", "music", "scenes"],
+          "properties": {
+            "title": { "type": "string", "minLength": 1 },
+            "subtitle": { "type": "string" },
+            "ratio": { "type": "string", "enum": ["16:9", "9:16"] },
+            "fps": { "type": "integer", "enum": [24, 30, 60] },
+            "engine": {
+              "type": "string",
+              "enum": ["drawn", "remotion", "motion-canvas", "manim", "rive", "hybrid"]
+            },
+            "speaker": {
+              "type": "string",
+              "enum": ["nova", "atlas", "narrator", "sage", "spark"]
+            },
+            "emotion": {
+              "type": "string",
+              "enum": [
+                "neutral",
+                "happy",
+                "excited",
+                "warm",
+                "curious",
+                "sad",
+                "angry",
+                "dramatic",
+                "surprised",
+                "skeptical",
+                "whisper",
+                "thinking",
+                "worried"
+              ]
+            },
+            "music": {
+              "type": "object",
+              "required": ["mood", "bpm"],
+              "properties": {
+                "mood": {
+                  "type": "string",
+                  "enum": ["auto", "ambient_pad", "curious_pluck", "upbeat_pulse", "calm_chords"]
+                },
+                "bpm": { "type": "number", "minimum": 60, "maximum": 180 },
+                "gainDb": { "type": "number", "default": -14 },
+                "duckDb": { "type": "number", "default": -10 }
+              }
+            },
+            "targetLufs": { "type": "number", "default": -16.0 },
+            "targetTp": { "type": "number", "default": -1.5 },
+            "scenes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "title", "engine", "character", "speaker", "emotion", "text"],
+                "properties": {
+                  "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+                  "title": { "type": "string" },
+                  "engine": {
+                    "type": "string",
+                    "enum": ["drawn", "remotion", "motion-canvas", "manim", "rive", "hybrid"]
+                  },
+                  "character": { "type": "string", "enum": ["nova", "chalk", "bit"] },
+                  "speaker": {
+                    "type": "string",
+                    "enum": ["nova", "atlas", "narrator", "sage", "spark"]
+                  },
+                  "emotion": {
+                    "type": "string",
+                    "enum": [
+                      "neutral",
+                      "happy",
+                      "excited",
+                      "warm",
+                      "curious",
+                      "sad",
+                      "angry",
+                      "dramatic",
+                      "surprised",
+                      "skeptical",
+                      "whisper",
+                      "thinking",
+                      "worried"
+                    ]
+                  },
+                  "text": { "type": "string", "minLength": 1 },
+                  "pauseAfter": { "type": "number", "minimum": 0, "maximum": 3 },
+                  "sfx": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["name", "time"],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "enum": [
+                            "whoosh",
+                            "pop",
+                            "tap",
+                            "chalk",
+                            "paper",
+                            "footstep",
+                            "sparkle",
+                            "thud",
+                            "bell",
+                            "chime"
+                          ]
+                        },
+                        "time": { "type": "number", "minimum": 0 },
+                        "intensity": { "type": "number", "minimum": 0.1, "maximum": 1.2 }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "cli_pipeline": {
+    "setup_voices": "node bin/emotion.mjs setup-voices",
+    "generate_manifest": "python3 skills/emotion/deepseek/manifest_from_deepseek.py --prompt \"...\" --out project/manifest.json",
+    "zero_touch_run": "node bin/emotion.mjs run project/manifest.json --out project/final.mp4",
+    "visual_qa": "node packages/qa/src/visual_qa.mjs --video project/final.mp4 --out-dir project/qa"
+  }
+}

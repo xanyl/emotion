@@ -1,0 +1,27 @@
+{
+  "name": "@emotion/remotion-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Free open-source Remotion video rendering engine for eMotion Video Studio",
+  "license": "MIT",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts EmotionMain /tmp/remotion-smoke/still.png",
+    "render:16x9": "remotion render src/index.ts EmotionLandscape out/landscape.mp4",
+    "render:9x16": "remotion render src/index.ts EmotionPortrait out/portrait.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/lottie": "^4.0.548",
+    "@rive-app/canvas": "^2.55.1",
+    "lottie-web": "^5.12.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.7.2"
+  }
+}

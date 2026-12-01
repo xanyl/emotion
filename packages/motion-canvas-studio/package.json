@@ -1,0 +1,22 @@
+{
+  "name": "@emotion/motion-canvas-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Free open-source Motion Canvas 2D headless rendering engine for eMotion Video Studio",
+  "license": "MIT",
+  "scripts": {
+    "render": "node render.mjs",
+    "smoke": "node render.mjs --out /tmp/mc-smoke.mp4 --duration 2"
+  },
+  "dependencies": {
+    "@motion-canvas/2d": "^3.17.2",
+    "@motion-canvas/core": "^3.17.2",
+    "@motion-canvas/vite-plugin": "^3.17.2",
+    "playwright-core": "^1.50.0",
+    "vite": "^5.4.14"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

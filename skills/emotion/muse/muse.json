@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "emotion",
+  "display_name": "eMotion Video Studio",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "100% free & open-source multi-engine AI animation and video creation skill for Muse Code, Meta Muse AI, Codex, and /swarm.",
+  "entrypoint": "../SKILL.md",
+  "prompt_bundle": "./MUSE_SKILL_PROMPT.md",
+  "compat": {
+    "codex_import": "muse skills import --from codex",
+    "global_paths": [
+      "~/.config/muse/skills/emotion",
+      "~/.agents/skills/emotion",
+      "~/.gemini/skills/emotion",
+      "~/.gemini/config/skills/emotion"
+    ],
+    "project_paths": [
+      ".agents/skills/emotion"
+    ]
+  },
+  "automation": {
+    "setup_voices": "node bin/emotion.mjs setup-voices",
+    "zero_touch_run": "node bin/emotion.mjs run <manifest.json> --out <output.mp4>",
+    "swarm_plan": "node bin/emotion.mjs swarm-plan --manifest <manifest.json>"
+  },
+  "policy": {
+    "zero_paid_apis": true,
+    "audio_first_lipsync": true,
+    "visual_qa_gate": true
+  },
+  "engines": [
+    "drawn",
+    "remotion",
+    "motion-canvas",
+    "manim",
+    "rive",
+    "hybrid"
+  ],
+  "capabilities": [
+    "remotion-agent-skills",
+    "motion-and-easing",
+    "character-rigging",
+    "svg-lottie-animation",
+    "camera-and-composition",
+    "sound-design",
+    "offline-lip-sync",
+    "drawn-animation-workflow",
+    "visual-qa",
+    "motion-canvas",
+    "manim",
+    "rive",
+    "swarm-workflow"
+  ],
+  "references_dir": "../references",
+  "installer": "../scripts/install.mjs"
+}

@@ -1,0 +1,8 @@
+interface:
+  display_name: "eMotion Video Studio"
+  short_description: "Free open-source AI animation, lip-sync, and video studio"
+  brand_color: "#6366F1"
+  default_prompt: "Use $emotion to plan, voice with offline TTS and lip-sync, animate in Remotion/Motion Canvas/Manim/Canvas2D, mix procedural sound, and verify the final MP4 with Visual QA."
+
+policy:
+  allow_implicit_invocation: true

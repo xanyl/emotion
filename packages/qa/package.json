@@ -1,0 +1,24 @@
+{
+  "name": "@emotion/qa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Automated + agent-in-the-loop Visual QA & Verification for eMotion Video Studio",
+  "license": "MIT",
+  "bin": {
+    "emotion-qa": "./src/visual_qa.mjs"
+  },
+  "exports": {
+    ".": "./src/visual_qa.mjs"
+  },
+  "scripts": {
+    "qa": "node src/visual_qa.mjs",
+    "test": "node --test tests/qa.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
