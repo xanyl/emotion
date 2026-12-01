@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+build/
+tmp/
+.emotion-cache/
+*.log
+*.wav.tmp
+!samples/**/*.mp4
+!samples/**/*.png
+!samples/**/*.srt
+!samples/**/*.json
