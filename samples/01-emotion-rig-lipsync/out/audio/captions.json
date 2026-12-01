@@ -1,0 +1,41 @@
+{
+  "duration": 15.914,
+  "fps": 30,
+  "cues": [
+    {
+      "start": 0.08,
+      "end": 2.988,
+      "text": "Wait, why do drawn rigs feel so alive on screen?",
+      "emotion": "curious",
+      "speaker": "nova"
+    },
+    {
+      "start": 3.31,
+      "end": 6.339,
+      "text": "Hold on, can squash and stretch sell real mass?",
+      "emotion": "skeptical",
+      "speaker": "atlas"
+    },
+    {
+      "start": 6.66,
+      "end": 9.355,
+      "text": "Whoa! Keep volume constant, and every jump pops!",
+      "emotion": "surprised",
+      "speaker": "spark"
+    },
+    {
+      "start": 9.68,
+      "end": 12.46,
+      "text": "Now add expressive brows, lip-sync, and energy!",
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "start": 12.78,
+      "end": 15.774,
+      "text": "That timing gives every drawn frame real soul.",
+      "emotion": "warm",
+      "speaker": "atlas"
+    }
+  ]
+}

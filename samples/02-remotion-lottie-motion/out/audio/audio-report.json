@@ -1,0 +1,128 @@
+{
+  "duration": 14.545333,
+  "fps": 30,
+  "sampleRate": 24000,
+  "frameCount": 437,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.08,
+      "end": 2.3697,
+      "duration": 2.2897,
+      "text": "eMotion makes free Remotion and Lottie!",
+      "emotion": "excited",
+      "speaker": "spark",
+      "voice": "bf_emma:0.75,af_heart:0.25",
+      "backend": "kokoro"
+    },
+    {
+      "index": 1,
+      "start": 2.6697,
+      "end": 7.5193,
+      "duration": 4.8497,
+      "text": "Runs free in Codex, Muse AI, Gemini,\nClaude, and DeepSeek!",
+      "emotion": "warm",
+      "speaker": "narrator",
+      "voice": "af_bella:0.60,af_nicole:0.40",
+      "backend": "kokoro"
+    },
+    {
+      "index": 2,
+      "start": 7.8193,
+      "end": 10.3223,
+      "duration": 2.503,
+      "text": "Real human voices and exact lip-sync?",
+      "emotion": "curious",
+      "speaker": "spark",
+      "voice": "bf_emma:0.75,af_heart:0.25",
+      "backend": "kokoro"
+    },
+    {
+      "index": 3,
+      "start": 10.6223,
+      "end": 14.4053,
+      "duration": 3.783,
+      "text": "Crisp 9 by 16 reels, verified by QA!",
+      "emotion": "happy",
+      "speaker": "narrator",
+      "voice": "af_bella:0.60,af_nicole:0.40",
+      "backend": "kokoro"
+    }
+  ],
+  "music": {
+    "duration": 14.5453,
+    "bpm": 118.0,
+    "beat_interval": 0.5085,
+    "beat_times": [
+      0.0,
+      0.5085,
+      1.0169,
+      1.5254,
+      2.0339,
+      2.5424,
+      3.0508,
+      3.5593,
+      4.0678,
+      4.5763,
+      5.0847,
+      5.5932,
+      6.1017,
+      6.6102,
+      7.1186,
+      7.6271,
+      8.1356,
+      8.6441,
+      9.1525,
+      9.661,
+      10.1695,
+      10.678,
+      11.1864,
+      11.6949,
+      12.2034,
+      12.7119,
+      13.2203,
+      13.7288,
+      14.2373
+    ],
+    "bar_times": [
+      0.0,
+      0.08,
+      2.6697,
+      7.8193,
+      10.6223
+    ]
+  },
+  "sfxCount": 7,
+  "mastering": {
+    "output_path": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/audio/mix.wav",
+    "target_i": -16.0,
+    "target_tp": -1.5,
+    "loudnorm_stats": {
+      "input_i": "-19.60",
+      "input_tp": "-0.93",
+      "input_lra": "5.40",
+      "input_thresh": "-30.15",
+      "output_i": "-16.30",
+      "output_tp": "-1.50",
+      "output_lra": "4.50",
+      "output_thresh": "-26.77",
+      "normalization_type": "dynamic",
+      "target_offset": "0.30"
+    },
+    "ebur128": {
+      "integrated_lufs": -16.2,
+      "threshold_lufs": -26.7,
+      "lra_lu": 4.9,
+      "true_peak_dbtp": -1.5,
+      "passes_true_peak": true
+    }
+  },
+  "outputs": {
+    "narration": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/audio/narration.wav",
+    "mix": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/audio/mix.wav",
+    "visemes": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/audio/visemes.json",
+    "captionsJson": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/audio/captions.json",
+    "captionsSrt": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/audio/captions.srt",
+    "captionsVtt": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/audio/captions.vtt"
+  }
+}

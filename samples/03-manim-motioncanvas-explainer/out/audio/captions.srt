@@ -1,0 +1,18 @@
+1
+00:00:00,080 --> 00:00:02,583
+How does a damped spring settle cleanly?
+
+2
+00:00:02,883 --> 00:00:05,429
+Decay shapes the wave; tangents show
+speed!
+
+3
+00:00:05,729 --> 00:00:09,298
+A rotating vector projects pure sine
+waves.
+
+4
+00:00:09,598 --> 00:00:13,275
+Motion Canvas and Manim run 100% open
+source!

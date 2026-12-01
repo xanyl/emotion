@@ -258,6 +258,23 @@ def _download_file(url: str, dst: Path, *, timeout: float = 120.0) -> Path:
     return dst
 
 
+def _kokoro_search_dirs(cache_dir: str | Path | None = None) -> list[Path]:
+    """Return candidate directories for cached Kokoro ONNX & voices files."""
+    base = get_voices_cache_dir(cache_dir)
+    dirs = [
+        base / "kokoro",
+        base,
+        Path.home() / ".cache" / "kokoro",
+        Path.home() / ".local" / "share" / "kokoro",
+        Path.cwd() / ".emotion-cache" / "kokoro",
+    ]
+    seen: list[Path] = []
+    for d in dirs:
+        if d not in seen:
+            seen.append(d)
+    return seen
+
+
 def ensure_kokoro_models(
     cache_dir: str | Path | None = None,
     *,
@@ -271,16 +288,18 @@ def ensure_kokoro_models(
         if mp.is_file() and vp.is_file():
             return mp, vp
 
-    root = get_voices_cache_dir(cache_dir) / "kokoro"
-    model_path = root / "kokoro-v1.0.onnx"
-    voices_path = root / "voices-v1.0.bin"
-
-    if model_path.is_file() and voices_path.is_file():
-        return model_path, voices_path
+    for folder in _kokoro_search_dirs(cache_dir):
+        mp = folder / "kokoro-v1.0.onnx"
+        vp = folder / "voices-v1.0.bin"
+        if mp.is_file() and vp.is_file():
+            return mp, vp
 
     if not auto_fetch:
         return None
 
+    root = get_voices_cache_dir(cache_dir) / "kokoro"
+    model_path = root / "kokoro-v1.0.onnx"
+    voices_path = root / "voices-v1.0.bin"
     _download_file(KOKORO_MODEL_URLS["kokoro-v1.0.onnx"], model_path, timeout=300.0)
     _download_file(KOKORO_MODEL_URLS["voices-v1.0.bin"], voices_path, timeout=180.0)
     return model_path, voices_path

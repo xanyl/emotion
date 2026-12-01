@@ -1,0 +1,99 @@
+{
+  "title": "Why Emotion & Squash-and-Stretch Feel Alive",
+  "subtitle": "Multi-Speaker Kokoro Voices · 2-Bone IK Rig · Line Boil · Preston Blair Lip-Sync",
+  "engine": "drawn",
+  "ratio": "16:9",
+  "fps": 30,
+  "character": "nova",
+  "speaker": "nova",
+  "emotion": "curious",
+  "backend": "kokoro",
+  "cueGap": 0.32,
+  "musicMood": "curious_pluck",
+  "music": {
+    "mood": "curious_pluck",
+    "bpm": 114,
+    "gainDb": -14,
+    "duckDb": -10
+  },
+  "targetLufs": -16.0,
+  "targetTp": -1.5,
+  "scenes": [
+    {
+      "id": "beat-1-curious",
+      "start": 0.08,
+      "duration": 3.23,
+      "title": "Why Do Rigs Feel Alive?",
+      "subtitle": "Nova · 2-Bone IK + Hand-Drawn Line Boil",
+      "speaker": "nova",
+      "character": "nova",
+      "emotion": "curious",
+      "engine": "drawn",
+      "text": "Wait, why do drawn rigs feel so alive on screen?",
+      "sfx": [
+        { "name": "whoosh", "time": 0.0, "intensity": 0.72 }
+      ]
+    },
+    {
+      "id": "beat-2-skeptical",
+      "start": 3.31,
+      "duration": 3.35,
+      "title": "Can Squash Sell Weight?",
+      "subtitle": "Atlas (Chalk) · Skeptical Brow & Gaze",
+      "speaker": "atlas",
+      "character": "chalk",
+      "emotion": "skeptical",
+      "engine": "drawn",
+      "text": "Hold on, can squash and stretch sell real mass?",
+      "sfx": [
+        { "name": "chalk", "time": 0.08, "intensity": 0.78 }
+      ]
+    },
+    {
+      "id": "beat-3-surprised",
+      "start": 6.66,
+      "duration": 3.02,
+      "title": "Conserve Volume Always!",
+      "subtitle": "Spark (Bit) · Volume-Preserving Squash",
+      "speaker": "spark",
+      "character": "bit",
+      "emotion": "surprised",
+      "engine": "drawn",
+      "text": "Whoa! Keep volume constant, and every jump pops!",
+      "sfx": [
+        { "name": "pop", "time": 0.04, "intensity": 0.85 }
+      ]
+    },
+    {
+      "id": "beat-4-excited",
+      "start": 9.68,
+      "duration": 3.10,
+      "title": "Emotion Drives Motion!",
+      "subtitle": "Nova · Preston Blair Lip-Sync Visemes",
+      "speaker": "nova",
+      "character": "nova",
+      "emotion": "excited",
+      "engine": "drawn",
+      "text": "Now add expressive brows, lip-sync, and energy!",
+      "sfx": [
+        { "name": "sparkle", "time": 0.12, "intensity": 0.82 }
+      ]
+    },
+    {
+      "id": "beat-5-warm",
+      "start": 12.78,
+      "duration": 3.15,
+      "title": "Heart In Every Frame",
+      "subtitle": "Atlas (Chalk) · Drawn On Twos & Threes",
+      "speaker": "atlas",
+      "character": "chalk",
+      "emotion": "warm",
+      "engine": "drawn",
+      "text": "That timing gives every drawn frame real soul.",
+      "sfx": [
+        { "name": "chalk", "time": 0.08, "intensity": 0.68 },
+        { "name": "pop", "time": 1.85, "intensity": 0.62 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1332 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-01T17:29:55.033Z",
+  "passed": true,
+  "videoPath": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/final.mp4",
+  "captionsPath": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/audio/captions.json",
+  "outDir": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/qa",
+  "artifacts": {
+    "contactSheet": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/qa/contact-sheet.png",
+    "reportJson": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/qa/qa-report.json",
+    "summaryMd": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/qa/qa-summary.md"
+  },
+  "contactSheet": {
+    "outPath": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/qa/contact-sheet.png",
+    "width": 1876,
+    "height": 1396,
+    "tileCount": 16
+  },
+  "media": {
+    "formatName": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration": 15.774,
+    "sizeBytes": 2083409,
+    "bitrate": 1056629,
+    "video": {
+      "present": true,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "fps": 30,
+      "frameCount": 473,
+      "frameCountSource": "header",
+      "pixFmt": "yuv420p",
+      "duration": 15.766667
+    },
+    "audio": {
+      "present": true,
+      "codec": "aac",
+      "sampleRate": 24000,
+      "channels": 1,
+      "channelLayout": "mono",
+      "duration": 15.744,
+      "bitrate": 129655
+    }
+  },
+  "audio": {
+    "hasAudio": true,
+    "integratedLufs": -16.3,
+    "loudnessRangeLu": 2.7,
+    "truePeakDbfs": -1.4,
+    "noClipping": true,
+    "voiceAudible": true,
+    "withinMasteringTarget": true
+  },
+  "visual": {
+    "sampledFrameCount": 32,
+    "sampleIntervalSec": 0.5,
+    "blankFrames": [],
+    "frozenIntervals": [],
+    "maxStaticStretchSec": 0,
+    "subtitleSafety": {
+      "safeBoxNormalized": {
+        "xMin": 0.08,
+        "xMax": 0.92,
+        "yMin": 0.72,
+        "yMax": 0.93,
+        "unsafeBottomY": 0.965,
+        "unsafeSideMargin": 0.03
+      },
+      "burnedInFramesDetected": 32,
+      "minObservedContrastRatio": 18.42,
+      "lowContrastFrames": [],
+      "unsafeMarginFrames": [],
+      "captionCueIssues": [],
+      "passed": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "timestamp": 0,
+        "meanLuminance": 232.94,
+        "luminanceVariance": 2044.86,
+        "luminanceStdDev": 45.22,
+        "dynamicRange": 130,
+        "isBlank": false,
+        "deltaFromPrev": null,
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7906,
+          "safeBackgroundStdDev": 57.12,
+          "edgeDensity": 0.04968,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.26,
+          "localEdgeContrastP75": 18.34,
+          "localEdgeContrastP90": 18.82,
+          "bestOverlayContrast": 16.81,
+          "effectiveContrast": 18.82,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 1,
+        "timestamp": 0.5,
+        "meanLuminance": 232.94,
+        "luminanceVariance": 2047.41,
+        "luminanceStdDev": 45.25,
+        "dynamicRange": 131,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.00211,
+          "changedPixelRatio": 0.021725,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7907,
+          "safeBackgroundStdDev": 57.14,
+          "edgeDensity": 0.0497,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.26,
+          "localEdgeContrastP75": 18.32,
+          "localEdgeContrastP90": 18.82,
+          "bestOverlayContrast": 16.81,
+          "effectiveContrast": 18.82,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Wait, why do drawn rigs feel so alive on screen?"
+        },
+        "flags": []
+      },
+      {
+        "index": 2,
+        "timestamp": 1,
+        "meanLuminance": 232.93,
+        "luminanceVariance": 2049.64,
+        "luminanceStdDev": 45.27,
+        "dynamicRange": 130,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.003292,
+          "changedPixelRatio": 0.024094,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7906,
+          "safeBackgroundStdDev": 57.12,
+          "edgeDensity": 0.04976,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.26,
+          "localEdgeContrastP75": 18.38,
+          "localEdgeContrastP90": 18.82,
+          "bestOverlayContrast": 16.81,
+          "effectiveContrast": 18.82,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Wait, why do drawn rigs feel so alive on screen?"
+        },
+        "flags": []
+      },
+      {
+        "index": 3,
+        "timestamp": 1.5,
+        "meanLuminance": 232.9,
+        "luminanceVariance": 2052.89,
+        "luminanceStdDev": 45.31,
+        "dynamicRange": 130,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.003288,
+          "changedPixelRatio": 0.025811,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7906,
+          "safeBackgroundStdDev": 57.13,
+          "edgeDensity": 0.04974,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.26,
+          "localEdgeContrastP75": 18.4,
+          "localEdgeContrastP90": 18.84,
+          "bestOverlayContrast": 16.81,
+          "effectiveContrast": 18.84,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Wait, why do drawn rigs feel so alive on screen?"
+        },
+        "flags": []
+      },
+      {
+        "index": 4,
+        "timestamp": 2,
+        "meanLuminance": 232.85,
+        "luminanceVariance": 2062.44,
+        "luminanceStdDev": 45.41,
+        "dynamicRange": 137,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.004932,
+          "changedPixelRatio": 0.029303,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7903,
+          "safeBackgroundStdDev": 57.18,
+          "edgeDensity": 0.04984,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.26,
+          "localEdgeContrastP75": 18.38,
+          "localEdgeContrastP90": 18.82,
+          "bestOverlayContrast": 16.81,
+          "effectiveContrast": 18.82,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Wait, why do drawn rigs feel so alive on screen?"
+        },
+        "flags": []
+      },
+      {
+        "index": 5,
+        "timestamp": 2.5,
+        "meanLuminance": 232.87,
+        "luminanceVariance": 2059.8,
+        "luminanceStdDev": 45.38,
+        "dynamicRange": 137,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.005723,
+          "changedPixelRatio": 0.030576,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7901,
+          "safeBackgroundStdDev": 57.24,
+          "edgeDensity": 0.04991,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.26,
+          "localEdgeContrastP75": 18.17,
+          "localEdgeContrastP90": 18.82,
+          "bestOverlayContrast": 16.8,
+          "effectiveContrast": 18.82,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Wait, why do drawn rigs feel so alive on screen?"
+        },
+        "flags": []
+      },
+      {
+        "index": 6,
+        "timestamp": 3,
+        "meanLuminance": 232.83,
+        "luminanceVariance": 2067.82,
+        "luminanceStdDev": 45.47,
+        "dynamicRange": 142,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.006611,
+          "changedPixelRatio": 0.033755,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7898,
+          "safeBackgroundStdDev": 57.31,
+          "edgeDensity": 0.05011,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.26,
+          "localEdgeContrastP75": 18.38,
+          "localEdgeContrastP90": 18.8,
+          "bestOverlayContrast": 16.8,
+          "effectiveContrast": 18.8,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 7,
+        "timestamp": 3.5,
+        "meanLuminance": 232.97,
+        "luminanceVariance": 2007.29,
+        "luminanceStdDev": 44.8,
+        "dynamicRange": 132,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.026471,
+          "changedPixelRatio": 0.085104,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7914,
+          "safeBackgroundStdDev": 56.12,
+          "edgeDensity": 0.0539,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 11.19,
+          "localEdgeContrastP75": 17.14,
+          "localEdgeContrastP90": 18.59,
+          "bestOverlayContrast": 16.83,
+          "effectiveContrast": 18.59,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Hold on, can squash and stretch sell real mass?"
+        },
+        "flags": []
+      },
+      {
+        "index": 8,
+        "timestamp": 4,
+        "meanLuminance": 232.86,
+        "luminanceVariance": 2025.43,
+        "luminanceStdDev": 45,
+        "dynamicRange": 133,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.010102,
+          "changedPixelRatio": 0.03954,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7909,
+          "safeBackgroundStdDev": 56.21,
+          "edgeDensity": 0.05432,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 11.19,
+          "localEdgeContrastP75": 17.21,
+          "localEdgeContrastP90": 18.59,
+          "bestOverlayContrast": 16.82,
+          "effectiveContrast": 18.59,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Hold on, can squash and stretch sell real mass?"
+        },
+        "flags": []
+      },
+      {
+        "index": 9,
+        "timestamp": 4.5,
+        "meanLuminance": 232.83,
+        "luminanceVariance": 2030.77,
+        "luminanceStdDev": 45.06,
+        "dynamicRange": 132,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.009255,
+          "changedPixelRatio": 0.038452,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7906,
+          "safeBackgroundStdDev": 56.29,
+          "edgeDensity": 0.05448,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 11.19,
+          "localEdgeContrastP75": 17.21,
+          "localEdgeContrastP90": 18.56,
+          "bestOverlayContrast": 16.81,
+          "effectiveContrast": 18.56,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Hold on, can squash and stretch sell real mass?"
+        },
+        "flags": []
+      },
+      {
+        "index": 10,
+        "timestamp": 5,
+        "meanLuminance": 232.76,
+        "luminanceVariance": 2041.82,
+        "luminanceStdDev": 45.19,
+        "dynamicRange": 133,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.007554,
+          "changedPixelRatio": 0.034572,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7902,
+          "safeBackgroundStdDev": 56.36,
+          "edgeDensity": 0.0549,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 11.19,
+          "localEdgeContrastP75": 16.83,
+          "localEdgeContrastP90": 18.48,
+          "bestOverlayContrast": 16.8,
+          "effectiveContrast": 18.48,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Hold on, can squash and stretch sell real mass?"
+        },
+        "flags": []
+      },
+      {
+        "index": 11,
+        "timestamp": 5.5,
+        "meanLuminance": 232.69,
+        "luminanceVariance": 2050.7,
+        "luminanceStdDev": 45.28,
+        "dynamicRange": 133,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.005667,
+          "changedPixelRatio": 0.031239,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.79,
+          "safeBackgroundStdDev": 56.39,
+          "edgeDensity": 0.05499,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 11.19,
+          "localEdgeContrastP75": 16.9,
+          "localEdgeContrastP90": 18.42,
+          "bestOverlayContrast": 16.8,
+          "effectiveContrast": 18.42,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Hold on, can squash and stretch sell real mass?"
+        },
+        "flags": []
+      },
+      {
+        "index": 12,
+        "timestamp": 6,
+        "meanLuminance": 232.68,
+        "luminanceVariance": 2052.6,
+        "luminanceStdDev": 45.31,
+        "dynamicRange": 133,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.005126,
+          "changedPixelRatio": 0.029389,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7898,
+          "safeBackgroundStdDev": 56.42,
+          "edgeDensity": 0.05498,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 11.19,
+          "localEdgeContrastP75": 16.89,
+          "localEdgeContrastP90": 18.56,
+          "bestOverlayContrast": 16.8,
+          "effectiveContrast": 18.56,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Hold on, can squash and stretch sell real mass?"
+        },
+        "flags": []
+      },
+      {
+        "index": 13,
+        "timestamp": 6.5,
+        "meanLuminance": 231.99,
+        "luminanceVariance": 2257.72,
+        "luminanceStdDev": 47.52,
+        "dynamicRange": 186,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.027485,
+          "changedPixelRatio": 0.074074,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7857,
+          "safeBackgroundStdDev": 59.15,
+          "edgeDensity": 0.0562,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.47,
+          "localEdgeContrastP75": 18.62,
+          "localEdgeContrastP90": 19.48,
+          "bestOverlayContrast": 16.71,
+          "effectiveContrast": 19.48,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 14,
+        "timestamp": 7,
+        "meanLuminance": 231.92,
+        "luminanceVariance": 2270.6,
+        "luminanceStdDev": 47.65,
+        "dynamicRange": 186,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.004653,
+          "changedPixelRatio": 0.024354,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7855,
+          "safeBackgroundStdDev": 59.21,
+          "edgeDensity": 0.05613,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.47,
+          "localEdgeContrastP75": 18.64,
+          "localEdgeContrastP90": 19.48,
+          "bestOverlayContrast": 16.71,
+          "effectiveContrast": 19.48,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Whoa! Keep volume constant, and every jump pops!"
+        },
+        "flags": []
+      },
+      {
+        "index": 15,
+        "timestamp": 7.5,
+        "meanLuminance": 231.93,
+        "luminanceVariance": 2264.4,
+        "luminanceStdDev": 47.59,
+        "dynamicRange": 186,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.003637,
+          "changedPixelRatio": 0.02131,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7855,
+          "safeBackgroundStdDev": 59.16,
+          "edgeDensity": 0.0562,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.47,
+          "localEdgeContrastP75": 18.66,
+          "localEdgeContrastP90": 19.53,
+          "bestOverlayContrast": 16.71,
+          "effectiveContrast": 19.53,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Whoa! Keep volume constant, and every jump pops!"
+        },
+        "flags": []
+      },
+      {
+        "index": 16,
+        "timestamp": 8,
+        "meanLuminance": 231.99,
+        "luminanceVariance": 2253.55,
+        "luminanceStdDev": 47.47,
+        "dynamicRange": 185,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.003088,
+          "changedPixelRatio": 0.019525,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7858,
+          "safeBackgroundStdDev": 59.14,
+          "edgeDensity": 0.05608,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.47,
+          "localEdgeContrastP75": 18.63,
+          "localEdgeContrastP90": 19.56,
+          "bestOverlayContrast": 16.72,
+          "effectiveContrast": 19.56,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Whoa! Keep volume constant, and every jump pops!"
+        },
+        "flags": []
+      },
+      {
+        "index": 17,
+        "timestamp": 8.5,
+        "meanLuminance": 231.96,
+        "luminanceVariance": 2260.42,
+        "luminanceStdDev": 47.54,
+        "dynamicRange": 185,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.004103,
+          "changedPixelRatio": 0.022306,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7855,
+          "safeBackgroundStdDev": 59.19,
+          "edgeDensity": 0.05618,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.47,
+          "localEdgeContrastP75": 18.65,
+          "localEdgeContrastP90": 19.5,
+          "bestOverlayContrast": 16.71,
+          "effectiveContrast": 19.5,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Whoa! Keep volume constant, and every jump pops!"
+        },
+        "flags": []
+      },
+      {
+        "index": 18,
+        "timestamp": 9,
+        "meanLuminance": 231.9,
+        "luminanceVariance": 2275.79,
+        "luminanceStdDev": 47.71,
+        "dynamicRange": 186,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.002878,
+          "changedPixelRatio": 0.021058,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7856,
+          "safeBackgroundStdDev": 59.19,
+          "edgeDensity": 0.05615,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.47,
+          "localEdgeContrastP75": 18.66,
+          "localEdgeContrastP90": 19.46,
+          "bestOverlayContrast": 16.71,
+          "effectiveContrast": 19.46,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Whoa! Keep volume constant, and every jump pops!"
+        },
+        "flags": []
+      },
+      {
+        "index": 19,
+        "timestamp": 9.5,
+        "meanLuminance": 232.45,
+        "luminanceVariance": 2108.8,
+        "luminanceStdDev": 45.92,
+        "dynamicRange": 149,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.034966,
+          "changedPixelRatio": 0.10119,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7853,
+          "safeBackgroundStdDev": 57.84,
+          "edgeDensity": 0.05253,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.48,
+          "localEdgeContrastP75": 18.26,
+          "localEdgeContrastP90": 18.81,
+          "bestOverlayContrast": 16.71,
+          "effectiveContrast": 18.81,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 20,
+        "timestamp": 10,
+        "meanLuminance": 232.41,
+        "luminanceVariance": 2114.17,
+        "luminanceStdDev": 45.98,
+        "dynamicRange": 155,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.006658,
+          "changedPixelRatio": 0.035107,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7853,
+          "safeBackgroundStdDev": 57.85,
+          "edgeDensity": 0.05248,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.36,
+          "localEdgeContrastP75": 17.92,
+          "localEdgeContrastP90": 18.8,
+          "bestOverlayContrast": 16.71,
+          "effectiveContrast": 18.8,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Now add expressive brows, lip-sync, and energy!"
+        },
+        "flags": []
+      },
+      {
+        "index": 21,
+        "timestamp": 10.5,
+        "meanLuminance": 232.48,
+        "luminanceVariance": 2101.84,
+        "luminanceStdDev": 45.85,
+        "dynamicRange": 148,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.007028,
+          "changedPixelRatio": 0.035581,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7855,
+          "safeBackgroundStdDev": 57.82,
+          "edgeDensity": 0.05247,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.29,
+          "localEdgeContrastP75": 18.09,
+          "localEdgeContrastP90": 18.83,
+          "bestOverlayContrast": 16.71,
+          "effectiveContrast": 18.83,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Now add expressive brows, lip-sync, and energy!"
+        },
+        "flags": []
+      },
+      {
+        "index": 22,
+        "timestamp": 11,
+        "meanLuminance": 232.45,
+        "luminanceVariance": 2103.24,
+        "luminanceStdDev": 45.86,
+        "dynamicRange": 147,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008038,
+          "changedPixelRatio": 0.037546,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7858,
+          "safeBackgroundStdDev": 57.88,
+          "edgeDensity": 0.05253,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.25,
+          "localEdgeContrastP75": 17.62,
+          "localEdgeContrastP90": 18.78,
+          "bestOverlayContrast": 16.72,
+          "effectiveContrast": 18.78,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Now add expressive brows, lip-sync, and energy!"
+        },
+        "flags": []
+      },
+      {
+        "index": 23,
+        "timestamp": 11.5,
+        "meanLuminance": 232.49,
+        "luminanceVariance": 2099.28,
+        "luminanceStdDev": 45.82,
+        "dynamicRange": 146,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.010077,
+          "changedPixelRatio": 0.039504,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7865,
+          "safeBackgroundStdDev": 57.86,
+          "edgeDensity": 0.05244,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.25,
+          "localEdgeContrastP75": 17.66,
+          "localEdgeContrastP90": 18.83,
+          "bestOverlayContrast": 16.73,
+          "effectiveContrast": 18.83,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Now add expressive brows, lip-sync, and energy!"
+        },
+        "flags": []
+      },
+      {
+        "index": 24,
+        "timestamp": 12,
+        "meanLuminance": 232.49,
+        "luminanceVariance": 2094.77,
+        "luminanceStdDev": 45.77,
+        "dynamicRange": 140,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.010351,
+          "changedPixelRatio": 0.039253,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7869,
+          "safeBackgroundStdDev": 57.88,
+          "edgeDensity": 0.05247,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.3,
+          "localEdgeContrastP75": 17.73,
+          "localEdgeContrastP90": 18.78,
+          "bestOverlayContrast": 16.74,
+          "effectiveContrast": 18.78,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Now add expressive brows, lip-sync, and energy!"
+        },
+        "flags": []
+      },
+      {
+        "index": 25,
+        "timestamp": 12.5,
+        "meanLuminance": 232.55,
+        "luminanceVariance": 2083.97,
+        "luminanceStdDev": 45.65,
+        "dynamicRange": 135,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.009387,
+          "changedPixelRatio": 0.038141,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7875,
+          "safeBackgroundStdDev": 57.83,
+          "edgeDensity": 0.05234,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.28,
+          "localEdgeContrastP75": 18.07,
+          "localEdgeContrastP90": 18.79,
+          "bestOverlayContrast": 16.75,
+          "effectiveContrast": 18.79,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 26,
+        "timestamp": 13,
+        "meanLuminance": 233.28,
+        "luminanceVariance": 1912.99,
+        "luminanceStdDev": 43.74,
+        "dynamicRange": 103,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.02434,
+          "changedPixelRatio": 0.065697,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7912,
+          "safeBackgroundStdDev": 56.06,
+          "edgeDensity": 0.05139,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.37,
+          "localEdgeContrastP75": 17.89,
+          "localEdgeContrastP90": 18.76,
+          "bestOverlayContrast": 16.82,
+          "effectiveContrast": 18.76,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "That timing gives every drawn frame real soul."
+        },
+        "flags": []
+      },
+      {
+        "index": 27,
+        "timestamp": 13.5,
+        "meanLuminance": 233.37,
+        "luminanceVariance": 1896.55,
+        "luminanceStdDev": 43.55,
+        "dynamicRange": 103,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.006492,
+          "changedPixelRatio": 0.034482,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7912,
+          "safeBackgroundStdDev": 56.07,
+          "edgeDensity": 0.05148,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.35,
+          "localEdgeContrastP75": 18.07,
+          "localEdgeContrastP90": 18.76,
+          "bestOverlayContrast": 16.82,
+          "effectiveContrast": 18.76,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "That timing gives every drawn frame real soul."
+        },
+        "flags": []
+      },
+      {
+        "index": 28,
+        "timestamp": 14,
+        "meanLuminance": 233.36,
+        "luminanceVariance": 1895.64,
+        "luminanceStdDev": 43.54,
+        "dynamicRange": 103,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.004547,
+          "changedPixelRatio": 0.029313,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7912,
+          "safeBackgroundStdDev": 56.05,
+          "edgeDensity": 0.05136,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.37,
+          "localEdgeContrastP75": 18.18,
+          "localEdgeContrastP90": 18.76,
+          "bestOverlayContrast": 16.82,
+          "effectiveContrast": 18.76,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "That timing gives every drawn frame real soul."
+        },
+        "flags": []
+      },
+      {
+        "index": 29,
+        "timestamp": 14.5,
+        "meanLuminance": 233.36,
+        "luminanceVariance": 1896.2,
+        "luminanceStdDev": 43.55,
+        "dynamicRange": 103,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.004051,
+          "changedPixelRatio": 0.027952,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7912,
+          "safeBackgroundStdDev": 56.04,
+          "edgeDensity": 0.05138,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.36,
+          "localEdgeContrastP75": 18.22,
+          "localEdgeContrastP90": 18.76,
+          "bestOverlayContrast": 16.82,
+          "effectiveContrast": 18.76,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "That timing gives every drawn frame real soul."
+        },
+        "flags": []
+      },
+      {
+        "index": 30,
+        "timestamp": 15,
+        "meanLuminance": 233.41,
+        "luminanceVariance": 1890.68,
+        "luminanceStdDev": 43.48,
+        "dynamicRange": 102,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.001965,
+          "changedPixelRatio": 0.017735,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7913,
+          "safeBackgroundStdDev": 56.04,
+          "edgeDensity": 0.05139,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.37,
+          "localEdgeContrastP75": 18.22,
+          "localEdgeContrastP90": 18.76,
+          "bestOverlayContrast": 16.83,
+          "effectiveContrast": 18.76,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "That timing gives every drawn frame real soul."
+        },
+        "flags": []
+      },
+      {
+        "index": 31,
+        "timestamp": 15.5,
+        "meanLuminance": 233.41,
+        "luminanceVariance": 1891.05,
+        "luminanceStdDev": 43.49,
+        "dynamicRange": 102,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.003019,
+          "changedPixelRatio": 0.021455,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.7911,
+          "safeBackgroundStdDev": 56.06,
+          "edgeDensity": 0.05143,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.37,
+          "localEdgeContrastP75": 18.15,
+          "localEdgeContrastP90": 18.76,
+          "bestOverlayContrast": 16.82,
+          "effectiveContrast": 18.76,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "That timing gives every drawn frame real soul."
+        },
+        "flags": []
+      }
+    ]
+  },
+  "checks": {
+    "video_stream": {
+      "passed": true,
+      "message": "Video stream OK (h264, 1920x1080, yuv420p)"
+    },
+    "resolution_fps": {
+      "passed": true,
+      "message": "Resolution & timing OK (1920x1080 16:9 @ 30 fps, 473 frames)"
+    },
+    "duration_match": {
+      "passed": true,
+      "message": "Duration verified (15.77s)"
+    },
+    "audio_stream": {
+      "passed": true,
+      "message": "Audio stream OK (aac, 24000 Hz, 1ch)"
+    },
+    "audio_no_clipping": {
+      "passed": true,
+      "message": "True Peak -1.40 dBTP (limit <= -1.0 dBTP)"
+    },
+    "audio_voice_audible": {
+      "passed": true,
+      "message": "Integrated loudness -16.30 LUFS (audible range -36..-5 LUFS)"
+    },
+    "no_blank_frames": {
+      "passed": true,
+      "message": "No blank/solid-color frames across 32 sampled frames"
+    },
+    "no_frozen_intervals": {
+      "passed": true,
+      "message": "Motion verified (max static stretch 0.00s <= 2.5s)"
+    },
+    "subtitle_safe_area_contrast": {
+      "passed": true,
+      "message": "Subtitle safe-area & contrast OK (min edge contrast 18.42:1)"
+    }
+  },
+  "warnings": [],
+  "failures": []
+}

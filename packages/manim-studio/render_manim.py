@@ -138,18 +138,27 @@ def main(argv: list[str] | None = None) -> int:
 
     props_payload: dict[str, object] = {}
     if args.props:
-        p = Path(args.props)
-        if p.exists() and p.is_file():
-            props_payload = json.loads(p.read_text(encoding="utf-8"))
-        else:
-            props_payload = json.loads(args.props)
+        raw_props = args.props.strip()
+        loaded_from_file = False
+        if not raw_props.startswith(("{", "[")) and len(raw_props) < 1024:
+            try:
+                p = Path(raw_props)
+                if p.exists() and p.is_file():
+                    props_payload = json.loads(p.read_text(encoding="utf-8"))
+                    loaded_from_file = True
+            except OSError:
+                pass
+        if not loaded_from_file:
+            props_payload = json.loads(raw_props)
     props_payload.setdefault("ratio", args.ratio)
 
     env = os.environ.copy()
     env["EMOTION_RATIO"] = args.ratio
-    env["EMOTION_MANIM_PROPS"] = json.dumps(props_payload)
 
     with tempfile.TemporaryDirectory(prefix="emotion-manim-") as tmp_dir:
+        props_file = Path(tmp_dir) / "manim-props.json"
+        props_file.write_text(json.dumps(props_payload), encoding="utf-8")
+        env["EMOTION_MANIM_PROPS"] = str(props_file)
         media_dir = Path(tmp_dir) / "media"
         cmd = [
             sys.executable,

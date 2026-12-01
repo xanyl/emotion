@@ -133,11 +133,17 @@ export async function renderDrawnVideo(options = {}) {
     });
   }
 
-  const cues = normalizeCaptions(options.captions);
-  const scenes = Array.isArray(options.scenes) ? options.scenes : [];
-  const defaultTitle = options.title || (mode === 'rive' ? 'Rive State Studio' : 'Hand-Drawn Cel Studio');
+  const cues = normalizeCaptions(options.captions || options.props?.captions);
+  const scenes = Array.isArray(options.scenes)
+    ? options.scenes
+    : Array.isArray(options.props?.scenes)
+      ? options.props.scenes
+      : [];
+  const defaultTitle =
+    options.title || options.props?.title || (mode === 'rive' ? 'Rive State Studio' : 'Hand-Drawn Cel Studio');
   const defaultSubtitle =
     options.subtitle ||
+    options.props?.subtitle ||
     (mode === 'rive'
       ? 'OpenStateMachine + Preston Blair Lip-Sync'
       : 'Line Boil on Twos + 2-Bone IK Character Rig');

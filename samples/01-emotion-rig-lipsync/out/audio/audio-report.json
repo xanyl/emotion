@@ -1,0 +1,142 @@
+{
+  "duration": 15.913667,
+  "fps": 30,
+  "sampleRate": 24000,
+  "frameCount": 478,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.08,
+      "end": 2.9883,
+      "duration": 2.9083,
+      "text": "Wait, why do drawn rigs feel so alive on screen?",
+      "emotion": "curious",
+      "speaker": "nova",
+      "voice": "af_heart:0.70,af_bella:0.30",
+      "backend": "kokoro"
+    },
+    {
+      "index": 1,
+      "start": 3.31,
+      "end": 6.3393,
+      "duration": 3.0293,
+      "text": "Hold on, can squash and stretch sell real mass?",
+      "emotion": "skeptical",
+      "speaker": "atlas",
+      "voice": "am_michael:0.75,am_adam:0.25",
+      "backend": "kokoro"
+    },
+    {
+      "index": 2,
+      "start": 6.66,
+      "end": 9.355,
+      "duration": 2.695,
+      "text": "Whoa! Keep volume constant, and every jump pops!",
+      "emotion": "surprised",
+      "speaker": "spark",
+      "voice": "bf_emma:0.75,af_heart:0.25",
+      "backend": "kokoro"
+    },
+    {
+      "index": 3,
+      "start": 9.68,
+      "end": 12.4603,
+      "duration": 2.7803,
+      "text": "Now add expressive brows, lip-sync, and energy!",
+      "emotion": "excited",
+      "speaker": "nova",
+      "voice": "af_heart:0.70,af_bella:0.30",
+      "backend": "kokoro"
+    },
+    {
+      "index": 4,
+      "start": 12.78,
+      "end": 15.7737,
+      "duration": 2.9937,
+      "text": "That timing gives every drawn frame real soul.",
+      "emotion": "warm",
+      "speaker": "atlas",
+      "voice": "am_michael:0.75,am_adam:0.25",
+      "backend": "kokoro"
+    }
+  ],
+  "music": {
+    "duration": 15.9137,
+    "bpm": 114.0,
+    "beat_interval": 0.5263,
+    "beat_times": [
+      0.0,
+      0.5263,
+      1.0526,
+      1.5789,
+      2.1053,
+      2.6316,
+      3.1579,
+      3.6842,
+      4.2105,
+      4.7368,
+      5.2632,
+      5.7895,
+      6.3158,
+      6.8421,
+      7.3684,
+      7.8947,
+      8.4211,
+      8.9474,
+      9.4737,
+      10.0,
+      10.5263,
+      11.0526,
+      11.5789,
+      12.1053,
+      12.6316,
+      13.1579,
+      13.6842,
+      14.2105,
+      14.7368,
+      15.2632,
+      15.7895
+    ],
+    "bar_times": [
+      0.0,
+      0.08,
+      3.31,
+      6.66,
+      9.68,
+      12.78
+    ]
+  },
+  "sfxCount": 6,
+  "mastering": {
+    "output_path": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/audio/mix.wav",
+    "target_i": -16.0,
+    "target_tp": -1.5,
+    "loudnorm_stats": {
+      "input_i": "-20.54",
+      "input_tp": "-0.99",
+      "input_lra": "2.60",
+      "input_thresh": "-30.92",
+      "output_i": "-16.38",
+      "output_tp": "-1.50",
+      "output_lra": "2.20",
+      "output_thresh": "-26.74",
+      "normalization_type": "dynamic",
+      "target_offset": "0.38"
+    },
+    "ebur128": {
+      "integrated_lufs": -16.4,
+      "threshold_lufs": -26.7,
+      "lra_lu": 2.7,
+      "true_peak_dbtp": -1.4,
+      "passes_true_peak": true
+    }
+  },
+  "outputs": {
+    "narration": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/audio/narration.wav",
+    "mix": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/audio/mix.wav",
+    "visemes": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/audio/visemes.json",
+    "captionsJson": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/audio/captions.json",
+    "captionsSrt": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/audio/captions.srt",
+    "captionsVtt": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/01-emotion-rig-lipsync/out/audio/captions.vtt"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "title": "Spring Physics & Vector Oscillation Explainer",
+  "subtitle": "Hybrid Motion Canvas + Manim CE + Kokoro-ONNX",
+  "engine": "hybrid",
+  "ratio": "16:9",
+  "fps": 30,
+  "quality": "h",
+  "speaker": "sage",
+  "emotion": "curious",
+  "musicMood": "calm_chords",
+  "music": {
+    "mood": "calm_chords",
+    "bpm": 96,
+    "gainDb": -14,
+    "duckDb": -10
+  },
+  "sfxGainDb": -2.5,
+  "scenes": [
+    {
+      "id": "spring-intro",
+      "engine": "motion-canvas",
+      "title": "Harmonic Spring Physics",
+      "subtitle": "Restoring Force & Damped Oscillation",
+      "speaker": "sage",
+      "emotion": "curious",
+      "duration": 3.97,
+      "text": "How does a damped spring settle cleanly?",
+      "sfx": [
+        {
+          "name": "whoosh",
+          "time": 0,
+          "intensity": 0.7
+        }
+      ]
+    },
+    {
+      "id": "damped-curve",
+      "engine": "manim",
+      "manimScene": "EmotionShowcaseScene",
+      "title": "Damped Harmonic Curve",
+      "subtitle": "Exponential Decay & Tangent Velocity",
+      "speaker": "nova",
+      "emotion": "excited",
+      "duration": 4.06,
+      "text": "Decay shapes the wave; tangents show speed!",
+      "sfx": [
+        {
+          "name": "bell",
+          "time": 0.05,
+          "intensity": 0.65
+        }
+      ]
+    },
+    {
+      "id": "unit-circle",
+      "engine": "manim",
+      "manimScene": "EmotionVectorScene",
+      "title": "Unit-Circle Phase Projection",
+      "speaker": "sage",
+      "emotion": "thinking",
+      "duration": 5.56,
+      "text": "A rotating vector projects pure sine waves.",
+      "sfx": [
+        {
+          "name": "whoosh",
+          "time": 0,
+          "intensity": 0.6
+        }
+      ]
+    },
+    {
+      "id": "studio-takeaway",
+      "engine": "motion-canvas",
+      "title": "eMotion Hybrid Studio",
+      "subtitle": "Motion Canvas · Manim CE · Kokoro-ONNX · 100% Open Source",
+      "speaker": "nova",
+      "emotion": "happy",
+      "duration": 4.11,
+      "text": "Motion Canvas and Manim run 100% open source!",
+      "sfx": [
+        {
+          "name": "chime",
+          "time": 0.1,
+          "intensity": 0.75
+        }
+      ]
+    }
+  ]
+}

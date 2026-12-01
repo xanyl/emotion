@@ -18,11 +18,15 @@ const EMOTION_ACCENTS: Record<string, string> = {
   neutral: '#38BDF8',
   happy: '#22C55E',
   excited: '#38BDF8',
+  warm: '#FB923C',
+  curious: '#2DD4BF',
   sad: '#60A5FA',
   angry: '#F43F5E',
+  dramatic: '#E11D48',
   surprised: '#FACC15',
   thinking: '#A855F7',
   skeptical: '#FB923C',
+  whisper: '#94A3B8',
   worried: '#F59E0B',
 };
 

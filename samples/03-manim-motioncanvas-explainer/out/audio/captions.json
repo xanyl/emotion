@@ -1,0 +1,34 @@
+{
+  "duration": 13.415,
+  "fps": 30,
+  "cues": [
+    {
+      "start": 0.08,
+      "end": 2.583,
+      "text": "How does a damped spring settle cleanly?",
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "start": 2.883,
+      "end": 5.429,
+      "text": "Decay shapes the wave; tangents show speed!",
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "start": 5.729,
+      "end": 9.298,
+      "text": "A rotating vector projects pure sine waves.",
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "start": 9.598,
+      "end": 13.275,
+      "text": "Motion Canvas and Manim run 100% open source!",
+      "emotion": "happy",
+      "speaker": "nova"
+    }
+  ]
+}

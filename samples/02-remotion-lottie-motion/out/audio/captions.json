@@ -1,0 +1,34 @@
+{
+  "duration": 14.545,
+  "fps": 30,
+  "cues": [
+    {
+      "start": 0.08,
+      "end": 2.37,
+      "text": "eMotion makes free Remotion and Lottie!",
+      "emotion": "excited",
+      "speaker": "spark"
+    },
+    {
+      "start": 2.67,
+      "end": 7.519,
+      "text": "Runs free in Codex, Muse AI, Gemini,\nClaude, and DeepSeek!",
+      "emotion": "warm",
+      "speaker": "narrator"
+    },
+    {
+      "start": 7.819,
+      "end": 10.322,
+      "text": "Real human voices and exact lip-sync?",
+      "emotion": "curious",
+      "speaker": "spark"
+    },
+    {
+      "start": 10.622,
+      "end": 14.405,
+      "text": "Crisp 9 by 16 reels, verified by QA!",
+      "emotion": "happy",
+      "speaker": "narrator"
+    }
+  ]
+}

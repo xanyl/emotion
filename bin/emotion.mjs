@@ -733,7 +733,13 @@ async function renderHybrid(opts) {
         props: {
           ...props,
           ...sc,
-          captionText: sc.captionText || sc.text || sc.narration || sc.subtitle || '',
+          captionText:
+            sc.captionText ||
+            sc.text ||
+            sc.narration ||
+            (Array.isArray(sc.lines) ? sc.lines.join(' ') : '') ||
+            sc.subtitle ||
+            '',
           scenes: [sc],
           durationSeconds: scDur,
         },

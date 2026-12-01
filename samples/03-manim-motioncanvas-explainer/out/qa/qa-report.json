@@ -1,0 +1,1142 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-01T17:29:51.242Z",
+  "passed": true,
+  "videoPath": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/final.mp4",
+  "captionsPath": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/audio/captions.json",
+  "outDir": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/qa",
+  "artifacts": {
+    "contactSheet": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/qa/contact-sheet.png",
+    "reportJson": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/qa/qa-report.json",
+    "summaryMd": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/qa/qa-summary.md"
+  },
+  "contactSheet": {
+    "outPath": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/qa/contact-sheet.png",
+    "width": 1876,
+    "height": 1396,
+    "tileCount": 16
+  },
+  "media": {
+    "formatName": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration": 13.275,
+    "sizeBytes": 2016033,
+    "bitrate": 1214935,
+    "video": {
+      "present": true,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "fps": 30.0007,
+      "frameCount": 398,
+      "frameCountSource": "header",
+      "pixFmt": "yuv420p",
+      "duration": 13.266341
+    },
+    "audio": {
+      "present": true,
+      "codec": "aac",
+      "sampleRate": 24000,
+      "channels": 1,
+      "channelLayout": "mono",
+      "duration": 13.269333,
+      "bitrate": 127437
+    }
+  },
+  "audio": {
+    "hasAudio": true,
+    "integratedLufs": -16.1,
+    "loudnessRangeLu": 2,
+    "truePeakDbfs": -1.5,
+    "noClipping": true,
+    "voiceAudible": true,
+    "withinMasteringTarget": true
+  },
+  "visual": {
+    "sampledFrameCount": 27,
+    "sampleIntervalSec": 0.5,
+    "blankFrames": [],
+    "frozenIntervals": [],
+    "maxStaticStretchSec": 0,
+    "subtitleSafety": {
+      "safeBoxNormalized": {
+        "xMin": 0.08,
+        "xMax": 0.92,
+        "yMin": 0.72,
+        "yMax": 0.93,
+        "unsafeBottomY": 0.965,
+        "unsafeSideMargin": 0.03
+      },
+      "burnedInFramesDetected": 27,
+      "minObservedContrastRatio": 3.14,
+      "lowContrastFrames": [],
+      "unsafeMarginFrames": [],
+      "captionCueIssues": [],
+      "passed": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "timestamp": 0,
+        "meanLuminance": 21.06,
+        "luminanceVariance": 766.93,
+        "luminanceStdDev": 27.69,
+        "dynamicRange": 14,
+        "isBlank": false,
+        "deltaFromPrev": null,
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0211,
+          "safeBackgroundStdDev": 30.24,
+          "edgeDensity": 0.09642,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 2.97,
+          "localEdgeContrastP75": 3.1,
+          "localEdgeContrastP90": 6.81,
+          "bestOverlayContrast": 14.77,
+          "effectiveContrast": 6.81,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 1,
+        "timestamp": 0.5,
+        "meanLuminance": 22.01,
+        "luminanceVariance": 949.67,
+        "luminanceStdDev": 30.82,
+        "dynamicRange": 17,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.01265,
+          "changedPixelRatio": 0.07629,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0256,
+          "safeBackgroundStdDev": 34.13,
+          "edgeDensity": 0.10605,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.22,
+          "localEdgeContrastP75": 3.29,
+          "localEdgeContrastP90": 3.4,
+          "bestOverlayContrast": 13.89,
+          "effectiveContrast": 3.4,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "How does a damped spring settle cleanly?"
+        },
+        "flags": []
+      },
+      {
+        "index": 2,
+        "timestamp": 1,
+        "meanLuminance": 22.14,
+        "luminanceVariance": 950.28,
+        "luminanceStdDev": 30.83,
+        "dynamicRange": 20,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.00935,
+          "changedPixelRatio": 0.057356,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0257,
+          "safeBackgroundStdDev": 34.23,
+          "edgeDensity": 0.11077,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.25,
+          "localEdgeContrastP75": 3.36,
+          "localEdgeContrastP90": 3.44,
+          "bestOverlayContrast": 13.87,
+          "effectiveContrast": 3.44,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "How does a damped spring settle cleanly?"
+        },
+        "flags": []
+      },
+      {
+        "index": 3,
+        "timestamp": 1.5,
+        "meanLuminance": 22.24,
+        "luminanceVariance": 950.68,
+        "luminanceStdDev": 30.83,
+        "dynamicRange": 20,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.009175,
+          "changedPixelRatio": 0.058405,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0257,
+          "safeBackgroundStdDev": 34.25,
+          "edgeDensity": 0.10683,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.25,
+          "localEdgeContrastP75": 3.38,
+          "localEdgeContrastP90": 3.44,
+          "bestOverlayContrast": 13.86,
+          "effectiveContrast": 3.44,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "How does a damped spring settle cleanly?"
+        },
+        "flags": []
+      },
+      {
+        "index": 4,
+        "timestamp": 2,
+        "meanLuminance": 22.14,
+        "luminanceVariance": 950.79,
+        "luminanceStdDev": 30.83,
+        "dynamicRange": 21,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.009186,
+          "changedPixelRatio": 0.058632,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0258,
+          "safeBackgroundStdDev": 34.25,
+          "edgeDensity": 0.10039,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.3,
+          "localEdgeContrastP75": 3.41,
+          "localEdgeContrastP90": 8.78,
+          "bestOverlayContrast": 13.86,
+          "effectiveContrast": 8.78,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "How does a damped spring settle cleanly?"
+        },
+        "flags": []
+      },
+      {
+        "index": 5,
+        "timestamp": 2.5,
+        "meanLuminance": 21.95,
+        "luminanceVariance": 951.74,
+        "luminanceStdDev": 30.85,
+        "dynamicRange": 16,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.009496,
+          "changedPixelRatio": 0.061938,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0257,
+          "safeBackgroundStdDev": 34.26,
+          "edgeDensity": 0.10855,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.26,
+          "localEdgeContrastP75": 3.38,
+          "localEdgeContrastP90": 3.46,
+          "bestOverlayContrast": 13.87,
+          "effectiveContrast": 3.46,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "How does a damped spring settle cleanly?"
+        },
+        "flags": []
+      },
+      {
+        "index": 6,
+        "timestamp": 3,
+        "meanLuminance": 6.86,
+        "luminanceVariance": 917.02,
+        "luminanceStdDev": 30.28,
+        "dynamicRange": 21,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.105537,
+          "changedPixelRatio": 0.921772,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0298,
+          "safeBackgroundStdDev": 42.65,
+          "edgeDensity": 0.09409,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 10.9,
+          "localEdgeContrastP75": 11.12,
+          "localEdgeContrastP90": 11.36,
+          "bestOverlayContrast": 13.16,
+          "effectiveContrast": 11.36,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Decay shapes the wave; tangents show speed!"
+        },
+        "flags": []
+      },
+      {
+        "index": 7,
+        "timestamp": 3.5,
+        "meanLuminance": 8.15,
+        "luminanceVariance": 1089.22,
+        "luminanceStdDev": 33,
+        "dynamicRange": 21,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.005793,
+          "changedPixelRatio": 0.014072,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.03,
+          "safeBackgroundStdDev": 42.76,
+          "edgeDensity": 0.09273,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 10.96,
+          "localEdgeContrastP75": 11.39,
+          "localEdgeContrastP90": 11.51,
+          "bestOverlayContrast": 13.13,
+          "effectiveContrast": 11.51,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Decay shapes the wave; tangents show speed!"
+        },
+        "flags": []
+      },
+      {
+        "index": 8,
+        "timestamp": 4,
+        "meanLuminance": 8.27,
+        "luminanceVariance": 1106.36,
+        "luminanceStdDev": 33.26,
+        "dynamicRange": 22,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.001336,
+          "changedPixelRatio": 0.003788,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.03,
+          "safeBackgroundStdDev": 42.76,
+          "edgeDensity": 0.09359,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 10.97,
+          "localEdgeContrastP75": 11.13,
+          "localEdgeContrastP90": 11.25,
+          "bestOverlayContrast": 13.13,
+          "effectiveContrast": 11.25,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Decay shapes the wave; tangents show speed!"
+        },
+        "flags": []
+      },
+      {
+        "index": 9,
+        "timestamp": 4.5,
+        "meanLuminance": 8.25,
+        "luminanceVariance": 1103.66,
+        "luminanceStdDev": 33.22,
+        "dynamicRange": 21,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.006133,
+          "changedPixelRatio": 0.013812,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0299,
+          "safeBackgroundStdDev": 42.73,
+          "edgeDensity": 0.09095,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 10.99,
+          "localEdgeContrastP75": 11.15,
+          "localEdgeContrastP90": 20.49,
+          "bestOverlayContrast": 13.14,
+          "effectiveContrast": 20.49,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Decay shapes the wave; tangents show speed!"
+        },
+        "flags": []
+      },
+      {
+        "index": 10,
+        "timestamp": 5,
+        "meanLuminance": 8.26,
+        "luminanceVariance": 1105.83,
+        "luminanceStdDev": 33.25,
+        "dynamicRange": 21,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.006017,
+          "changedPixelRatio": 0.015282,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0299,
+          "safeBackgroundStdDev": 42.73,
+          "edgeDensity": 0.09013,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 10.99,
+          "localEdgeContrastP75": 11.15,
+          "localEdgeContrastP90": 20.83,
+          "bestOverlayContrast": 13.14,
+          "effectiveContrast": 20.83,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Decay shapes the wave; tangents show speed!"
+        },
+        "flags": []
+      },
+      {
+        "index": 11,
+        "timestamp": 5.5,
+        "meanLuminance": 2.95,
+        "luminanceVariance": 424.12,
+        "luminanceStdDev": 20.59,
+        "dynamicRange": 5,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.035276,
+          "changedPixelRatio": 0.148403,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0243,
+          "safeBackgroundStdDev": 38.74,
+          "edgeDensity": 0.08941,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.39,
+          "localEdgeContrastP75": 6.05,
+          "localEdgeContrastP90": 6.24,
+          "bestOverlayContrast": 14.13,
+          "effectiveContrast": 6.24,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 12,
+        "timestamp": 6,
+        "meanLuminance": 4.92,
+        "luminanceVariance": 833.38,
+        "luminanceStdDev": 28.87,
+        "dynamicRange": 7,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.00823,
+          "changedPixelRatio": 0.012163,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0243,
+          "safeBackgroundStdDev": 38.68,
+          "edgeDensity": 0.08926,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.37,
+          "localEdgeContrastP75": 6.05,
+          "localEdgeContrastP90": 6.24,
+          "bestOverlayContrast": 14.13,
+          "effectiveContrast": 6.24,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "A rotating vector projects pure sine waves."
+        },
+        "flags": []
+      },
+      {
+        "index": 13,
+        "timestamp": 6.5,
+        "meanLuminance": 5.06,
+        "luminanceVariance": 855.6,
+        "luminanceStdDev": 29.25,
+        "dynamicRange": 7,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.001073,
+          "changedPixelRatio": 0.00214,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0244,
+          "safeBackgroundStdDev": 38.75,
+          "edgeDensity": 0.08858,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.37,
+          "localEdgeContrastP75": 6.02,
+          "localEdgeContrastP90": 6.13,
+          "bestOverlayContrast": 14.12,
+          "effectiveContrast": 6.13,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "A rotating vector projects pure sine waves."
+        },
+        "flags": []
+      },
+      {
+        "index": 14,
+        "timestamp": 7,
+        "meanLuminance": 5.07,
+        "luminanceVariance": 857.08,
+        "luminanceStdDev": 29.28,
+        "dynamicRange": 7,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.001155,
+          "changedPixelRatio": 0.002586,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0244,
+          "safeBackgroundStdDev": 38.74,
+          "edgeDensity": 0.08857,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.37,
+          "localEdgeContrastP75": 6.02,
+          "localEdgeContrastP90": 6.13,
+          "bestOverlayContrast": 14.12,
+          "effectiveContrast": 6.13,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "A rotating vector projects pure sine waves."
+        },
+        "flags": []
+      },
+      {
+        "index": 15,
+        "timestamp": 7.5,
+        "meanLuminance": 5.07,
+        "luminanceVariance": 857.1,
+        "luminanceStdDev": 29.28,
+        "dynamicRange": 7,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.001261,
+          "changedPixelRatio": 0.003022,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0244,
+          "safeBackgroundStdDev": 38.75,
+          "edgeDensity": 0.08858,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.37,
+          "localEdgeContrastP75": 6.02,
+          "localEdgeContrastP90": 6.13,
+          "bestOverlayContrast": 14.12,
+          "effectiveContrast": 6.13,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "A rotating vector projects pure sine waves."
+        },
+        "flags": []
+      },
+      {
+        "index": 16,
+        "timestamp": 8,
+        "meanLuminance": 5.07,
+        "luminanceVariance": 856.47,
+        "luminanceStdDev": 29.27,
+        "dynamicRange": 7,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.001251,
+          "changedPixelRatio": 0.003101,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0244,
+          "safeBackgroundStdDev": 38.75,
+          "edgeDensity": 0.08858,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.37,
+          "localEdgeContrastP75": 6.02,
+          "localEdgeContrastP90": 6.13,
+          "bestOverlayContrast": 14.12,
+          "effectiveContrast": 6.13,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "A rotating vector projects pure sine waves."
+        },
+        "flags": []
+      },
+      {
+        "index": 17,
+        "timestamp": 8.5,
+        "meanLuminance": 5.01,
+        "luminanceVariance": 846.89,
+        "luminanceStdDev": 29.1,
+        "dynamicRange": 7,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.001108,
+          "changedPixelRatio": 0.002701,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0244,
+          "safeBackgroundStdDev": 38.75,
+          "edgeDensity": 0.08857,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.37,
+          "localEdgeContrastP75": 6.02,
+          "localEdgeContrastP90": 6.12,
+          "bestOverlayContrast": 14.12,
+          "effectiveContrast": 6.12,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "A rotating vector projects pure sine waves."
+        },
+        "flags": []
+      },
+      {
+        "index": 18,
+        "timestamp": 9,
+        "meanLuminance": 5.06,
+        "luminanceVariance": 855.58,
+        "luminanceStdDev": 29.25,
+        "dynamicRange": 7,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.001019,
+          "changedPixelRatio": 0.002338,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0244,
+          "safeBackgroundStdDev": 38.75,
+          "edgeDensity": 0.08857,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.37,
+          "localEdgeContrastP75": 6.02,
+          "localEdgeContrastP90": 6.12,
+          "bestOverlayContrast": 14.12,
+          "effectiveContrast": 6.12,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "A rotating vector projects pure sine waves."
+        },
+        "flags": []
+      },
+      {
+        "index": 19,
+        "timestamp": 9.5,
+        "meanLuminance": 20.36,
+        "luminanceVariance": 542.9,
+        "luminanceStdDev": 23.3,
+        "dynamicRange": 15,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.101501,
+          "changedPixelRatio": 0.970998,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0167,
+          "safeBackgroundStdDev": 25.79,
+          "edgeDensity": 0.09017,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 2.17,
+          "localEdgeContrastP75": 4.32,
+          "localEdgeContrastP90": 4.34,
+          "bestOverlayContrast": 15.74,
+          "effectiveContrast": 4.34,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 20,
+        "timestamp": 10,
+        "meanLuminance": 21.95,
+        "luminanceVariance": 927.01,
+        "luminanceStdDev": 30.45,
+        "dynamicRange": 18,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.010058,
+          "changedPixelRatio": 0.046944,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0263,
+          "safeBackgroundStdDev": 34.52,
+          "edgeDensity": 0.10714,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 2.98,
+          "localEdgeContrastP75": 3.08,
+          "localEdgeContrastP90": 3.15,
+          "bestOverlayContrast": 13.75,
+          "effectiveContrast": 3.15,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Motion Canvas and Manim run 100% open source!"
+        },
+        "flags": []
+      },
+      {
+        "index": 21,
+        "timestamp": 10.5,
+        "meanLuminance": 21.96,
+        "luminanceVariance": 928.35,
+        "luminanceStdDev": 30.47,
+        "dynamicRange": 19,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.007347,
+          "changedPixelRatio": 0.056719,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0266,
+          "safeBackgroundStdDev": 34.65,
+          "edgeDensity": 0.11078,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3,
+          "localEdgeContrastP75": 3.11,
+          "localEdgeContrastP90": 3.15,
+          "bestOverlayContrast": 13.72,
+          "effectiveContrast": 3.15,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Motion Canvas and Manim run 100% open source!"
+        },
+        "flags": []
+      },
+      {
+        "index": 22,
+        "timestamp": 11,
+        "meanLuminance": 22.1,
+        "luminanceVariance": 928.53,
+        "luminanceStdDev": 30.47,
+        "dynamicRange": 19,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.007363,
+          "changedPixelRatio": 0.059174,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0266,
+          "safeBackgroundStdDev": 34.66,
+          "edgeDensity": 0.1133,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3,
+          "localEdgeContrastP75": 3.1,
+          "localEdgeContrastP90": 3.15,
+          "bestOverlayContrast": 13.71,
+          "effectiveContrast": 3.15,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Motion Canvas and Manim run 100% open source!"
+        },
+        "flags": []
+      },
+      {
+        "index": 23,
+        "timestamp": 11.5,
+        "meanLuminance": 22.18,
+        "luminanceVariance": 928.64,
+        "luminanceStdDev": 30.47,
+        "dynamicRange": 19,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.007273,
+          "changedPixelRatio": 0.056751,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0266,
+          "safeBackgroundStdDev": 34.66,
+          "edgeDensity": 0.10328,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.02,
+          "localEdgeContrastP75": 3.11,
+          "localEdgeContrastP90": 3.37,
+          "bestOverlayContrast": 13.71,
+          "effectiveContrast": 3.37,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Motion Canvas and Manim run 100% open source!"
+        },
+        "flags": []
+      },
+      {
+        "index": 24,
+        "timestamp": 12,
+        "meanLuminance": 22.1,
+        "luminanceVariance": 929.08,
+        "luminanceStdDev": 30.48,
+        "dynamicRange": 19,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.007168,
+          "changedPixelRatio": 0.055681,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0266,
+          "safeBackgroundStdDev": 34.68,
+          "edgeDensity": 0.11716,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 2.98,
+          "localEdgeContrastP75": 3.09,
+          "localEdgeContrastP90": 3.14,
+          "bestOverlayContrast": 13.71,
+          "effectiveContrast": 3.14,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Motion Canvas and Manim run 100% open source!"
+        },
+        "flags": []
+      },
+      {
+        "index": 25,
+        "timestamp": 12.5,
+        "meanLuminance": 21.93,
+        "luminanceVariance": 928.51,
+        "luminanceStdDev": 30.47,
+        "dynamicRange": 19,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.007391,
+          "changedPixelRatio": 0.055981,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0266,
+          "safeBackgroundStdDev": 34.68,
+          "edgeDensity": 0.1089,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 2.98,
+          "localEdgeContrastP75": 3.09,
+          "localEdgeContrastP90": 3.15,
+          "bestOverlayContrast": 13.71,
+          "effectiveContrast": 3.15,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Motion Canvas and Manim run 100% open source!"
+        },
+        "flags": []
+      },
+      {
+        "index": 26,
+        "timestamp": 13,
+        "meanLuminance": 21.91,
+        "luminanceVariance": 929.45,
+        "luminanceStdDev": 30.49,
+        "dynamicRange": 16,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.0073,
+          "changedPixelRatio": 0.053532,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0266,
+          "safeBackgroundStdDev": 34.7,
+          "edgeDensity": 0.10904,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3,
+          "localEdgeContrastP75": 3.11,
+          "localEdgeContrastP90": 3.21,
+          "bestOverlayContrast": 13.71,
+          "effectiveContrast": 3.21,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Motion Canvas and Manim run 100% open source!"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "checks": {
+    "video_stream": {
+      "passed": true,
+      "message": "Video stream OK (h264, 1920x1080, yuv420p)"
+    },
+    "resolution_fps": {
+      "passed": true,
+      "message": "Resolution & timing OK (1920x1080 16:9 @ 30.0007 fps, 398 frames)"
+    },
+    "duration_match": {
+      "passed": true,
+      "message": "Duration verified (13.28s)"
+    },
+    "audio_stream": {
+      "passed": true,
+      "message": "Audio stream OK (aac, 24000 Hz, 1ch)"
+    },
+    "audio_no_clipping": {
+      "passed": true,
+      "message": "True Peak -1.50 dBTP (limit <= -1.0 dBTP)"
+    },
+    "audio_voice_audible": {
+      "passed": true,
+      "message": "Integrated loudness -16.10 LUFS (audible range -36..-5 LUFS)"
+    },
+    "no_blank_frames": {
+      "passed": true,
+      "message": "No blank/solid-color frames across 27 sampled frames"
+    },
+    "no_frozen_intervals": {
+      "passed": true,
+      "message": "Motion verified (max static stretch 0.00s <= 2.5s)"
+    },
+    "subtitle_safe_area_contrast": {
+      "passed": true,
+      "message": "Subtitle safe-area & contrast OK (min edge contrast 3.14:1)"
+    }
+  },
+  "warnings": [],
+  "failures": []
+}

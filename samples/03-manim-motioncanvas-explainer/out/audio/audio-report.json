@@ -1,0 +1,121 @@
+{
+  "duration": 13.414667,
+  "fps": 30,
+  "sampleRate": 24000,
+  "frameCount": 403,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.08,
+      "end": 2.583,
+      "duration": 2.503,
+      "text": "How does a damped spring settle cleanly?",
+      "emotion": "curious",
+      "speaker": "sage",
+      "voice": "bm_george:0.80,am_michael:0.20",
+      "backend": "kokoro"
+    },
+    {
+      "index": 1,
+      "start": 2.883,
+      "end": 5.4287,
+      "duration": 2.5457,
+      "text": "Decay shapes the wave; tangents show speed!",
+      "emotion": "excited",
+      "speaker": "nova",
+      "voice": "af_heart:0.70,af_bella:0.30",
+      "backend": "kokoro"
+    },
+    {
+      "index": 2,
+      "start": 5.7287,
+      "end": 9.2983,
+      "duration": 3.5697,
+      "text": "A rotating vector projects pure sine waves.",
+      "emotion": "thinking",
+      "speaker": "sage",
+      "voice": "bm_george:0.80,am_michael:0.20",
+      "backend": "kokoro"
+    },
+    {
+      "index": 3,
+      "start": 9.5983,
+      "end": 13.2747,
+      "duration": 3.6763,
+      "text": "Motion Canvas and Manim run 100% open source!",
+      "emotion": "happy",
+      "speaker": "nova",
+      "voice": "af_heart:0.70,af_bella:0.30",
+      "backend": "kokoro"
+    }
+  ],
+  "music": {
+    "duration": 13.4147,
+    "bpm": 96.0,
+    "beat_interval": 0.625,
+    "beat_times": [
+      0.0,
+      0.625,
+      1.25,
+      1.875,
+      2.5,
+      3.125,
+      3.75,
+      4.375,
+      5.0,
+      5.625,
+      6.25,
+      6.875,
+      7.5,
+      8.125,
+      8.75,
+      9.375,
+      10.0,
+      10.625,
+      11.25,
+      11.875,
+      12.5,
+      13.125
+    ],
+    "bar_times": [
+      0.0,
+      0.08,
+      2.883,
+      5.7287,
+      9.5983
+    ]
+  },
+  "sfxCount": 4,
+  "mastering": {
+    "output_path": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/audio/mix.wav",
+    "target_i": -16.0,
+    "target_tp": -1.5,
+    "loudnorm_stats": {
+      "input_i": "-21.46",
+      "input_tp": "-2.67",
+      "input_lra": "3.10",
+      "input_thresh": "-31.89",
+      "output_i": "-16.11",
+      "output_tp": "-1.50",
+      "output_lra": "2.00",
+      "output_thresh": "-26.60",
+      "normalization_type": "dynamic",
+      "target_offset": "0.11"
+    },
+    "ebur128": {
+      "integrated_lufs": -16.1,
+      "threshold_lufs": -26.6,
+      "lra_lu": 2.0,
+      "true_peak_dbtp": -1.5,
+      "passes_true_peak": true
+    }
+  },
+  "outputs": {
+    "narration": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/audio/narration.wav",
+    "mix": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/audio/mix.wav",
+    "visemes": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/audio/visemes.json",
+    "captionsJson": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/audio/captions.json",
+    "captionsSrt": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/audio/captions.srt",
+    "captionsVtt": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/03-manim-motioncanvas-explainer/out/audio/captions.vtt"
+  }
+}

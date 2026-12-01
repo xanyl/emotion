@@ -473,3 +473,13 @@ def test_voice_auto_fetcher_and_setup_cli(tmp_path: Path, monkeypatch: pytest.Mo
     inv = list_voice_inventory(cache_dir=tmp_path)
     assert inv["cached"]["kokoro"] is not None
     assert "en_US-lessac-medium" in inv["cached"]["piper"]
+
+    # Also verify Kokoro models placed directly at cache_dir root are discovered.
+    from packages.audio.voices import ensure_kokoro_models  # noqa: PLC0415
+
+    flat_dir = tmp_path / "flat_cache"
+    flat_dir.mkdir()
+    (flat_dir / "kokoro-v1.0.onnx").write_bytes(b"FLAT")
+    (flat_dir / "voices-v1.0.bin").write_bytes(b"FLAT_VOICES")
+    found_flat = ensure_kokoro_models(cache_dir=flat_dir, auto_fetch=False)
+    assert found_flat == (flat_dir / "kokoro-v1.0.onnx", flat_dir / "voices-v1.0.bin")

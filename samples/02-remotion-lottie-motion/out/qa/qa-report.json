@@ -1,0 +1,1218 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-01T15:59:32.425Z",
+  "passed": true,
+  "videoPath": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/final.mp4",
+  "captionsPath": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/audio/captions.json",
+  "outDir": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/qa",
+  "artifacts": {
+    "contactSheet": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/qa/contact-sheet.png",
+    "reportJson": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/qa/qa-report.json",
+    "summaryMd": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/qa/qa-summary.md"
+  },
+  "contactSheet": {
+    "outPath": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/02-remotion-lottie-motion/out/qa/contact-sheet.png",
+    "width": 1476,
+    "height": 2820,
+    "tileCount": 16
+  },
+  "media": {
+    "formatName": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration": 14.549,
+    "sizeBytes": 8394667,
+    "bitrate": 4615941,
+    "video": {
+      "present": true,
+      "codec": "h264",
+      "width": 1080,
+      "height": 1920,
+      "aspectRatio": "9:16",
+      "fps": 30,
+      "frameCount": 436,
+      "frameCountSource": "header",
+      "pixFmt": "yuvj420p",
+      "duration": 14.533333
+    },
+    "audio": {
+      "present": true,
+      "codec": "aac",
+      "sampleRate": 48000,
+      "channels": 2,
+      "channelLayout": "stereo",
+      "duration": 14.549,
+      "bitrate": 317375
+    }
+  },
+  "audio": {
+    "hasAudio": true,
+    "integratedLufs": -16.3,
+    "loudnessRangeLu": 4.9,
+    "truePeakDbfs": -4.5,
+    "noClipping": true,
+    "voiceAudible": true,
+    "withinMasteringTarget": true
+  },
+  "visual": {
+    "sampledFrameCount": 29,
+    "sampleIntervalSec": 0.5,
+    "blankFrames": [],
+    "frozenIntervals": [],
+    "maxStaticStretchSec": 0,
+    "subtitleSafety": {
+      "safeBoxNormalized": {
+        "xMin": 0.08,
+        "xMax": 0.92,
+        "yMin": 0.62,
+        "yMax": 0.85,
+        "unsafeBottomY": 0.92,
+        "unsafeSideMargin": 0.04
+      },
+      "burnedInFramesDetected": 29,
+      "minObservedContrastRatio": 6.14,
+      "lowContrastFrames": [],
+      "unsafeMarginFrames": [],
+      "captionCueIssues": [],
+      "passed": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "timestamp": 0,
+        "meanLuminance": 31.37,
+        "luminanceVariance": 615.8,
+        "luminanceStdDev": 24.82,
+        "dynamicRange": 20,
+        "isBlank": false,
+        "deltaFromPrev": null,
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0132,
+          "safeBackgroundStdDev": 12.69,
+          "edgeDensity": 0.01132,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 8.17,
+          "localEdgeContrastP75": 19.81,
+          "localEdgeContrastP90": 20.62,
+          "bestOverlayContrast": 16.63,
+          "effectiveContrast": 20.62,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 1,
+        "timestamp": 0.5,
+        "meanLuminance": 32.41,
+        "luminanceVariance": 848.86,
+        "luminanceStdDev": 29.14,
+        "dynamicRange": 22,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.015218,
+          "changedPixelRatio": 0.046667,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0132,
+          "safeBackgroundStdDev": 12.67,
+          "edgeDensity": 0.00995,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 8.1,
+          "localEdgeContrastP75": 20.12,
+          "localEdgeContrastP90": 20.64,
+          "bestOverlayContrast": 16.61,
+          "effectiveContrast": 20.64,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "eMotion makes free Remotion and Lottie!"
+        },
+        "flags": []
+      },
+      {
+        "index": 2,
+        "timestamp": 1,
+        "meanLuminance": 32.39,
+        "luminanceVariance": 853.9,
+        "luminanceStdDev": 29.22,
+        "dynamicRange": 21,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.009701,
+          "changedPixelRatio": 0.027011,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0132,
+          "safeBackgroundStdDev": 12.68,
+          "edgeDensity": 0.00997,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 8.07,
+          "localEdgeContrastP75": 20.1,
+          "localEdgeContrastP90": 20.64,
+          "bestOverlayContrast": 16.62,
+          "effectiveContrast": 20.64,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "eMotion makes free Remotion and Lottie!"
+        },
+        "flags": []
+      },
+      {
+        "index": 3,
+        "timestamp": 1.5,
+        "meanLuminance": 32.45,
+        "luminanceVariance": 865.14,
+        "luminanceStdDev": 29.41,
+        "dynamicRange": 22,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008595,
+          "changedPixelRatio": 0.028874,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0132,
+          "safeBackgroundStdDev": 12.68,
+          "edgeDensity": 0.01325,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 7.93,
+          "localEdgeContrastP75": 8.58,
+          "localEdgeContrastP90": 20.46,
+          "bestOverlayContrast": 16.62,
+          "effectiveContrast": 20.46,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "eMotion makes free Remotion and Lottie!"
+        },
+        "flags": []
+      },
+      {
+        "index": 4,
+        "timestamp": 2,
+        "meanLuminance": 32.49,
+        "luminanceVariance": 866.98,
+        "luminanceStdDev": 29.44,
+        "dynamicRange": 22,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008414,
+          "changedPixelRatio": 0.032721,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0132,
+          "safeBackgroundStdDev": 12.69,
+          "edgeDensity": 0.01923,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.2,
+          "localEdgeContrastP75": 1.36,
+          "localEdgeContrastP90": 7.91,
+          "bestOverlayContrast": 16.61,
+          "effectiveContrast": 7.91,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "eMotion makes free Remotion and Lottie!"
+        },
+        "flags": []
+      },
+      {
+        "index": 5,
+        "timestamp": 2.5,
+        "meanLuminance": 31.52,
+        "luminanceVariance": 855.56,
+        "luminanceStdDev": 29.25,
+        "dynamicRange": 26,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.053118,
+          "changedPixelRatio": 0.572787,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.031,
+          "safeBackgroundStdDev": 34.17,
+          "edgeDensity": 0.03142,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 9.03,
+          "localEdgeContrastP75": 20.55,
+          "localEdgeContrastP90": 20.73,
+          "bestOverlayContrast": 12.96,
+          "effectiveContrast": 20.73,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 6,
+        "timestamp": 3,
+        "meanLuminance": 31.45,
+        "luminanceVariance": 841.81,
+        "luminanceStdDev": 29.01,
+        "dynamicRange": 27,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008757,
+          "changedPixelRatio": 0.021219,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.031,
+          "safeBackgroundStdDev": 34.19,
+          "edgeDensity": 0.03042,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 13.86,
+          "localEdgeContrastP75": 20.58,
+          "localEdgeContrastP90": 20.74,
+          "bestOverlayContrast": 12.96,
+          "effectiveContrast": 20.74,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Runs free in Codex, Muse AI, Gemini,\nClaude, and DeepSeek!"
+        },
+        "flags": []
+      },
+      {
+        "index": 7,
+        "timestamp": 3.5,
+        "meanLuminance": 31.52,
+        "luminanceVariance": 858.83,
+        "luminanceStdDev": 29.31,
+        "dynamicRange": 27,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008699,
+          "changedPixelRatio": 0.021683,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.031,
+          "safeBackgroundStdDev": 34.18,
+          "edgeDensity": 0.03039,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 15.08,
+          "localEdgeContrastP75": 20.58,
+          "localEdgeContrastP90": 20.73,
+          "bestOverlayContrast": 12.96,
+          "effectiveContrast": 20.73,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Runs free in Codex, Muse AI, Gemini,\nClaude, and DeepSeek!"
+        },
+        "flags": []
+      },
+      {
+        "index": 8,
+        "timestamp": 4,
+        "meanLuminance": 31.55,
+        "luminanceVariance": 861.91,
+        "luminanceStdDev": 29.36,
+        "dynamicRange": 27,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.00814,
+          "changedPixelRatio": 0.021448,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.031,
+          "safeBackgroundStdDev": 34.17,
+          "edgeDensity": 0.03059,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 11.21,
+          "localEdgeContrastP75": 20.56,
+          "localEdgeContrastP90": 20.73,
+          "bestOverlayContrast": 12.96,
+          "effectiveContrast": 20.73,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Runs free in Codex, Muse AI, Gemini,\nClaude, and DeepSeek!"
+        },
+        "flags": []
+      },
+      {
+        "index": 9,
+        "timestamp": 4.5,
+        "meanLuminance": 31.62,
+        "luminanceVariance": 862.62,
+        "luminanceStdDev": 29.37,
+        "dynamicRange": 27,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.00683,
+          "changedPixelRatio": 0.017124,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0311,
+          "safeBackgroundStdDev": 34.16,
+          "edgeDensity": 0.03029,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 17.16,
+          "localEdgeContrastP75": 20.57,
+          "localEdgeContrastP90": 20.73,
+          "bestOverlayContrast": 12.95,
+          "effectiveContrast": 20.73,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Runs free in Codex, Muse AI, Gemini,\nClaude, and DeepSeek!"
+        },
+        "flags": []
+      },
+      {
+        "index": 10,
+        "timestamp": 5,
+        "meanLuminance": 31.63,
+        "luminanceVariance": 864.17,
+        "luminanceStdDev": 29.4,
+        "dynamicRange": 27,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.005364,
+          "changedPixelRatio": 0.013997,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0311,
+          "safeBackgroundStdDev": 34.17,
+          "edgeDensity": 0.03036,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 14.06,
+          "localEdgeContrastP75": 20.57,
+          "localEdgeContrastP90": 20.73,
+          "bestOverlayContrast": 12.95,
+          "effectiveContrast": 20.73,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Runs free in Codex, Muse AI, Gemini,\nClaude, and DeepSeek!"
+        },
+        "flags": []
+      },
+      {
+        "index": 11,
+        "timestamp": 5.5,
+        "meanLuminance": 31.55,
+        "luminanceVariance": 851.57,
+        "luminanceStdDev": 29.18,
+        "dynamicRange": 27,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.005679,
+          "changedPixelRatio": 0.018107,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0311,
+          "safeBackgroundStdDev": 34.18,
+          "edgeDensity": 0.03245,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 8.88,
+          "localEdgeContrastP75": 20.39,
+          "localEdgeContrastP90": 20.7,
+          "bestOverlayContrast": 12.95,
+          "effectiveContrast": 20.7,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Runs free in Codex, Muse AI, Gemini,\nClaude, and DeepSeek!"
+        },
+        "flags": []
+      },
+      {
+        "index": 12,
+        "timestamp": 6,
+        "meanLuminance": 31.65,
+        "luminanceVariance": 873.64,
+        "luminanceStdDev": 29.56,
+        "dynamicRange": 27,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.006824,
+          "changedPixelRatio": 0.019391,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0311,
+          "safeBackgroundStdDev": 34.18,
+          "edgeDensity": 0.03036,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 14.32,
+          "localEdgeContrastP75": 20.57,
+          "localEdgeContrastP90": 20.73,
+          "bestOverlayContrast": 12.95,
+          "effectiveContrast": 20.73,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Runs free in Codex, Muse AI, Gemini,\nClaude, and DeepSeek!"
+        },
+        "flags": []
+      },
+      {
+        "index": 13,
+        "timestamp": 6.5,
+        "meanLuminance": 31.59,
+        "luminanceVariance": 868.52,
+        "luminanceStdDev": 29.47,
+        "dynamicRange": 26,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.007798,
+          "changedPixelRatio": 0.019314,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.031,
+          "safeBackgroundStdDev": 34.19,
+          "edgeDensity": 0.031,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 9.04,
+          "localEdgeContrastP75": 20.52,
+          "localEdgeContrastP90": 20.72,
+          "bestOverlayContrast": 12.96,
+          "effectiveContrast": 20.72,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Runs free in Codex, Muse AI, Gemini,\nClaude, and DeepSeek!"
+        },
+        "flags": []
+      },
+      {
+        "index": 14,
+        "timestamp": 7,
+        "meanLuminance": 31.61,
+        "luminanceVariance": 869.43,
+        "luminanceStdDev": 29.49,
+        "dynamicRange": 27,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008528,
+          "changedPixelRatio": 0.021332,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.031,
+          "safeBackgroundStdDev": 34.18,
+          "edgeDensity": 0.03024,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 16.14,
+          "localEdgeContrastP75": 20.56,
+          "localEdgeContrastP90": 20.73,
+          "bestOverlayContrast": 12.96,
+          "effectiveContrast": 20.73,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Runs free in Codex, Muse AI, Gemini,\nClaude, and DeepSeek!"
+        },
+        "flags": []
+      },
+      {
+        "index": 15,
+        "timestamp": 7.5,
+        "meanLuminance": 31.67,
+        "luminanceVariance": 871.39,
+        "luminanceStdDev": 29.52,
+        "dynamicRange": 26,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008404,
+          "changedPixelRatio": 0.020854,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.031,
+          "safeBackgroundStdDev": 34.18,
+          "edgeDensity": 0.03017,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 14.31,
+          "localEdgeContrastP75": 20.56,
+          "localEdgeContrastP90": 20.73,
+          "bestOverlayContrast": 12.96,
+          "effectiveContrast": 20.73,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Runs free in Codex, Muse AI, Gemini,\nClaude, and DeepSeek!"
+        },
+        "flags": []
+      },
+      {
+        "index": 16,
+        "timestamp": 8,
+        "meanLuminance": 33.33,
+        "luminanceVariance": 887.77,
+        "luminanceStdDev": 29.8,
+        "dynamicRange": 25,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.052296,
+          "changedPixelRatio": 0.570067,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0129,
+          "safeBackgroundStdDev": 11.99,
+          "edgeDensity": 0.01073,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 8.77,
+          "localEdgeContrastP75": 11.64,
+          "localEdgeContrastP90": 20.59,
+          "bestOverlayContrast": 16.69,
+          "effectiveContrast": 20.59,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Real human voices and exact lip-sync?"
+        },
+        "flags": []
+      },
+      {
+        "index": 17,
+        "timestamp": 8.5,
+        "meanLuminance": 33.3,
+        "luminanceVariance": 885.67,
+        "luminanceStdDev": 29.76,
+        "dynamicRange": 24,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.006923,
+          "changedPixelRatio": 0.018717,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0129,
+          "safeBackgroundStdDev": 11.99,
+          "edgeDensity": 0.00895,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 8.81,
+          "localEdgeContrastP75": 19.99,
+          "localEdgeContrastP90": 20.64,
+          "bestOverlayContrast": 16.69,
+          "effectiveContrast": 20.64,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Real human voices and exact lip-sync?"
+        },
+        "flags": []
+      },
+      {
+        "index": 18,
+        "timestamp": 9,
+        "meanLuminance": 33.37,
+        "luminanceVariance": 898.6,
+        "luminanceStdDev": 29.98,
+        "dynamicRange": 24,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.007232,
+          "changedPixelRatio": 0.022223,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0129,
+          "safeBackgroundStdDev": 12.01,
+          "edgeDensity": 0.00996,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 8.79,
+          "localEdgeContrastP75": 19.64,
+          "localEdgeContrastP90": 20.63,
+          "bestOverlayContrast": 16.68,
+          "effectiveContrast": 20.63,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Real human voices and exact lip-sync?"
+        },
+        "flags": []
+      },
+      {
+        "index": 19,
+        "timestamp": 9.5,
+        "meanLuminance": 33.37,
+        "luminanceVariance": 890.37,
+        "luminanceStdDev": 29.84,
+        "dynamicRange": 24,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008452,
+          "changedPixelRatio": 0.028601,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0129,
+          "safeBackgroundStdDev": 12.01,
+          "edgeDensity": 0.0125,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 8.67,
+          "localEdgeContrastP75": 9.83,
+          "localEdgeContrastP90": 20.53,
+          "bestOverlayContrast": 16.68,
+          "effectiveContrast": 20.53,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Real human voices and exact lip-sync?"
+        },
+        "flags": []
+      },
+      {
+        "index": 20,
+        "timestamp": 10,
+        "meanLuminance": 33.34,
+        "luminanceVariance": 901.47,
+        "luminanceStdDev": 30.02,
+        "dynamicRange": 24,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.009185,
+          "changedPixelRatio": 0.029486,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0129,
+          "safeBackgroundStdDev": 12,
+          "edgeDensity": 0.01798,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.21,
+          "localEdgeContrastP75": 7.65,
+          "localEdgeContrastP90": 8.75,
+          "bestOverlayContrast": 16.7,
+          "effectiveContrast": 8.75,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Real human voices and exact lip-sync?"
+        },
+        "flags": []
+      },
+      {
+        "index": 21,
+        "timestamp": 10.5,
+        "meanLuminance": 31.5,
+        "luminanceVariance": 789.23,
+        "luminanceStdDev": 28.09,
+        "dynamicRange": 19,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.027386,
+          "changedPixelRatio": 0.204393,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0133,
+          "safeBackgroundStdDev": 12.74,
+          "edgeDensity": 0.01041,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 7.06,
+          "localEdgeContrastP75": 20.04,
+          "localEdgeContrastP90": 20.63,
+          "bestOverlayContrast": 16.59,
+          "effectiveContrast": 20.63,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 22,
+        "timestamp": 11,
+        "meanLuminance": 31.54,
+        "luminanceVariance": 774.66,
+        "luminanceStdDev": 27.83,
+        "dynamicRange": 19,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.009447,
+          "changedPixelRatio": 0.021105,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0133,
+          "safeBackgroundStdDev": 12.64,
+          "edgeDensity": 0.00932,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 6.97,
+          "localEdgeContrastP75": 20.22,
+          "localEdgeContrastP90": 20.66,
+          "bestOverlayContrast": 16.59,
+          "effectiveContrast": 20.66,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Crisp 9 by 16 reels, verified by QA!"
+        },
+        "flags": []
+      },
+      {
+        "index": 23,
+        "timestamp": 11.5,
+        "meanLuminance": 31.58,
+        "luminanceVariance": 779.87,
+        "luminanceStdDev": 27.93,
+        "dynamicRange": 19,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008613,
+          "changedPixelRatio": 0.019029,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0133,
+          "safeBackgroundStdDev": 12.65,
+          "edgeDensity": 0.00936,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 6.97,
+          "localEdgeContrastP75": 20.21,
+          "localEdgeContrastP90": 20.63,
+          "bestOverlayContrast": 16.59,
+          "effectiveContrast": 20.63,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Crisp 9 by 16 reels, verified by QA!"
+        },
+        "flags": []
+      },
+      {
+        "index": 24,
+        "timestamp": 12,
+        "meanLuminance": 31.55,
+        "luminanceVariance": 781.3,
+        "luminanceStdDev": 27.95,
+        "dynamicRange": 20,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.007605,
+          "changedPixelRatio": 0.01969,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0133,
+          "safeBackgroundStdDev": 12.66,
+          "edgeDensity": 0.01118,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 6.89,
+          "localEdgeContrastP75": 19.83,
+          "localEdgeContrastP90": 20.59,
+          "bestOverlayContrast": 16.59,
+          "effectiveContrast": 20.59,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Crisp 9 by 16 reels, verified by QA!"
+        },
+        "flags": []
+      },
+      {
+        "index": 25,
+        "timestamp": 12.5,
+        "meanLuminance": 31.71,
+        "luminanceVariance": 802.95,
+        "luminanceStdDev": 28.34,
+        "dynamicRange": 19,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.007298,
+          "changedPixelRatio": 0.017848,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0133,
+          "safeBackgroundStdDev": 12.65,
+          "edgeDensity": 0.00938,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 6.96,
+          "localEdgeContrastP75": 20.16,
+          "localEdgeContrastP90": 20.63,
+          "bestOverlayContrast": 16.59,
+          "effectiveContrast": 20.63,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Crisp 9 by 16 reels, verified by QA!"
+        },
+        "flags": []
+      },
+      {
+        "index": 26,
+        "timestamp": 13,
+        "meanLuminance": 31.59,
+        "luminanceVariance": 782.02,
+        "luminanceStdDev": 27.96,
+        "dynamicRange": 19,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008168,
+          "changedPixelRatio": 0.019801,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0133,
+          "safeBackgroundStdDev": 12.66,
+          "edgeDensity": 0.00936,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 6.96,
+          "localEdgeContrastP75": 20.22,
+          "localEdgeContrastP90": 20.65,
+          "bestOverlayContrast": 16.59,
+          "effectiveContrast": 20.65,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Crisp 9 by 16 reels, verified by QA!"
+        },
+        "flags": []
+      },
+      {
+        "index": 27,
+        "timestamp": 13.5,
+        "meanLuminance": 31.49,
+        "luminanceVariance": 785.57,
+        "luminanceStdDev": 28.03,
+        "dynamicRange": 19,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008703,
+          "changedPixelRatio": 0.02645,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0132,
+          "safeBackgroundStdDev": 12.66,
+          "edgeDensity": 0.01548,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 5.84,
+          "localEdgeContrastP75": 6.91,
+          "localEdgeContrastP90": 7.84,
+          "bestOverlayContrast": 16.61,
+          "effectiveContrast": 7.84,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Crisp 9 by 16 reels, verified by QA!"
+        },
+        "flags": []
+      },
+      {
+        "index": 28,
+        "timestamp": 14,
+        "meanLuminance": 31.63,
+        "luminanceVariance": 799.52,
+        "luminanceStdDev": 28.28,
+        "dynamicRange": 20,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008576,
+          "changedPixelRatio": 0.027267,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.62,
+            "yMax": 0.85,
+            "unsafeBottomY": 0.92,
+            "unsafeSideMargin": 0.04
+          },
+          "safeMeanLuminance": 0.0132,
+          "safeBackgroundStdDev": 12.68,
+          "edgeDensity": 0.01869,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.2,
+          "localEdgeContrastP75": 5.86,
+          "localEdgeContrastP90": 6.14,
+          "bestOverlayContrast": 16.6,
+          "effectiveContrast": 6.14,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Crisp 9 by 16 reels, verified by QA!"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "checks": {
+    "video_stream": {
+      "passed": true,
+      "message": "Video stream OK (h264, 1080x1920, yuvj420p)"
+    },
+    "resolution_fps": {
+      "passed": true,
+      "message": "Resolution & timing OK (1080x1920 9:16 @ 30 fps, 436 frames)"
+    },
+    "duration_match": {
+      "passed": true,
+      "message": "Duration verified (14.55s)"
+    },
+    "audio_stream": {
+      "passed": true,
+      "message": "Audio stream OK (aac, 48000 Hz, 2ch)"
+    },
+    "audio_no_clipping": {
+      "passed": true,
+      "message": "True Peak -4.50 dBTP (limit <= -1.0 dBTP)"
+    },
+    "audio_voice_audible": {
+      "passed": true,
+      "message": "Integrated loudness -16.30 LUFS (audible range -36..-5 LUFS)"
+    },
+    "no_blank_frames": {
+      "passed": true,
+      "message": "No blank/solid-color frames across 29 sampled frames"
+    },
+    "no_frozen_intervals": {
+      "passed": true,
+      "message": "Motion verified (max static stretch 0.00s <= 2.5s)"
+    },
+    "subtitle_safe_area_contrast": {
+      "passed": true,
+      "message": "Subtitle safe-area & contrast OK (min edge contrast 6.14:1)"
+    }
+  },
+  "warnings": [],
+  "failures": []
+}
