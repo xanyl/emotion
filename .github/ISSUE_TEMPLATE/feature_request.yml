@@ -1,0 +1,22 @@
+name: Feature Request
+description: Suggest a new character rig, animation engine feature, SFX, or agent integration
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to build or improve?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Character Rigging & Emotions
+        - Offline TTS & Lip-Sync
+        - Remotion / Motion Canvas / Manim / Drawn / Rive
+        - Sound Design
+        - Visual QA
+        - Agent Skill / Installer (Codex, Muse AI, Gemini, Claude, DeepSeek)

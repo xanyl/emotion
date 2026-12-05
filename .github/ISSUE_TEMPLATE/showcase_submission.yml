@@ -1,0 +1,32 @@
+name: Showcase Video Submission
+description: Share a video you created with eMotion!
+title: "[Showcase]: "
+labels: ["showcase"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Video Title
+      placeholder: "e.g. How Transformers Work in 30 Seconds"
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine Used
+      options:
+        - drawn
+        - remotion
+        - motion-canvas
+        - manim
+        - rive
+        - hybrid
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Link to video / GIF + manifest notes
+      description: Share your MP4/GIF, which AI agent you used (Codex, Muse AI, Gemini, Claude, DeepSeek), and any tips!
+    validations:
+      required: true

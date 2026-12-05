@@ -18,7 +18,18 @@
 | Kokoro `nova`/`atlas`/`spark` · `CharacterRig2D` · Line Boil · `-16.3 LUFS` | Remotion v4 · `@remotion/lottie` · `OpenStateMachine` · `-16.3 LUFS` | Motion Canvas v3 + Manim CE v0.22 · `sage`/`nova` · `-16.1 LUFS` |
 | [Watch MP4](samples/01-emotion-rig-lipsync/out/final.mp4) · [QA Sheet](samples/01-emotion-rig-lipsync/out/qa/contact-sheet.png) | [Watch MP4](samples/02-remotion-lottie-motion/out/final.mp4) · [QA Sheet](samples/02-remotion-lottie-motion/out/qa/contact-sheet.png) | [Watch MP4](samples/03-manim-motioncanvas-explainer/out/final.mp4) · [QA Sheet](samples/03-manim-motioncanvas-explainer/out/qa/contact-sheet.png) |
 
-See [`samples/README.md`](samples/README.md) or download standalone assets from the [v0.1.0 Release](https://github.com/xanyl/emotion/releases/tag/v0.1.0).
+See [`samples/README.md`](samples/README.md), browse the [Live Showcase Page](https://xanyl.github.io/emotion/), or download standalone assets from the [v0.1.0 Release](https://github.com/xanyl/emotion/releases/tag/v0.1.0).
+
+```mermaid
+flowchart LR
+  P["Prompt / Script / /swarm"] --> A["Offline Multi-Speaker TTS (Kokoro v1.0 / Piper)"]
+  A --> V["Preston Blair Visemes + .srt/.vtt + SFX & -16 LUFS Mix"]
+  V --> E{"Engine Router"}
+  E --> E1["Drawn + 2-Bone IK"]
+  E --> E2["Remotion + Lottie + Rive"]
+  E --> E3["Motion Canvas + Manim CE"]
+  E1 & E2 & E3 --> Q["Automated Visual QA + Contact Sheet"]
+```
 
 ---
 
@@ -170,6 +181,13 @@ emotion/
 ├── README.md                       # This file
 └── LICENSE                         # MIT License
 ```
+
+## Contributing & Community
+
+Contributions are welcome — from new character rigs and procedural SFX to Remotion/Manim templates and showcase videos:
+
+- Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+- Share your creations via a [Showcase Submission](https://github.com/xanyl/emotion/issues/new?template=showcase_submission.yml)
 
 ## License
 

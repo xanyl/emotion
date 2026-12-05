@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>eMotion — 100% Free &amp; Open-Source AI Video &amp; Animation Studio</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --purple: #a855f7;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #0ea5e918, transparent 45%),
+                  radial-gradient(circle at 80% 10%, #a855f718, transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 24px 80px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid #38bdf855; background: #38bdf815; color: var(--accent);
+      font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.1; margin: 16px 0 12px; letter-spacing: -0.03em; }
+    .lead { color: var(--muted); font-size: 1.12rem; max-width: 760px; margin: 0 0 28px; }
+    .install-box {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 20px; margin-bottom: 42px;
+    }
+    .install-box code {
+      flex: 1; min-width: 260px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #e2e8f0; font-size: 0.95rem; overflow-x: auto;
+    }
+    .btn {
+      cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px;
+      font-weight: 700; font-size: 0.9rem; text-decoration: none; display: inline-block;
+    }
+    .btn-primary { background: var(--accent); color: #020617; }
+    .btn-ghost { background: #1e293b; color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card video { width: 100%; background: #020617; display: block; max-height: 360px; }
+    .card-body { padding: 18px 20px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .card h3 { margin: 0; font-size: 1.15rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .badge-ok {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: #22c55e20; color: var(--green); font-size: 12px; font-weight: 700;
+    }
+    .links { margin-top: auto; padding-top: 10px; display: flex; gap: 14px; font-size: 0.9rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="pill">100% Free &amp; Open-Source · Zero Paid Media APIs</span>
+    <h1>eMotion Video &amp; Animation Studio</h1>
+    <p class="lead">
+      Multi-engine AI video creation skill &amp; automation pipeline for <strong>Codex</strong>, <strong>Muse AI</strong>,
+      <strong>Gemini / Antigravity</strong>, <strong>Claude Code</strong>, <strong>DeepSeek</strong>, and <strong>/swarm</strong>.
+      Powered locally by Kokoro-ONNX v1.0, Piper, Remotion OSS, Motion Canvas, Manim CE, Lottie, Rive, and Visual QA.
+    </p>
+
+    <div class="install-box">
+      <code id="installCmd">curl -fsSL https://raw.githubusercontent.com/xanyl/emotion/main/install.sh | bash</code>
+      <button class="btn btn-primary" onclick="copyCmd()">Copy Install</button>
+      <a class="btn btn-ghost" href="https://github.com/xanyl/emotion" target="_blank" rel="noreferrer">GitHub Repo</a>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="https://raw.githubusercontent.com/xanyl/emotion/main/samples/01-emotion-rig-lipsync/out/qa/contact-sheet.png">
+          <source src="https://github.com/xanyl/emotion/releases/download/v0.1.0/sample-01-emotion-rig-lipsync.mp4" type="video/mp4" />
+        </video>
+        <div class="card-body">
+          <div><span class="badge-ok">QA PASS · -16.3 LUFS</span></div>
+          <h3>1. Drawn Rig &amp; Multi-Speaker Lip-Sync</h3>
+          <p class="meta">16:9 · 30fps · Kokoro <code>nova</code>, <code>atlas</code>, <code>spark</code> · 2-Bone IK · Line Boil · Preston Blair Visemes</p>
+          <div class="links">
+            <a href="https://github.com/xanyl/emotion/blob/main/samples/01-emotion-rig-lipsync/manifest.json">Manifest</a>
+            <a href="https://github.com/xanyl/emotion/blob/main/samples/01-emotion-rig-lipsync/out/qa/contact-sheet.png">Contact Sheet</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="https://raw.githubusercontent.com/xanyl/emotion/main/samples/02-remotion-lottie-motion/out/qa/contact-sheet.png">
+          <source src="https://github.com/xanyl/emotion/releases/download/v0.1.0/sample-02-remotion-lottie-motion.mp4" type="video/mp4" />
+        </video>
+        <div class="card-body">
+          <div><span class="badge-ok">QA PASS · -16.3 LUFS</span></div>
+          <h3>2. Portrait Remotion + Lottie + Rive</h3>
+          <p class="meta">9:16 · 30fps · Remotion v4 · <code>@remotion/lottie</code> · <code>OpenStateMachine</code> · Kokoro Voices</p>
+          <div class="links">
+            <a href="https://github.com/xanyl/emotion/blob/main/samples/02-remotion-lottie-motion/manifest.json">Manifest</a>
+            <a href="https://github.com/xanyl/emotion/blob/main/samples/02-remotion-lottie-motion/badge.lottie.json">Lottie JSON</a>
+            <a href="https://github.com/xanyl/emotion/blob/main/samples/02-remotion-lottie-motion/out/qa/contact-sheet.png">Contact Sheet</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <video controls playsinline preload="metadata" poster="https://raw.githubusercontent.com/xanyl/emotion/main/samples/03-manim-motioncanvas-explainer/out/qa/contact-sheet.png">
+          <source src="https://github.com/xanyl/emotion/releases/download/v0.1.0/sample-03-manim-motioncanvas-explainer.mp4" type="video/mp4" />
+        </video>
+        <div class="card-body">
+          <div><span class="badge-ok">QA PASS · -16.1 LUFS</span></div>
+          <h3>3. Hybrid Motion Canvas + Manim CE</h3>
+          <p class="meta">16:9 · 30fps · Motion Canvas v3 + Manim CE v0.22 · <code>sage</code> &amp; <code>nova</code> · Auto-Ducked Bed</p>
+          <div class="links">
+            <a href="https://github.com/xanyl/emotion/blob/main/samples/03-manim-motioncanvas-explainer/manifest.json">Manifest</a>
+            <a href="https://github.com/xanyl/emotion/blob/main/samples/03-manim-motioncanvas-explainer/out/qa/contact-sheet.png">Contact Sheet</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="footer">
+      MIT Licensed · Built for Codex, Muse AI, Gemini CLI / Antigravity, Claude Code, DeepSeek &amp; <code>/swarm</code>.
+      <a href="https://github.com/xanyl/emotion/blob/main/CONTRIBUTING.md">Contribute on GitHub</a>
+    </div>
+  </div>
+  <script>
+    function copyCmd() {
+      navigator.clipboard.writeText(document.getElementById('installCmd').textContent);
+      event.target.textContent = 'Copied!';
+      setTimeout(() => { event.target.textContent = 'Copy Install'; }, 1800);
+    }
+  </script>
+</body>
+</html>
