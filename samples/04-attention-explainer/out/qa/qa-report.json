@@ -1,0 +1,1104 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-06T05:45:35.614Z",
+  "passed": true,
+  "videoPath": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/final.mp4",
+  "captionsPath": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/audio/captions.json",
+  "outDir": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/qa",
+  "artifacts": {
+    "contactSheet": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/qa/contact-sheet.png",
+    "reportJson": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/qa/qa-report.json",
+    "summaryMd": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/qa/qa-summary.md"
+  },
+  "contactSheet": {
+    "outPath": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/qa/contact-sheet.png",
+    "width": 1876,
+    "height": 1396,
+    "tileCount": 16
+  },
+  "media": {
+    "formatName": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration": 13.019,
+    "sizeBytes": 1947514,
+    "bitrate": 1196721,
+    "video": {
+      "present": true,
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "fps": 30.0008,
+      "frameCount": 390,
+      "frameCountSource": "header",
+      "pixFmt": "yuv420p",
+      "duration": 12.999674
+    },
+    "audio": {
+      "present": true,
+      "codec": "aac",
+      "sampleRate": 24000,
+      "channels": 1,
+      "channelLayout": "mono",
+      "duration": 13.013333,
+      "bitrate": 128844
+    }
+  },
+  "audio": {
+    "hasAudio": true,
+    "integratedLufs": -16.1,
+    "loudnessRangeLu": 1.8,
+    "truePeakDbfs": -1.5,
+    "noClipping": true,
+    "voiceAudible": true,
+    "withinMasteringTarget": true
+  },
+  "visual": {
+    "sampledFrameCount": 26,
+    "sampleIntervalSec": 0.5,
+    "blankFrames": [],
+    "frozenIntervals": [],
+    "maxStaticStretchSec": 0,
+    "subtitleSafety": {
+      "safeBoxNormalized": {
+        "xMin": 0.08,
+        "xMax": 0.92,
+        "yMin": 0.72,
+        "yMax": 0.93,
+        "unsafeBottomY": 0.965,
+        "unsafeSideMargin": 0.03
+      },
+      "burnedInFramesDetected": 26,
+      "minObservedContrastRatio": 3.17,
+      "lowContrastFrames": [],
+      "unsafeMarginFrames": [],
+      "captionCueIssues": [],
+      "passed": true
+    },
+    "frames": [
+      {
+        "index": 0,
+        "timestamp": 0,
+        "meanLuminance": 20.74,
+        "luminanceVariance": 740.49,
+        "luminanceStdDev": 27.21,
+        "dynamicRange": 15,
+        "isBlank": false,
+        "deltaFromPrev": null,
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0275,
+          "safeBackgroundStdDev": 35.67,
+          "edgeDensity": 0.1023,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 2.91,
+          "localEdgeContrastP75": 3.04,
+          "localEdgeContrastP90": 8.86,
+          "bestOverlayContrast": 13.55,
+          "effectiveContrast": 8.86,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 1,
+        "timestamp": 0.5,
+        "meanLuminance": 21.59,
+        "luminanceVariance": 869.54,
+        "luminanceStdDev": 29.49,
+        "dynamicRange": 16,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.010717,
+          "changedPixelRatio": 0.059102,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0277,
+          "safeBackgroundStdDev": 35.83,
+          "edgeDensity": 0.113,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.19,
+          "localEdgeContrastP75": 3.3,
+          "localEdgeContrastP90": 3.39,
+          "bestOverlayContrast": 13.51,
+          "effectiveContrast": 3.39,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "How does a Transformer know which words matter?"
+        },
+        "flags": []
+      },
+      {
+        "index": 2,
+        "timestamp": 1,
+        "meanLuminance": 21.7,
+        "luminanceVariance": 868.35,
+        "luminanceStdDev": 29.47,
+        "dynamicRange": 17,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008935,
+          "changedPixelRatio": 0.055195,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0278,
+          "safeBackgroundStdDev": 35.82,
+          "edgeDensity": 0.10392,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.24,
+          "localEdgeContrastP75": 3.37,
+          "localEdgeContrastP90": 3.45,
+          "bestOverlayContrast": 13.5,
+          "effectiveContrast": 3.45,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "How does a Transformer know which words matter?"
+        },
+        "flags": []
+      },
+      {
+        "index": 3,
+        "timestamp": 1.5,
+        "meanLuminance": 21.83,
+        "luminanceVariance": 869.2,
+        "luminanceStdDev": 29.48,
+        "dynamicRange": 20,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.00922,
+          "changedPixelRatio": 0.057805,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0278,
+          "safeBackgroundStdDev": 35.83,
+          "edgeDensity": 0.10373,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.24,
+          "localEdgeContrastP75": 3.37,
+          "localEdgeContrastP90": 3.47,
+          "bestOverlayContrast": 13.5,
+          "effectiveContrast": 3.47,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "How does a Transformer know which words matter?"
+        },
+        "flags": []
+      },
+      {
+        "index": 4,
+        "timestamp": 2,
+        "meanLuminance": 21.85,
+        "luminanceVariance": 869.92,
+        "luminanceStdDev": 29.49,
+        "dynamicRange": 20,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.008686,
+          "changedPixelRatio": 0.052841,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0278,
+          "safeBackgroundStdDev": 35.84,
+          "edgeDensity": 0.11368,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.21,
+          "localEdgeContrastP75": 3.35,
+          "localEdgeContrastP90": 3.42,
+          "bestOverlayContrast": 13.5,
+          "effectiveContrast": 3.42,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "How does a Transformer know which words matter?"
+        },
+        "flags": []
+      },
+      {
+        "index": 5,
+        "timestamp": 2.5,
+        "meanLuminance": 21.74,
+        "luminanceVariance": 870.2,
+        "luminanceStdDev": 29.5,
+        "dynamicRange": 18,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.009204,
+          "changedPixelRatio": 0.059434,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0278,
+          "safeBackgroundStdDev": 35.85,
+          "edgeDensity": 0.11451,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.24,
+          "localEdgeContrastP75": 3.36,
+          "localEdgeContrastP90": 3.43,
+          "bestOverlayContrast": 13.5,
+          "effectiveContrast": 3.43,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "How does a Transformer know which words matter?"
+        },
+        "flags": []
+      },
+      {
+        "index": 6,
+        "timestamp": 3,
+        "meanLuminance": 21.59,
+        "luminanceVariance": 869.84,
+        "luminanceStdDev": 29.49,
+        "dynamicRange": 16,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.009365,
+          "changedPixelRatio": 0.060836,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0278,
+          "safeBackgroundStdDev": 35.85,
+          "edgeDensity": 0.10965,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.24,
+          "localEdgeContrastP75": 3.37,
+          "localEdgeContrastP90": 3.43,
+          "bestOverlayContrast": 13.5,
+          "effectiveContrast": 3.43,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "How does a Transformer know which words matter?"
+        },
+        "flags": []
+      },
+      {
+        "index": 7,
+        "timestamp": 3.5,
+        "meanLuminance": 4.56,
+        "luminanceVariance": 729.07,
+        "luminanceStdDev": 27,
+        "dynamicRange": 7,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.104757,
+          "changedPixelRatio": 0.968126,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0311,
+          "safeBackgroundStdDev": 43.52,
+          "edgeDensity": 0.10099,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.37,
+          "localEdgeContrastP75": 11.15,
+          "localEdgeContrastP90": 11.35,
+          "bestOverlayContrast": 12.95,
+          "effectiveContrast": 11.35,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 8,
+        "timestamp": 4,
+        "meanLuminance": 5.44,
+        "luminanceVariance": 928.13,
+        "luminanceStdDev": 30.47,
+        "dynamicRange": 8,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.004356,
+          "changedPixelRatio": 0.009005,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0311,
+          "safeBackgroundStdDev": 43.53,
+          "edgeDensity": 0.1005,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.39,
+          "localEdgeContrastP75": 11.15,
+          "localEdgeContrastP90": 11.35,
+          "bestOverlayContrast": 12.95,
+          "effectiveContrast": 11.35,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Each token compares its Query vector to Keys!"
+        },
+        "flags": []
+      },
+      {
+        "index": 9,
+        "timestamp": 4.5,
+        "meanLuminance": 5.47,
+        "luminanceVariance": 934.39,
+        "luminanceStdDev": 30.57,
+        "dynamicRange": 8,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.001494,
+          "changedPixelRatio": 0.003054,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0312,
+          "safeBackgroundStdDev": 43.59,
+          "edgeDensity": 0.10021,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.39,
+          "localEdgeContrastP75": 11.15,
+          "localEdgeContrastP90": 11.37,
+          "bestOverlayContrast": 12.93,
+          "effectiveContrast": 11.37,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Each token compares its Query vector to Keys!"
+        },
+        "flags": []
+      },
+      {
+        "index": 10,
+        "timestamp": 5,
+        "meanLuminance": 5.4,
+        "luminanceVariance": 922.08,
+        "luminanceStdDev": 30.37,
+        "dynamicRange": 8,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.001093,
+          "changedPixelRatio": 0.002581,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0312,
+          "safeBackgroundStdDev": 43.59,
+          "edgeDensity": 0.10027,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.39,
+          "localEdgeContrastP75": 11.16,
+          "localEdgeContrastP90": 11.37,
+          "bestOverlayContrast": 12.93,
+          "effectiveContrast": 11.37,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Each token compares its Query vector to Keys!"
+        },
+        "flags": []
+      },
+      {
+        "index": 11,
+        "timestamp": 5.5,
+        "meanLuminance": 5.42,
+        "luminanceVariance": 928.18,
+        "luminanceStdDev": 30.47,
+        "dynamicRange": 8,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.000988,
+          "changedPixelRatio": 0.002291,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0312,
+          "safeBackgroundStdDev": 43.59,
+          "edgeDensity": 0.10027,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.39,
+          "localEdgeContrastP75": 11.16,
+          "localEdgeContrastP90": 11.37,
+          "bestOverlayContrast": 12.93,
+          "effectiveContrast": 11.37,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Each token compares its Query vector to Keys!"
+        },
+        "flags": []
+      },
+      {
+        "index": 12,
+        "timestamp": 6,
+        "meanLuminance": 5.47,
+        "luminanceVariance": 934.02,
+        "luminanceStdDev": 30.56,
+        "dynamicRange": 8,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.001317,
+          "changedPixelRatio": 0.002582,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0312,
+          "safeBackgroundStdDev": 43.63,
+          "edgeDensity": 0.1004,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.39,
+          "localEdgeContrastP75": 11.17,
+          "localEdgeContrastP90": 11.37,
+          "bestOverlayContrast": 12.92,
+          "effectiveContrast": 11.37,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Each token compares its Query vector to Keys!"
+        },
+        "flags": []
+      },
+      {
+        "index": 13,
+        "timestamp": 6.5,
+        "meanLuminance": 6.28,
+        "luminanceVariance": 795,
+        "luminanceStdDev": 28.2,
+        "dynamicRange": 21,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.032894,
+          "changedPixelRatio": 0.142601,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0254,
+          "safeBackgroundStdDev": 39.43,
+          "edgeDensity": 0.0908,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 5.95,
+          "localEdgeContrastP75": 6.08,
+          "localEdgeContrastP90": 6.16,
+          "bestOverlayContrast": 13.93,
+          "effectiveContrast": 6.16,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Softmax turns scores into weights on Values."
+        },
+        "flags": []
+      },
+      {
+        "index": 14,
+        "timestamp": 7,
+        "meanLuminance": 7.4,
+        "luminanceVariance": 931.88,
+        "luminanceStdDev": 30.53,
+        "dynamicRange": 21,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.006448,
+          "changedPixelRatio": 0.024497,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0255,
+          "safeBackgroundStdDev": 39.57,
+          "edgeDensity": 0.08513,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 5.97,
+          "localEdgeContrastP75": 6.06,
+          "localEdgeContrastP90": 20.52,
+          "bestOverlayContrast": 13.9,
+          "effectiveContrast": 20.52,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Softmax turns scores into weights on Values."
+        },
+        "flags": []
+      },
+      {
+        "index": 15,
+        "timestamp": 7.5,
+        "meanLuminance": 7.53,
+        "luminanceVariance": 950.59,
+        "luminanceStdDev": 30.83,
+        "dynamicRange": 21,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.00136,
+          "changedPixelRatio": 0.003286,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0256,
+          "safeBackgroundStdDev": 39.65,
+          "edgeDensity": 0.08899,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 6,
+          "localEdgeContrastP75": 6.16,
+          "localEdgeContrastP90": 10.48,
+          "bestOverlayContrast": 13.88,
+          "effectiveContrast": 10.48,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Softmax turns scores into weights on Values."
+        },
+        "flags": []
+      },
+      {
+        "index": 16,
+        "timestamp": 8,
+        "meanLuminance": 7.54,
+        "luminanceVariance": 951,
+        "luminanceStdDev": 30.84,
+        "dynamicRange": 21,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.004413,
+          "changedPixelRatio": 0.010263,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0255,
+          "safeBackgroundStdDev": 39.6,
+          "edgeDensity": 0.08573,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 5.91,
+          "localEdgeContrastP75": 6.12,
+          "localEdgeContrastP90": 20.92,
+          "bestOverlayContrast": 13.9,
+          "effectiveContrast": 20.92,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Softmax turns scores into weights on Values."
+        },
+        "flags": []
+      },
+      {
+        "index": 17,
+        "timestamp": 8.5,
+        "meanLuminance": 7.52,
+        "luminanceVariance": 950.53,
+        "luminanceStdDev": 30.83,
+        "dynamicRange": 21,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.0059,
+          "changedPixelRatio": 0.015355,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0255,
+          "safeBackgroundStdDev": 39.6,
+          "edgeDensity": 0.08507,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 5.91,
+          "localEdgeContrastP75": 6.17,
+          "localEdgeContrastP90": 20.94,
+          "bestOverlayContrast": 13.9,
+          "effectiveContrast": 20.94,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Softmax turns scores into weights on Values."
+        },
+        "flags": []
+      },
+      {
+        "index": 18,
+        "timestamp": 9,
+        "meanLuminance": 7.54,
+        "luminanceVariance": 951.57,
+        "luminanceStdDev": 30.85,
+        "dynamicRange": 21,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.005973,
+          "changedPixelRatio": 0.015779,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0255,
+          "safeBackgroundStdDev": 39.6,
+          "edgeDensity": 0.08492,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 5.93,
+          "localEdgeContrastP75": 6.17,
+          "localEdgeContrastP90": 20.94,
+          "bestOverlayContrast": 13.9,
+          "effectiveContrast": 20.94,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Softmax turns scores into weights on Values."
+        },
+        "flags": []
+      },
+      {
+        "index": 19,
+        "timestamp": 9.5,
+        "meanLuminance": 7.53,
+        "luminanceVariance": 952.04,
+        "luminanceStdDev": 30.86,
+        "dynamicRange": 21,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.005669,
+          "changedPixelRatio": 0.015138,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0256,
+          "safeBackgroundStdDev": 39.61,
+          "edgeDensity": 0.08566,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 5.91,
+          "localEdgeContrastP75": 6.12,
+          "localEdgeContrastP90": 20.92,
+          "bestOverlayContrast": 13.9,
+          "effectiveContrast": 20.92,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Softmax turns scores into weights on Values."
+        },
+        "flags": []
+      },
+      {
+        "index": 20,
+        "timestamp": 10,
+        "meanLuminance": 18.97,
+        "luminanceVariance": 412.26,
+        "luminanceStdDev": 20.3,
+        "dynamicRange": 16,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.095999,
+          "changedPixelRatio": 0.922677,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0258,
+          "safeBackgroundStdDev": 34.18,
+          "edgeDensity": 0.09676,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 1.65,
+          "localEdgeContrastP75": 1.76,
+          "localEdgeContrastP90": 7.79,
+          "bestOverlayContrast": 13.86,
+          "effectiveContrast": 7.79,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": null
+        },
+        "flags": []
+      },
+      {
+        "index": 21,
+        "timestamp": 10.5,
+        "meanLuminance": 21.52,
+        "luminanceVariance": 856.56,
+        "luminanceStdDev": 29.27,
+        "dynamicRange": 15,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.017032,
+          "changedPixelRatio": 0.054134,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0265,
+          "safeBackgroundStdDev": 34.6,
+          "edgeDensity": 0.10084,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.01,
+          "localEdgeContrastP75": 3.13,
+          "localEdgeContrastP90": 3.34,
+          "bestOverlayContrast": 13.73,
+          "effectiveContrast": 3.34,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Every token blends context across the sequence!"
+        },
+        "flags": []
+      },
+      {
+        "index": 22,
+        "timestamp": 11,
+        "meanLuminance": 21.57,
+        "luminanceVariance": 856.48,
+        "luminanceStdDev": 29.27,
+        "dynamicRange": 17,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.007219,
+          "changedPixelRatio": 0.051696,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0265,
+          "safeBackgroundStdDev": 34.61,
+          "edgeDensity": 0.10762,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3,
+          "localEdgeContrastP75": 3.1,
+          "localEdgeContrastP90": 3.2,
+          "bestOverlayContrast": 13.72,
+          "effectiveContrast": 3.2,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Every token blends context across the sequence!"
+        },
+        "flags": []
+      },
+      {
+        "index": 23,
+        "timestamp": 11.5,
+        "meanLuminance": 21.75,
+        "luminanceVariance": 856.69,
+        "luminanceStdDev": 29.27,
+        "dynamicRange": 19,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.007373,
+          "changedPixelRatio": 0.059047,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0266,
+          "safeBackgroundStdDev": 34.64,
+          "edgeDensity": 0.10915,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3,
+          "localEdgeContrastP75": 3.1,
+          "localEdgeContrastP90": 3.18,
+          "bestOverlayContrast": 13.71,
+          "effectiveContrast": 3.18,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Every token blends context across the sequence!"
+        },
+        "flags": []
+      },
+      {
+        "index": 24,
+        "timestamp": 12,
+        "meanLuminance": 21.72,
+        "luminanceVariance": 857.61,
+        "luminanceStdDev": 29.29,
+        "dynamicRange": 19,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.006954,
+          "changedPixelRatio": 0.054098,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0266,
+          "safeBackgroundStdDev": 34.65,
+          "edgeDensity": 0.11335,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3,
+          "localEdgeContrastP75": 3.11,
+          "localEdgeContrastP90": 3.17,
+          "bestOverlayContrast": 13.7,
+          "effectiveContrast": 3.17,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Every token blends context across the sequence!"
+        },
+        "flags": []
+      },
+      {
+        "index": 25,
+        "timestamp": 12.5,
+        "meanLuminance": 21.52,
+        "luminanceVariance": 856.94,
+        "luminanceStdDev": 29.27,
+        "dynamicRange": 16,
+        "isBlank": false,
+        "deltaFromPrev": {
+          "meanAbsDelta": 0.00746,
+          "changedPixelRatio": 0.061612,
+          "isStatic": false
+        },
+        "subtitle": {
+          "safeAreaNormalized": {
+            "xMin": 0.08,
+            "xMax": 0.92,
+            "yMin": 0.72,
+            "yMax": 0.93,
+            "unsafeBottomY": 0.965,
+            "unsafeSideMargin": 0.03
+          },
+          "safeMeanLuminance": 0.0266,
+          "safeBackgroundStdDev": 34.64,
+          "edgeDensity": 0.11382,
+          "hasTextEdges": true,
+          "localEdgeContrastP50": 3.01,
+          "localEdgeContrastP75": 3.11,
+          "localEdgeContrastP90": 3.17,
+          "bestOverlayContrast": 13.71,
+          "effectiveContrast": 3.17,
+          "lowContrastDetected": false,
+          "unsafeBottomTextDensity": 0,
+          "unsafeMarginTextDetected": false,
+          "activeCaption": "Every token blends context across the sequence!"
+        },
+        "flags": []
+      }
+    ]
+  },
+  "checks": {
+    "video_stream": {
+      "passed": true,
+      "message": "Video stream OK (h264, 1920x1080, yuv420p)"
+    },
+    "resolution_fps": {
+      "passed": true,
+      "message": "Resolution & timing OK (1920x1080 16:9 @ 30.0008 fps, 390 frames)"
+    },
+    "duration_match": {
+      "passed": true,
+      "message": "Duration verified (13.02s)"
+    },
+    "audio_stream": {
+      "passed": true,
+      "message": "Audio stream OK (aac, 24000 Hz, 1ch)"
+    },
+    "audio_no_clipping": {
+      "passed": true,
+      "message": "True Peak -1.50 dBTP (limit <= -1.0 dBTP)"
+    },
+    "audio_voice_audible": {
+      "passed": true,
+      "message": "Integrated loudness -16.10 LUFS (audible range -36..-5 LUFS)"
+    },
+    "no_blank_frames": {
+      "passed": true,
+      "message": "No blank/solid-color frames across 26 sampled frames"
+    },
+    "no_frozen_intervals": {
+      "passed": true,
+      "message": "Motion verified (max static stretch 0.00s <= 2.5s)"
+    },
+    "subtitle_safe_area_contrast": {
+      "passed": true,
+      "message": "Subtitle safe-area & contrast OK (min edge contrast 3.17:1)"
+    }
+  },
+  "warnings": [],
+  "failures": []
+}

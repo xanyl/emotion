@@ -1,0 +1,34 @@
+{
+  "duration": 13.159,
+  "fps": 30,
+  "cues": [
+    {
+      "start": 0.08,
+      "end": 3.202,
+      "text": "How does a Transformer know which words matter?",
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "start": 3.502,
+      "end": 6.111,
+      "text": "Each token compares its Query vector to Keys!",
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "start": 6.411,
+      "end": 9.853,
+      "text": "Softmax turns scores into weights on Values.",
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "start": 10.153,
+      "end": 13.019,
+      "text": "Every token blends context across the sequence!",
+      "emotion": "happy",
+      "speaker": "nova"
+    }
+  ]
+}

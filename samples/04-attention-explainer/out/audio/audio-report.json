@@ -1,0 +1,123 @@
+{
+  "duration": 13.158667,
+  "fps": 30,
+  "sampleRate": 24000,
+  "frameCount": 395,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.08,
+      "end": 3.2017,
+      "duration": 3.1217,
+      "text": "How does a Transformer know which words matter?",
+      "emotion": "curious",
+      "speaker": "sage",
+      "voice": "bm_george:0.80,am_michael:0.20",
+      "backend": "kokoro"
+    },
+    {
+      "index": 1,
+      "start": 3.5017,
+      "end": 6.1113,
+      "duration": 2.6097,
+      "text": "Each token compares its Query vector to Keys!",
+      "emotion": "excited",
+      "speaker": "nova",
+      "voice": "af_heart:0.70,af_bella:0.30",
+      "backend": "kokoro"
+    },
+    {
+      "index": 2,
+      "start": 6.4113,
+      "end": 9.853,
+      "duration": 3.4417,
+      "text": "Softmax turns scores into weights on Values.",
+      "emotion": "thinking",
+      "speaker": "sage",
+      "voice": "bm_george:0.80,am_michael:0.20",
+      "backend": "kokoro"
+    },
+    {
+      "index": 3,
+      "start": 10.153,
+      "end": 13.0187,
+      "duration": 2.8657,
+      "text": "Every token blends context across the sequence!",
+      "emotion": "happy",
+      "speaker": "nova",
+      "voice": "af_heart:0.70,af_bella:0.30",
+      "backend": "kokoro"
+    }
+  ],
+  "music": {
+    "duration": 13.1587,
+    "bpm": 108.0,
+    "beat_interval": 0.5556,
+    "beat_times": [
+      0.0,
+      0.5556,
+      1.1111,
+      1.6667,
+      2.2222,
+      2.7778,
+      3.3333,
+      3.8889,
+      4.4444,
+      5.0,
+      5.5556,
+      6.1111,
+      6.6667,
+      7.2222,
+      7.7778,
+      8.3333,
+      8.8889,
+      9.4444,
+      10.0,
+      10.5556,
+      11.1111,
+      11.6667,
+      12.2222,
+      12.7778
+    ],
+    "bar_times": [
+      0.0,
+      0.08,
+      3.5017,
+      6.4113,
+      10.153
+    ]
+  },
+  "sfxCount": 4,
+  "mastering": {
+    "output_path": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/audio/mix.wav",
+    "target_i": -16.0,
+    "target_tp": -1.5,
+    "loudnorm_stats": {
+      "input_i": "-21.44",
+      "input_tp": "-3.58",
+      "input_lra": "2.50",
+      "input_thresh": "-31.85",
+      "output_i": "-16.10",
+      "output_tp": "-1.50",
+      "output_lra": "1.50",
+      "output_thresh": "-26.53",
+      "normalization_type": "dynamic",
+      "target_offset": "0.10"
+    },
+    "ebur128": {
+      "integrated_lufs": -16.0,
+      "threshold_lufs": -26.5,
+      "lra_lu": 1.8,
+      "true_peak_dbtp": -1.5,
+      "passes_true_peak": true
+    }
+  },
+  "outputs": {
+    "narration": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/audio/narration.wav",
+    "mix": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/audio/mix.wav",
+    "visemes": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/audio/visemes.json",
+    "captionsJson": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/audio/captions.json",
+    "captionsSrt": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/audio/captions.srt",
+    "captionsVtt": "/Users/xanyl/Storage/Study/Projects/video_creater/emotion/samples/04-attention-explainer/out/audio/captions.vtt"
+  }
+}

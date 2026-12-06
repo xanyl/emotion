@@ -1,0 +1,6529 @@
+{
+  "version": "1.0",
+  "fps": 30,
+  "duration": 13.158667,
+  "sampleRate": 24000,
+  "frameCount": 395,
+  "visemeSet": [
+    "X",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "time": 0.0,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 1,
+      "time": 0.033333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 2,
+      "time": 0.066667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.002422,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 3,
+      "time": 0.1,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.009537,
+      "zcr": 0.21064,
+      "bands": {
+        "low": 0.1123,
+        "mid": 0.5351,
+        "high": 0.3526
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 4,
+      "time": 0.133333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.009185,
+      "zcr": 0.21898,
+      "bands": {
+        "low": 0.1259,
+        "mid": 0.3965,
+        "high": 0.4776
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 5,
+      "time": 0.166667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.002287,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 6,
+      "time": 0.2,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.000102,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 7,
+      "time": 0.233333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.008117,
+      "zcr": 0.20021,
+      "bands": {
+        "low": 0.014,
+        "mid": 0.4224,
+        "high": 0.5636
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 8,
+      "time": 0.266667,
+      "viseme": "C",
+      "mouthOpen": 0.3845,
+      "rms": 0.045267,
+      "zcr": 0.18457,
+      "bands": {
+        "low": 0.0481,
+        "mid": 0.6351,
+        "high": 0.3169
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 9,
+      "time": 0.3,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.161374,
+      "zcr": 0.08968,
+      "bands": {
+        "low": 0.6838,
+        "mid": 0.2813,
+        "high": 0.0349
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 10,
+      "time": 0.333333,
+      "viseme": "D",
+      "mouthOpen": 1.0,
+      "rms": 0.161169,
+      "zcr": 0.08968,
+      "bands": {
+        "low": 0.3834,
+        "mid": 0.5502,
+        "high": 0.0664
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 11,
+      "time": 0.366667,
+      "viseme": "E",
+      "mouthOpen": 0.9244,
+      "rms": 0.130683,
+      "zcr": 0.04067,
+      "bands": {
+        "low": 0.8299,
+        "mid": 0.1581,
+        "high": 0.012
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 12,
+      "time": 0.4,
+      "viseme": "E",
+      "mouthOpen": 0.7624,
+      "rms": 0.102216,
+      "zcr": 0.02607,
+      "bands": {
+        "low": 0.8986,
+        "mid": 0.0996,
+        "high": 0.0018
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 13,
+      "time": 0.433333,
+      "viseme": "E",
+      "mouthOpen": 0.8056,
+      "rms": 0.109596,
+      "zcr": 0.04067,
+      "bands": {
+        "low": 0.9254,
+        "mid": 0.0212,
+        "high": 0.0534
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 14,
+      "time": 0.466667,
+      "viseme": "E",
+      "mouthOpen": 0.8668,
+      "rms": 0.12032,
+      "zcr": 0.08551,
+      "bands": {
+        "low": 0.937,
+        "mid": 0.0087,
+        "high": 0.0542
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 15,
+      "time": 0.5,
+      "viseme": "B",
+      "mouthOpen": 0.6885,
+      "rms": 0.08995,
+      "zcr": 0.1877,
+      "bands": {
+        "low": 0.6804,
+        "mid": 0.0012,
+        "high": 0.3184
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 16,
+      "time": 0.533333,
+      "viseme": "E",
+      "mouthOpen": 0.8344,
+      "rms": 0.114609,
+      "zcr": 0.07612,
+      "bands": {
+        "low": 0.9568,
+        "mid": 0.0058,
+        "high": 0.0373
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 17,
+      "time": 0.566667,
+      "viseme": "E",
+      "mouthOpen": 0.698,
+      "rms": 0.091507,
+      "zcr": 0.04484,
+      "bands": {
+        "low": 0.9376,
+        "mid": 0.0203,
+        "high": 0.0422
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 18,
+      "time": 0.6,
+      "viseme": "F",
+      "mouthOpen": 0.2664,
+      "rms": 0.030948,
+      "zcr": 0.0438,
+      "bands": {
+        "low": 0.9951,
+        "mid": 0.0014,
+        "high": 0.0034
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 19,
+      "time": 0.633333,
+      "viseme": "G",
+      "mouthOpen": 0.3766,
+      "rms": 0.044251,
+      "zcr": 0.33055,
+      "bands": {
+        "low": 0.019,
+        "mid": 0.14,
+        "high": 0.841
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 20,
+      "time": 0.666667,
+      "viseme": "B",
+      "mouthOpen": 0.4981,
+      "rms": 0.060783,
+      "zcr": 0.31283,
+      "bands": {
+        "low": 0.0053,
+        "mid": 0.3604,
+        "high": 0.6344
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 21,
+      "time": 0.7,
+      "viseme": "C",
+      "mouthOpen": 0.5526,
+      "rms": 0.068763,
+      "zcr": 0.16893,
+      "bands": {
+        "low": 0.2816,
+        "mid": 0.5499,
+        "high": 0.1685
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 22,
+      "time": 0.733333,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.159629,
+      "zcr": 0.05735,
+      "bands": {
+        "low": 0.7671,
+        "mid": 0.2086,
+        "high": 0.0243
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 23,
+      "time": 0.766667,
+      "viseme": "E",
+      "mouthOpen": 0.9115,
+      "rms": 0.128337,
+      "zcr": 0.07508,
+      "bands": {
+        "low": 0.6158,
+        "mid": 0.3182,
+        "high": 0.066
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 24,
+      "time": 0.8,
+      "viseme": "E",
+      "mouthOpen": 0.7983,
+      "rms": 0.108337,
+      "zcr": 0.06152,
+      "bands": {
+        "low": 0.8211,
+        "mid": 0.1451,
+        "high": 0.0338
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 25,
+      "time": 0.833333,
+      "viseme": "E",
+      "mouthOpen": 0.7992,
+      "rms": 0.108496,
+      "zcr": 0.02503,
+      "bands": {
+        "low": 0.9855,
+        "mid": 0.0098,
+        "high": 0.0048
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 26,
+      "time": 0.866667,
+      "viseme": "E",
+      "mouthOpen": 0.811,
+      "rms": 0.110522,
+      "zcr": 0.01251,
+      "bands": {
+        "low": 0.9953,
+        "mid": 0.0008,
+        "high": 0.0038
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 27,
+      "time": 0.9,
+      "viseme": "B",
+      "mouthOpen": 0.5948,
+      "rms": 0.075139,
+      "zcr": 0.21585,
+      "bands": {
+        "low": 0.836,
+        "mid": 0.0006,
+        "high": 0.1634
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 28,
+      "time": 0.933333,
+      "viseme": "B",
+      "mouthOpen": 0.5192,
+      "rms": 0.063838,
+      "zcr": 0.47967,
+      "bands": {
+        "low": 0.0045,
+        "mid": 0.0013,
+        "high": 0.9942
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 29,
+      "time": 0.966667,
+      "viseme": "G",
+      "mouthOpen": 0.4256,
+      "rms": 0.050704,
+      "zcr": 0.40667,
+      "bands": {
+        "low": 0.0018,
+        "mid": 0.0099,
+        "high": 0.9884
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 30,
+      "time": 1.0,
+      "viseme": "A",
+      "mouthOpen": 0.154,
+      "rms": 0.019467,
+      "zcr": 0.48905,
+      "bands": {
+        "low": 0.0149,
+        "mid": 0.0903,
+        "high": 0.8948
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 31,
+      "time": 1.033333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.005555,
+      "zcr": 0.61731,
+      "bands": {
+        "low": 0.0214,
+        "mid": 0.0582,
+        "high": 0.9204
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 32,
+      "time": 1.066667,
+      "viseme": "B",
+      "mouthOpen": 0.388,
+      "rms": 0.045725,
+      "zcr": 0.26799,
+      "bands": {
+        "low": 0.8644,
+        "mid": 0.0958,
+        "high": 0.0398
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 33,
+      "time": 1.1,
+      "viseme": "E",
+      "mouthOpen": 0.956,
+      "rms": 0.136488,
+      "zcr": 0.02711,
+      "bands": {
+        "low": 0.9301,
+        "mid": 0.067,
+        "high": 0.003
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 34,
+      "time": 1.133333,
+      "viseme": "E",
+      "mouthOpen": 0.987,
+      "rms": 0.142249,
+      "zcr": 0.02711,
+      "bands": {
+        "low": 0.9371,
+        "mid": 0.0603,
+        "high": 0.0026
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 35,
+      "time": 1.166667,
+      "viseme": "E",
+      "mouthOpen": 0.9706,
+      "rms": 0.139183,
+      "zcr": 0.01877,
+      "bands": {
+        "low": 0.9897,
+        "mid": 0.0052,
+        "high": 0.0051
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 36,
+      "time": 1.2,
+      "viseme": "E",
+      "mouthOpen": 0.9139,
+      "rms": 0.128781,
+      "zcr": 0.02815,
+      "bands": {
+        "low": 0.9871,
+        "mid": 0.0083,
+        "high": 0.0046
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 37,
+      "time": 1.233333,
+      "viseme": "E",
+      "mouthOpen": 0.878,
+      "rms": 0.122322,
+      "zcr": 0.01981,
+      "bands": {
+        "low": 0.9919,
+        "mid": 0.0056,
+        "high": 0.0025
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 38,
+      "time": 1.266667,
+      "viseme": "E",
+      "mouthOpen": 0.6145,
+      "rms": 0.078186,
+      "zcr": 0.04171,
+      "bands": {
+        "low": 0.9723,
+        "mid": 0.0201,
+        "high": 0.0075
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 39,
+      "time": 1.3,
+      "viseme": "E",
+      "mouthOpen": 0.4821,
+      "rms": 0.058511,
+      "zcr": 0.07195,
+      "bands": {
+        "low": 0.7306,
+        "mid": 0.2456,
+        "high": 0.0238
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 40,
+      "time": 1.333333,
+      "viseme": "E",
+      "mouthOpen": 0.4411,
+      "rms": 0.052813,
+      "zcr": 0.07612,
+      "bands": {
+        "low": 0.8515,
+        "mid": 0.1138,
+        "high": 0.0347
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 41,
+      "time": 1.366667,
+      "viseme": "F",
+      "mouthOpen": 0.4209,
+      "rms": 0.050075,
+      "zcr": 0.08968,
+      "bands": {
+        "low": 0.9545,
+        "mid": 0.026,
+        "high": 0.0196
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 42,
+      "time": 1.4,
+      "viseme": "F",
+      "mouthOpen": 0.2478,
+      "rms": 0.028892,
+      "zcr": 0.04588,
+      "bands": {
+        "low": 0.9623,
+        "mid": 0.0289,
+        "high": 0.0088
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 43,
+      "time": 1.433333,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.010918,
+      "zcr": 0.01043,
+      "bands": {
+        "low": 0.9951,
+        "mid": 0.0036,
+        "high": 0.0013
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 44,
+      "time": 1.466667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.001461,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 45,
+      "time": 1.5,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.000249,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 46,
+      "time": 1.533333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 9.3e-05,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 47,
+      "time": 1.566667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 4.4e-05,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 48,
+      "time": 1.6,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 3.3e-05,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 49,
+      "time": 1.633333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 3e-05,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 50,
+      "time": 1.666667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 6e-05,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 51,
+      "time": 1.7,
+      "viseme": "F",
+      "mouthOpen": 0.308,
+      "rms": 0.035754,
+      "zcr": 0.04171,
+      "bands": {
+        "low": 0.9982,
+        "mid": 0.0006,
+        "high": 0.0012
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 52,
+      "time": 1.733333,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.166539,
+      "zcr": 0.01251,
+      "bands": {
+        "low": 0.9995,
+        "mid": 0.0001,
+        "high": 0.0004
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 53,
+      "time": 1.766667,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.235525,
+      "zcr": 0.01564,
+      "bands": {
+        "low": 0.9931,
+        "mid": 0.0011,
+        "high": 0.0058
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 54,
+      "time": 1.8,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.18265,
+      "zcr": 0.05944,
+      "bands": {
+        "low": 0.96,
+        "mid": 0.0196,
+        "high": 0.0204
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 55,
+      "time": 1.833333,
+      "viseme": "E",
+      "mouthOpen": 0.9163,
+      "rms": 0.129214,
+      "zcr": 0.06882,
+      "bands": {
+        "low": 0.9351,
+        "mid": 0.037,
+        "high": 0.0279
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 56,
+      "time": 1.866667,
+      "viseme": "E",
+      "mouthOpen": 0.7718,
+      "rms": 0.103809,
+      "zcr": 0.06778,
+      "bands": {
+        "low": 0.964,
+        "mid": 0.0214,
+        "high": 0.0146
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 57,
+      "time": 1.9,
+      "viseme": "E",
+      "mouthOpen": 0.7145,
+      "rms": 0.094211,
+      "zcr": 0.02815,
+      "bands": {
+        "low": 0.9803,
+        "mid": 0.017,
+        "high": 0.0027
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 58,
+      "time": 1.933333,
+      "viseme": "E",
+      "mouthOpen": 0.7137,
+      "rms": 0.094079,
+      "zcr": 0.0146,
+      "bands": {
+        "low": 0.9952,
+        "mid": 0.0047,
+        "high": 0.0002
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 59,
+      "time": 1.966667,
+      "viseme": "E",
+      "mouthOpen": 0.802,
+      "rms": 0.108972,
+      "zcr": 0.0146,
+      "bands": {
+        "low": 0.995,
+        "mid": 0.005,
+        "high": 0.0001
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 60,
+      "time": 2.0,
+      "viseme": "E",
+      "mouthOpen": 0.775,
+      "rms": 0.104352,
+      "zcr": 0.02398,
+      "bands": {
+        "low": 0.9873,
+        "mid": 0.0082,
+        "high": 0.0045
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 61,
+      "time": 2.033333,
+      "viseme": "E",
+      "mouthOpen": 0.5588,
+      "rms": 0.069692,
+      "zcr": 0.05735,
+      "bands": {
+        "low": 0.9291,
+        "mid": 0.0157,
+        "high": 0.0552
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 62,
+      "time": 2.066667,
+      "viseme": "F",
+      "mouthOpen": 0.2453,
+      "rms": 0.028611,
+      "zcr": 0.07299,
+      "bands": {
+        "low": 0.9871,
+        "mid": 0.0008,
+        "high": 0.0121
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 63,
+      "time": 2.1,
+      "viseme": "G",
+      "mouthOpen": 0.3065,
+      "rms": 0.035585,
+      "zcr": 0.37226,
+      "bands": {
+        "low": 0.0033,
+        "mid": 0.0069,
+        "high": 0.9898
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 64,
+      "time": 2.133333,
+      "viseme": "B",
+      "mouthOpen": 0.5496,
+      "rms": 0.068317,
+      "zcr": 0.34724,
+      "bands": {
+        "low": 0.0001,
+        "mid": 0.1059,
+        "high": 0.894
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 65,
+      "time": 2.166667,
+      "viseme": "B",
+      "mouthOpen": 0.2308,
+      "rms": 0.027055,
+      "zcr": 0.2805,
+      "bands": {
+        "low": 0.006,
+        "mid": 0.5714,
+        "high": 0.4226
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 66,
+      "time": 2.2,
+      "viseme": "F",
+      "mouthOpen": 0.3361,
+      "rms": 0.039155,
+      "zcr": 0.05318,
+      "bands": {
+        "low": 0.9936,
+        "mid": 0.0054,
+        "high": 0.001
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 67,
+      "time": 2.233333,
+      "viseme": "E",
+      "mouthOpen": 0.5281,
+      "rms": 0.065135,
+      "zcr": 0.01147,
+      "bands": {
+        "low": 0.9988,
+        "mid": 0.0011,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 68,
+      "time": 2.266667,
+      "viseme": "E",
+      "mouthOpen": 0.6034,
+      "rms": 0.076475,
+      "zcr": 0.01877,
+      "bands": {
+        "low": 0.9737,
+        "mid": 0.0254,
+        "high": 0.0009
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 69,
+      "time": 2.3,
+      "viseme": "E",
+      "mouthOpen": 0.7236,
+      "rms": 0.095719,
+      "zcr": 0.02815,
+      "bands": {
+        "low": 0.9555,
+        "mid": 0.0385,
+        "high": 0.006
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 70,
+      "time": 2.333333,
+      "viseme": "E",
+      "mouthOpen": 0.7419,
+      "rms": 0.098757,
+      "zcr": 0.0365,
+      "bands": {
+        "low": 0.9698,
+        "mid": 0.0236,
+        "high": 0.0066
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 71,
+      "time": 2.366667,
+      "viseme": "E",
+      "mouthOpen": 0.76,
+      "rms": 0.101798,
+      "zcr": 0.03858,
+      "bands": {
+        "low": 0.9665,
+        "mid": 0.02,
+        "high": 0.0135
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 72,
+      "time": 2.4,
+      "viseme": "E",
+      "mouthOpen": 0.5799,
+      "rms": 0.072868,
+      "zcr": 0.05631,
+      "bands": {
+        "low": 0.9026,
+        "mid": 0.0632,
+        "high": 0.0342
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 73,
+      "time": 2.433333,
+      "viseme": "E",
+      "mouthOpen": 0.4734,
+      "rms": 0.057283,
+      "zcr": 0.06257,
+      "bands": {
+        "low": 0.906,
+        "mid": 0.0519,
+        "high": 0.042
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 74,
+      "time": 2.466667,
+      "viseme": "F",
+      "mouthOpen": 0.4086,
+      "rms": 0.04843,
+      "zcr": 0.04692,
+      "bands": {
+        "low": 0.9871,
+        "mid": 0.0037,
+        "high": 0.0091
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 75,
+      "time": 2.5,
+      "viseme": "F",
+      "mouthOpen": 0.3543,
+      "rms": 0.041416,
+      "zcr": 0.07091,
+      "bands": {
+        "low": 0.9852,
+        "mid": 0.0006,
+        "high": 0.0141
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 76,
+      "time": 2.533333,
+      "viseme": "B",
+      "mouthOpen": 0.4876,
+      "rms": 0.059285,
+      "zcr": 0.43796,
+      "bands": {
+        "low": 0.3509,
+        "mid": 0.001,
+        "high": 0.6481
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 77,
+      "time": 2.566667,
+      "viseme": "B",
+      "mouthOpen": 0.4791,
+      "rms": 0.058088,
+      "zcr": 0.19604,
+      "bands": {
+        "low": 0.6987,
+        "mid": 0.002,
+        "high": 0.2992
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 78,
+      "time": 2.6,
+      "viseme": "E",
+      "mouthOpen": 0.8089,
+      "rms": 0.110158,
+      "zcr": 0.01356,
+      "bands": {
+        "low": 0.9995,
+        "mid": 0.0003,
+        "high": 0.0002
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 79,
+      "time": 2.633333,
+      "viseme": "E",
+      "mouthOpen": 0.9064,
+      "rms": 0.127418,
+      "zcr": 0.01147,
+      "bands": {
+        "low": 0.9986,
+        "mid": 0.0006,
+        "high": 0.0007
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 80,
+      "time": 2.666667,
+      "viseme": "E",
+      "mouthOpen": 0.8539,
+      "rms": 0.118039,
+      "zcr": 0.02398,
+      "bands": {
+        "low": 0.9781,
+        "mid": 0.0179,
+        "high": 0.004
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 81,
+      "time": 2.7,
+      "viseme": "E",
+      "mouthOpen": 0.8726,
+      "rms": 0.121358,
+      "zcr": 0.05318,
+      "bands": {
+        "low": 0.7266,
+        "mid": 0.2489,
+        "high": 0.0244
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 82,
+      "time": 2.733333,
+      "viseme": "E",
+      "mouthOpen": 0.6952,
+      "rms": 0.091052,
+      "zcr": 0.09385,
+      "bands": {
+        "low": 0.6448,
+        "mid": 0.2755,
+        "high": 0.0797
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 83,
+      "time": 2.766667,
+      "viseme": "E",
+      "mouthOpen": 0.5691,
+      "rms": 0.071234,
+      "zcr": 0.08342,
+      "bands": {
+        "low": 0.7081,
+        "mid": 0.1917,
+        "high": 0.1002
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 84,
+      "time": 2.8,
+      "viseme": "E",
+      "mouthOpen": 0.4459,
+      "rms": 0.053465,
+      "zcr": 0.05735,
+      "bands": {
+        "low": 0.9196,
+        "mid": 0.0527,
+        "high": 0.0277
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 85,
+      "time": 2.833333,
+      "viseme": "A",
+      "mouthOpen": 0.1023,
+      "rms": 0.015109,
+      "zcr": 0.36392,
+      "bands": {
+        "low": 0.0476,
+        "mid": 0.0711,
+        "high": 0.8813
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 86,
+      "time": 2.866667,
+      "viseme": "G",
+      "mouthOpen": 0.2099,
+      "rms": 0.024872,
+      "zcr": 0.5537,
+      "bands": {
+        "low": 0.0429,
+        "mid": 0.0114,
+        "high": 0.9457
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 87,
+      "time": 2.9,
+      "viseme": "B",
+      "mouthOpen": 0.4174,
+      "rms": 0.049599,
+      "zcr": 0.1731,
+      "bands": {
+        "low": 0.8738,
+        "mid": 0.0563,
+        "high": 0.0699
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 88,
+      "time": 2.933333,
+      "viseme": "F",
+      "mouthOpen": 0.4069,
+      "rms": 0.048202,
+      "zcr": 0.10636,
+      "bands": {
+        "low": 0.8686,
+        "mid": 0.0734,
+        "high": 0.0579
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 89,
+      "time": 2.966667,
+      "viseme": "F",
+      "mouthOpen": 0.2179,
+      "rms": 0.025704,
+      "zcr": 0.1293,
+      "bands": {
+        "low": 0.7418,
+        "mid": 0.197,
+        "high": 0.0612
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 90,
+      "time": 3.0,
+      "viseme": "A",
+      "mouthOpen": 0.1699,
+      "rms": 0.020941,
+      "zcr": 0.11262,
+      "bands": {
+        "low": 0.7937,
+        "mid": 0.093,
+        "high": 0.1133
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 91,
+      "time": 3.033333,
+      "viseme": "A",
+      "mouthOpen": 0.0886,
+      "rms": 0.014075,
+      "zcr": 0.1001,
+      "bands": {
+        "low": 0.8959,
+        "mid": 0.0401,
+        "high": 0.064
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 92,
+      "time": 3.066667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.007875,
+      "zcr": 0.05422,
+      "bands": {
+        "low": 0.9378,
+        "mid": 0.0285,
+        "high": 0.0337
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 93,
+      "time": 3.1,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.001809,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 94,
+      "time": 3.133333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.000677,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 95,
+      "time": 3.166667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.00017,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 96,
+      "time": 3.2,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 1.1e-05,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 0,
+      "emotion": "curious",
+      "speaker": "sage"
+    },
+    {
+      "frame": 97,
+      "time": 3.233333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 98,
+      "time": 3.266667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 99,
+      "time": 3.3,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 100,
+      "time": 3.333333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 101,
+      "time": 3.366667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 102,
+      "time": 3.4,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 103,
+      "time": 3.433333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 104,
+      "time": 3.466667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 1e-05,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 105,
+      "time": 3.5,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.008794,
+      "zcr": 0.19082,
+      "bands": {
+        "low": 0.0711,
+        "mid": 0.4684,
+        "high": 0.4604
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 106,
+      "time": 3.533333,
+      "viseme": "A",
+      "mouthOpen": 0.1733,
+      "rms": 0.021262,
+      "zcr": 0.20334,
+      "bands": {
+        "low": 0.0558,
+        "mid": 0.4578,
+        "high": 0.4864
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 107,
+      "time": 3.566667,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.013351,
+      "zcr": 0.20542,
+      "bands": {
+        "low": 0.0476,
+        "mid": 0.4786,
+        "high": 0.4738
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 108,
+      "time": 3.6,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.001341,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 109,
+      "time": 3.633333,
+      "viseme": "A",
+      "mouthOpen": 0.1358,
+      "rms": 0.017858,
+      "zcr": 0.09906,
+      "bands": {
+        "low": 0.8688,
+        "mid": 0.0313,
+        "high": 0.0999
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 110,
+      "time": 3.666667,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.17635,
+      "zcr": 0.03858,
+      "bands": {
+        "low": 0.977,
+        "mid": 0.0057,
+        "high": 0.0173
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 111,
+      "time": 3.7,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.154849,
+      "zcr": 0.03233,
+      "bands": {
+        "low": 0.9587,
+        "mid": 0.0057,
+        "high": 0.0356
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 112,
+      "time": 3.733333,
+      "viseme": "E",
+      "mouthOpen": 0.4441,
+      "rms": 0.053212,
+      "zcr": 0.06257,
+      "bands": {
+        "low": 0.9152,
+        "mid": 0.0124,
+        "high": 0.0724
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 113,
+      "time": 3.766667,
+      "viseme": "G",
+      "mouthOpen": 0.2454,
+      "rms": 0.028626,
+      "zcr": 0.41293,
+      "bands": {
+        "low": 0.0384,
+        "mid": 0.032,
+        "high": 0.9296
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 114,
+      "time": 3.8,
+      "viseme": "B",
+      "mouthOpen": 0.6228,
+      "rms": 0.079486,
+      "zcr": 0.54327,
+      "bands": {
+        "low": 0.0007,
+        "mid": 0.0027,
+        "high": 0.9965
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 115,
+      "time": 3.833333,
+      "viseme": "B",
+      "mouthOpen": 0.5608,
+      "rms": 0.069981,
+      "zcr": 0.50052,
+      "bands": {
+        "low": 0.0006,
+        "mid": 0.0026,
+        "high": 0.9968
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 116,
+      "time": 3.866667,
+      "viseme": "G",
+      "mouthOpen": 0.2917,
+      "rms": 0.03384,
+      "zcr": 0.49635,
+      "bands": {
+        "low": 0.0003,
+        "mid": 0.0011,
+        "high": 0.9987
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 117,
+      "time": 3.9,
+      "viseme": "G",
+      "mouthOpen": 0.2752,
+      "rms": 0.031941,
+      "zcr": 0.44838,
+      "bands": {
+        "low": 0.07,
+        "mid": 0.0677,
+        "high": 0.8623
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 118,
+      "time": 3.933333,
+      "viseme": "G",
+      "mouthOpen": 0.32,
+      "rms": 0.037194,
+      "zcr": 0.36913,
+      "bands": {
+        "low": 0.0106,
+        "mid": 0.1256,
+        "high": 0.8638
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 119,
+      "time": 3.966667,
+      "viseme": "C",
+      "mouthOpen": 0.414,
+      "rms": 0.049147,
+      "zcr": 0.13243,
+      "bands": {
+        "low": 0.5115,
+        "mid": 0.4214,
+        "high": 0.0671
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 120,
+      "time": 4.0,
+      "viseme": "E",
+      "mouthOpen": 0.9253,
+      "rms": 0.130855,
+      "zcr": 0.06361,
+      "bands": {
+        "low": 0.6922,
+        "mid": 0.3032,
+        "high": 0.0046
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 121,
+      "time": 4.033333,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.197406,
+      "zcr": 0.05422,
+      "bands": {
+        "low": 0.7894,
+        "mid": 0.2096,
+        "high": 0.001
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 122,
+      "time": 4.066667,
+      "viseme": "E",
+      "mouthOpen": 0.9913,
+      "rms": 0.14304,
+      "zcr": 0.04588,
+      "bands": {
+        "low": 0.9245,
+        "mid": 0.075,
+        "high": 0.0005
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 123,
+      "time": 4.1,
+      "viseme": "F",
+      "mouthOpen": 0.2208,
+      "rms": 0.026007,
+      "zcr": 0.0438,
+      "bands": {
+        "low": 0.5991,
+        "mid": 0.4008,
+        "high": 0.0001
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 124,
+      "time": 4.133333,
+      "viseme": "A",
+      "mouthOpen": 0.0856,
+      "rms": 0.013854,
+      "zcr": 0.16058,
+      "bands": {
+        "low": 0.0603,
+        "mid": 0.5655,
+        "high": 0.3742
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 125,
+      "time": 4.166667,
+      "viseme": "E",
+      "mouthOpen": 0.555,
+      "rms": 0.06912,
+      "zcr": 0.13973,
+      "bands": {
+        "low": 0.7587,
+        "mid": 0.1749,
+        "high": 0.0664
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 126,
+      "time": 4.2,
+      "viseme": "E",
+      "mouthOpen": 0.8348,
+      "rms": 0.114672,
+      "zcr": 0.09906,
+      "bands": {
+        "low": 0.8488,
+        "mid": 0.0845,
+        "high": 0.0667
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 127,
+      "time": 4.233333,
+      "viseme": "E",
+      "mouthOpen": 0.6657,
+      "rms": 0.086274,
+      "zcr": 0.05631,
+      "bands": {
+        "low": 0.765,
+        "mid": 0.1941,
+        "high": 0.0408
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 128,
+      "time": 4.266667,
+      "viseme": "E",
+      "mouthOpen": 0.4795,
+      "rms": 0.058146,
+      "zcr": 0.0292,
+      "bands": {
+        "low": 0.9556,
+        "mid": 0.0426,
+        "high": 0.0018
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 129,
+      "time": 4.3,
+      "viseme": "E",
+      "mouthOpen": 0.5002,
+      "rms": 0.061094,
+      "zcr": 0.02086,
+      "bands": {
+        "low": 0.9734,
+        "mid": 0.0255,
+        "high": 0.0012
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 130,
+      "time": 4.333333,
+      "viseme": "F",
+      "mouthOpen": 0.3367,
+      "rms": 0.039236,
+      "zcr": 0.11157,
+      "bands": {
+        "low": 0.911,
+        "mid": 0.013,
+        "high": 0.076
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 131,
+      "time": 4.366667,
+      "viseme": "G",
+      "mouthOpen": 0.2393,
+      "rms": 0.027971,
+      "zcr": 0.1804,
+      "bands": {
+        "low": 0.2106,
+        "mid": 0.2172,
+        "high": 0.5722
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 132,
+      "time": 4.4,
+      "viseme": "E",
+      "mouthOpen": 0.7108,
+      "rms": 0.093602,
+      "zcr": 0.02815,
+      "bands": {
+        "low": 0.9711,
+        "mid": 0.0262,
+        "high": 0.0027
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 133,
+      "time": 4.433333,
+      "viseme": "E",
+      "mouthOpen": 0.7764,
+      "rms": 0.104592,
+      "zcr": 0.01668,
+      "bands": {
+        "low": 0.9967,
+        "mid": 0.003,
+        "high": 0.0002
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 134,
+      "time": 4.466667,
+      "viseme": "E",
+      "mouthOpen": 0.5593,
+      "rms": 0.069761,
+      "zcr": 0.01773,
+      "bands": {
+        "low": 0.9982,
+        "mid": 0.0016,
+        "high": 0.0002
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 135,
+      "time": 4.5,
+      "viseme": "C",
+      "mouthOpen": 0.2353,
+      "rms": 0.02754,
+      "zcr": 0.10636,
+      "bands": {
+        "low": 0.4456,
+        "mid": 0.3912,
+        "high": 0.1632
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 136,
+      "time": 4.533333,
+      "viseme": "E",
+      "mouthOpen": 0.5868,
+      "rms": 0.073917,
+      "zcr": 0.07299,
+      "bands": {
+        "low": 0.894,
+        "mid": 0.0266,
+        "high": 0.0794
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 137,
+      "time": 4.566667,
+      "viseme": "E",
+      "mouthOpen": 0.6795,
+      "rms": 0.088499,
+      "zcr": 0.06569,
+      "bands": {
+        "low": 0.7168,
+        "mid": 0.232,
+        "high": 0.0512
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 138,
+      "time": 4.6,
+      "viseme": "D",
+      "mouthOpen": 0.8543,
+      "rms": 0.118099,
+      "zcr": 0.08446,
+      "bands": {
+        "low": 0.5117,
+        "mid": 0.4106,
+        "high": 0.0777
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 139,
+      "time": 4.633333,
+      "viseme": "E",
+      "mouthOpen": 0.8421,
+      "rms": 0.115948,
+      "zcr": 0.07299,
+      "bands": {
+        "low": 0.7773,
+        "mid": 0.208,
+        "high": 0.0148
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 140,
+      "time": 4.666667,
+      "viseme": "E",
+      "mouthOpen": 0.6383,
+      "rms": 0.081914,
+      "zcr": 0.1366,
+      "bands": {
+        "low": 0.9044,
+        "mid": 0.015,
+        "high": 0.0805
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 141,
+      "time": 4.7,
+      "viseme": "B",
+      "mouthOpen": 0.4839,
+      "rms": 0.058766,
+      "zcr": 0.36809,
+      "bands": {
+        "low": 0.4785,
+        "mid": 0.0086,
+        "high": 0.5129
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 142,
+      "time": 4.733333,
+      "viseme": "E",
+      "mouthOpen": 0.6113,
+      "rms": 0.077687,
+      "zcr": 0.06465,
+      "bands": {
+        "low": 0.9558,
+        "mid": 0.0365,
+        "high": 0.0077
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 143,
+      "time": 4.766667,
+      "viseme": "B",
+      "mouthOpen": 0.2501,
+      "rms": 0.029142,
+      "zcr": 0.21898,
+      "bands": {
+        "low": 0.9425,
+        "mid": 0.0525,
+        "high": 0.005
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 144,
+      "time": 4.8,
+      "viseme": "B",
+      "mouthOpen": 0.4994,
+      "rms": 0.060971,
+      "zcr": 0.79875,
+      "bands": {
+        "low": 0.0034,
+        "mid": 0.0139,
+        "high": 0.9827
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 145,
+      "time": 4.833333,
+      "viseme": "G",
+      "mouthOpen": 0.3387,
+      "rms": 0.039481,
+      "zcr": 0.55892,
+      "bands": {
+        "low": 0.0352,
+        "mid": 0.1622,
+        "high": 0.8026
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 146,
+      "time": 4.866667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.006508,
+      "zcr": 0.29093,
+      "bands": {
+        "low": 0.0697,
+        "mid": 0.8492,
+        "high": 0.0811
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 147,
+      "time": 4.9,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.012162,
+      "zcr": 0.13764,
+      "bands": {
+        "low": 0.1257,
+        "mid": 0.8438,
+        "high": 0.0305
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 148,
+      "time": 4.933333,
+      "viseme": "A",
+      "mouthOpen": 0.1422,
+      "rms": 0.018414,
+      "zcr": 0.11053,
+      "bands": {
+        "low": 0.1326,
+        "mid": 0.8262,
+        "high": 0.0412
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 149,
+      "time": 4.966667,
+      "viseme": "E",
+      "mouthOpen": 0.9861,
+      "rms": 0.142074,
+      "zcr": 0.04692,
+      "bands": {
+        "low": 0.9832,
+        "mid": 0.0149,
+        "high": 0.0019
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 150,
+      "time": 5.0,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.156343,
+      "zcr": 0.05735,
+      "bands": {
+        "low": 0.9613,
+        "mid": 0.0222,
+        "high": 0.0164
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 151,
+      "time": 5.033333,
+      "viseme": "E",
+      "mouthOpen": 0.9781,
+      "rms": 0.140575,
+      "zcr": 0.06882,
+      "bands": {
+        "low": 0.9509,
+        "mid": 0.0318,
+        "high": 0.0173
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 152,
+      "time": 5.066667,
+      "viseme": "E",
+      "mouthOpen": 0.9913,
+      "rms": 0.143045,
+      "zcr": 0.07299,
+      "bands": {
+        "low": 0.893,
+        "mid": 0.0927,
+        "high": 0.0142
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 153,
+      "time": 5.1,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.174989,
+      "zcr": 0.07925,
+      "bands": {
+        "low": 0.9086,
+        "mid": 0.0213,
+        "high": 0.0701
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 154,
+      "time": 5.133333,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.19493,
+      "zcr": 0.04171,
+      "bands": {
+        "low": 0.9894,
+        "mid": 0.0029,
+        "high": 0.0077
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 155,
+      "time": 5.166667,
+      "viseme": "E",
+      "mouthOpen": 0.8343,
+      "rms": 0.114584,
+      "zcr": 0.02815,
+      "bands": {
+        "low": 0.9805,
+        "mid": 0.0058,
+        "high": 0.0137
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 156,
+      "time": 5.2,
+      "viseme": "F",
+      "mouthOpen": 0.2838,
+      "rms": 0.032928,
+      "zcr": 0.09489,
+      "bands": {
+        "low": 0.8366,
+        "mid": 0.1042,
+        "high": 0.0593
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 157,
+      "time": 5.233333,
+      "viseme": "D",
+      "mouthOpen": 1.0,
+      "rms": 0.173323,
+      "zcr": 0.09802,
+      "bands": {
+        "low": 0.1477,
+        "mid": 0.8303,
+        "high": 0.022
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 158,
+      "time": 5.266667,
+      "viseme": "D",
+      "mouthOpen": 1.0,
+      "rms": 0.162575,
+      "zcr": 0.11366,
+      "bands": {
+        "low": 0.1004,
+        "mid": 0.8604,
+        "high": 0.0392
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 159,
+      "time": 5.3,
+      "viseme": "F",
+      "mouthOpen": 0.3839,
+      "rms": 0.045195,
+      "zcr": 0.08446,
+      "bands": {
+        "low": 0.5673,
+        "mid": 0.238,
+        "high": 0.1947
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 160,
+      "time": 5.333333,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.013004,
+      "zcr": 0.11887,
+      "bands": {
+        "low": 0.874,
+        "mid": 0.0539,
+        "high": 0.0721
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 161,
+      "time": 5.366667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.002455,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 162,
+      "time": 5.4,
+      "viseme": "A",
+      "mouthOpen": 0.2325,
+      "rms": 0.027239,
+      "zcr": 0.34307,
+      "bands": {
+        "low": 0.1652,
+        "mid": 0.038,
+        "high": 0.7968
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 163,
+      "time": 5.433333,
+      "viseme": "E",
+      "mouthOpen": 0.7039,
+      "rms": 0.092474,
+      "zcr": 0.08551,
+      "bands": {
+        "low": 0.8102,
+        "mid": 0.166,
+        "high": 0.0238
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 164,
+      "time": 5.466667,
+      "viseme": "E",
+      "mouthOpen": 0.616,
+      "rms": 0.078423,
+      "zcr": 0.05735,
+      "bands": {
+        "low": 0.8405,
+        "mid": 0.1226,
+        "high": 0.0369
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 165,
+      "time": 5.5,
+      "viseme": "F",
+      "mouthOpen": 0.3431,
+      "rms": 0.040025,
+      "zcr": 0.04588,
+      "bands": {
+        "low": 0.941,
+        "mid": 0.0273,
+        "high": 0.0317
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 166,
+      "time": 5.533333,
+      "viseme": "E",
+      "mouthOpen": 0.447,
+      "rms": 0.053609,
+      "zcr": 0.04901,
+      "bands": {
+        "low": 0.9063,
+        "mid": 0.0678,
+        "high": 0.026
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 167,
+      "time": 5.566667,
+      "viseme": "F",
+      "mouthOpen": 0.3411,
+      "rms": 0.03977,
+      "zcr": 0.08446,
+      "bands": {
+        "low": 0.884,
+        "mid": 0.0439,
+        "high": 0.0721
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 168,
+      "time": 5.6,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.005806,
+      "zcr": 0.21689,
+      "bands": {
+        "low": 0.5174,
+        "mid": 0.036,
+        "high": 0.4466
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 169,
+      "time": 5.633333,
+      "viseme": "A",
+      "mouthOpen": 0.1643,
+      "rms": 0.020415,
+      "zcr": 0.43379,
+      "bands": {
+        "low": 0.0317,
+        "mid": 0.0522,
+        "high": 0.916
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 170,
+      "time": 5.666667,
+      "viseme": "A",
+      "mouthOpen": 0.1503,
+      "rms": 0.019132,
+      "zcr": 0.42857,
+      "bands": {
+        "low": 0.0101,
+        "mid": 0.009,
+        "high": 0.9808
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 171,
+      "time": 5.7,
+      "viseme": "F",
+      "mouthOpen": 0.3752,
+      "rms": 0.044071,
+      "zcr": 0.06465,
+      "bands": {
+        "low": 0.9803,
+        "mid": 0.008,
+        "high": 0.0117
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 172,
+      "time": 5.733333,
+      "viseme": "F",
+      "mouthOpen": 0.364,
+      "rms": 0.042641,
+      "zcr": 0.07612,
+      "bands": {
+        "low": 0.9362,
+        "mid": 0.0043,
+        "high": 0.0595
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 173,
+      "time": 5.766667,
+      "viseme": "F",
+      "mouthOpen": 0.2557,
+      "rms": 0.029759,
+      "zcr": 0.12304,
+      "bands": {
+        "low": 0.8329,
+        "mid": 0.007,
+        "high": 0.1601
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 174,
+      "time": 5.8,
+      "viseme": "A",
+      "mouthOpen": 0.1941,
+      "rms": 0.023287,
+      "zcr": 0.08342,
+      "bands": {
+        "low": 0.9411,
+        "mid": 0.0058,
+        "high": 0.0531
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 175,
+      "time": 5.833333,
+      "viseme": "A",
+      "mouthOpen": 0.0902,
+      "rms": 0.014189,
+      "zcr": 0.08238,
+      "bands": {
+        "low": 0.9276,
+        "mid": 0.0081,
+        "high": 0.0643
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 176,
+      "time": 5.866667,
+      "viseme": "A",
+      "mouthOpen": 0.101,
+      "rms": 0.015007,
+      "zcr": 0.07404,
+      "bands": {
+        "low": 0.9355,
+        "mid": 0.0115,
+        "high": 0.053
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 177,
+      "time": 5.9,
+      "viseme": "A",
+      "mouthOpen": 0.1022,
+      "rms": 0.0151,
+      "zcr": 0.23983,
+      "bands": {
+        "low": 0.9399,
+        "mid": 0.0152,
+        "high": 0.0448
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 178,
+      "time": 5.933333,
+      "viseme": "G",
+      "mouthOpen": 0.3698,
+      "rms": 0.043383,
+      "zcr": 0.756,
+      "bands": {
+        "low": 0.0362,
+        "mid": 0.0073,
+        "high": 0.9565
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 179,
+      "time": 5.966667,
+      "viseme": "B",
+      "mouthOpen": 0.5453,
+      "rms": 0.067675,
+      "zcr": 0.88843,
+      "bands": {
+        "low": 0.0026,
+        "mid": 0.0685,
+        "high": 0.9289
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 180,
+      "time": 6.0,
+      "viseme": "G",
+      "mouthOpen": 0.3259,
+      "rms": 0.037913,
+      "zcr": 0.77477,
+      "bands": {
+        "low": 0.0032,
+        "mid": 0.0186,
+        "high": 0.9782
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 181,
+      "time": 6.033333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.004514,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 182,
+      "time": 6.066667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.000166,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 183,
+      "time": 6.1,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 5.4e-05,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 1,
+      "emotion": "excited",
+      "speaker": "nova"
+    },
+    {
+      "frame": 184,
+      "time": 6.133333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 185,
+      "time": 6.166667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 186,
+      "time": 6.2,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 187,
+      "time": 6.233333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 188,
+      "time": 6.266667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 189,
+      "time": 6.3,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 190,
+      "time": 6.333333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 191,
+      "time": 6.366667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 192,
+      "time": 6.4,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.00287,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 193,
+      "time": 6.433333,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.011275,
+      "zcr": 0.22419,
+      "bands": {
+        "low": 0.0463,
+        "mid": 0.4153,
+        "high": 0.5384
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 194,
+      "time": 6.466667,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.009651,
+      "zcr": 0.20855,
+      "bands": {
+        "low": 0.0466,
+        "mid": 0.5042,
+        "high": 0.4492
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 195,
+      "time": 6.5,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.002183,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 196,
+      "time": 6.533333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 6.3e-05,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 197,
+      "time": 6.566667,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.011872,
+      "zcr": 0.40876,
+      "bands": {
+        "low": 0.0001,
+        "mid": 0.0032,
+        "high": 0.9967
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 198,
+      "time": 6.6,
+      "viseme": "G",
+      "mouthOpen": 0.3188,
+      "rms": 0.037055,
+      "zcr": 0.45673,
+      "bands": {
+        "low": 0.0002,
+        "mid": 0.0035,
+        "high": 0.9963
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 199,
+      "time": 6.633333,
+      "viseme": "G",
+      "mouthOpen": 0.3677,
+      "rms": 0.043115,
+      "zcr": 0.41189,
+      "bands": {
+        "low": 0.0073,
+        "mid": 0.0157,
+        "high": 0.9769
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 200,
+      "time": 6.666667,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.199373,
+      "zcr": 0.09593,
+      "bands": {
+        "low": 0.9188,
+        "mid": 0.0667,
+        "high": 0.0145
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 201,
+      "time": 6.7,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.180777,
+      "zcr": 0.05527,
+      "bands": {
+        "low": 0.6171,
+        "mid": 0.3541,
+        "high": 0.0288
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 202,
+      "time": 6.733333,
+      "viseme": "E",
+      "mouthOpen": 0.8316,
+      "rms": 0.114115,
+      "zcr": 0.04588,
+      "bands": {
+        "low": 0.7215,
+        "mid": 0.2672,
+        "high": 0.0113
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 203,
+      "time": 6.766667,
+      "viseme": "B",
+      "mouthOpen": 0.3424,
+      "rms": 0.039937,
+      "zcr": 0.19499,
+      "bands": {
+        "low": 0.8672,
+        "mid": 0.0284,
+        "high": 0.1044
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 204,
+      "time": 6.8,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.005403,
+      "zcr": 0.17205,
+      "bands": {
+        "low": 0.7218,
+        "mid": 0.0931,
+        "high": 0.185
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 205,
+      "time": 6.833333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.002767,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 206,
+      "time": 6.866667,
+      "viseme": "E",
+      "mouthOpen": 0.5691,
+      "rms": 0.07124,
+      "zcr": 0.03233,
+      "bands": {
+        "low": 0.9917,
+        "mid": 0.0058,
+        "high": 0.0025
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 207,
+      "time": 6.9,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.152949,
+      "zcr": 0.02086,
+      "bands": {
+        "low": 0.986,
+        "mid": 0.0116,
+        "high": 0.0024
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 208,
+      "time": 6.933333,
+      "viseme": "E",
+      "mouthOpen": 0.9987,
+      "rms": 0.144428,
+      "zcr": 0.0292,
+      "bands": {
+        "low": 0.7727,
+        "mid": 0.2136,
+        "high": 0.0137
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 209,
+      "time": 6.966667,
+      "viseme": "E",
+      "mouthOpen": 0.9235,
+      "rms": 0.130523,
+      "zcr": 0.03024,
+      "bands": {
+        "low": 0.619,
+        "mid": 0.3338,
+        "high": 0.0472
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 210,
+      "time": 7.0,
+      "viseme": "E",
+      "mouthOpen": 0.8034,
+      "rms": 0.109222,
+      "zcr": 0.02294,
+      "bands": {
+        "low": 0.6401,
+        "mid": 0.3055,
+        "high": 0.0544
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 211,
+      "time": 7.033333,
+      "viseme": "E",
+      "mouthOpen": 0.619,
+      "rms": 0.078887,
+      "zcr": 0.02711,
+      "bands": {
+        "low": 0.7184,
+        "mid": 0.2438,
+        "high": 0.0378
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 212,
+      "time": 7.066667,
+      "viseme": "F",
+      "mouthOpen": 0.3479,
+      "rms": 0.040618,
+      "zcr": 0.02086,
+      "bands": {
+        "low": 0.9831,
+        "mid": 0.0148,
+        "high": 0.0021
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 213,
+      "time": 7.1,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.006954,
+      "zcr": 0.06257,
+      "bands": {
+        "low": 0.9708,
+        "mid": 0.025,
+        "high": 0.0042
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 214,
+      "time": 7.133333,
+      "viseme": "A",
+      "mouthOpen": 0.1333,
+      "rms": 0.017637,
+      "zcr": 0.22523,
+      "bands": {
+        "low": 0.0526,
+        "mid": 0.6632,
+        "high": 0.2842
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 215,
+      "time": 7.166667,
+      "viseme": "G",
+      "mouthOpen": 0.3008,
+      "rms": 0.034905,
+      "zcr": 0.4098,
+      "bands": {
+        "low": 0.0011,
+        "mid": 0.0747,
+        "high": 0.9242
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 216,
+      "time": 7.2,
+      "viseme": "G",
+      "mouthOpen": 0.2618,
+      "rms": 0.030438,
+      "zcr": 0.44317,
+      "bands": {
+        "low": 0.0005,
+        "mid": 0.0202,
+        "high": 0.9793
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 217,
+      "time": 7.233333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.008682,
+      "zcr": 0.32325,
+      "bands": {
+        "low": 0.0035,
+        "mid": 0.003,
+        "high": 0.9936
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 218,
+      "time": 7.266667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.00019,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 219,
+      "time": 7.3,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.013348,
+      "zcr": 0.35141,
+      "bands": {
+        "low": 0.0396,
+        "mid": 0.095,
+        "high": 0.8654
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 220,
+      "time": 7.333333,
+      "viseme": "G",
+      "mouthOpen": 0.2157,
+      "rms": 0.025479,
+      "zcr": 0.24088,
+      "bands": {
+        "low": 0.0896,
+        "mid": 0.1689,
+        "high": 0.7415
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 221,
+      "time": 7.366667,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.169051,
+      "zcr": 0.07091,
+      "bands": {
+        "low": 0.981,
+        "mid": 0.0137,
+        "high": 0.0053
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 222,
+      "time": 7.4,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.185738,
+      "zcr": 0.02711,
+      "bands": {
+        "low": 0.9495,
+        "mid": 0.0407,
+        "high": 0.0098
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 223,
+      "time": 7.433333,
+      "viseme": "E",
+      "mouthOpen": 0.9878,
+      "rms": 0.142399,
+      "zcr": 0.02503,
+      "bands": {
+        "low": 0.9582,
+        "mid": 0.0306,
+        "high": 0.0112
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 224,
+      "time": 7.466667,
+      "viseme": "E",
+      "mouthOpen": 0.9174,
+      "rms": 0.129421,
+      "zcr": 0.03128,
+      "bands": {
+        "low": 0.9665,
+        "mid": 0.0266,
+        "high": 0.0069
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 225,
+      "time": 7.5,
+      "viseme": "E",
+      "mouthOpen": 0.8884,
+      "rms": 0.124178,
+      "zcr": 0.03962,
+      "bands": {
+        "low": 0.9734,
+        "mid": 0.019,
+        "high": 0.0076
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 226,
+      "time": 7.533333,
+      "viseme": "E",
+      "mouthOpen": 0.8589,
+      "rms": 0.118922,
+      "zcr": 0.03128,
+      "bands": {
+        "low": 0.9927,
+        "mid": 0.0041,
+        "high": 0.0032
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 227,
+      "time": 7.566667,
+      "viseme": "E",
+      "mouthOpen": 0.8486,
+      "rms": 0.117095,
+      "zcr": 0.02086,
+      "bands": {
+        "low": 0.996,
+        "mid": 0.0013,
+        "high": 0.0027
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 228,
+      "time": 7.6,
+      "viseme": "E",
+      "mouthOpen": 0.7507,
+      "rms": 0.100238,
+      "zcr": 0.01564,
+      "bands": {
+        "low": 0.9981,
+        "mid": 0.0006,
+        "high": 0.0013
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 229,
+      "time": 7.633333,
+      "viseme": "B",
+      "mouthOpen": 0.508,
+      "rms": 0.062217,
+      "zcr": 0.23566,
+      "bands": {
+        "low": 0.7378,
+        "mid": 0.0013,
+        "high": 0.261
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 230,
+      "time": 7.666667,
+      "viseme": "G",
+      "mouthOpen": 0.3468,
+      "rms": 0.040485,
+      "zcr": 0.43796,
+      "bands": {
+        "low": 0.0495,
+        "mid": 0.0081,
+        "high": 0.9425
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 231,
+      "time": 7.7,
+      "viseme": "G",
+      "mouthOpen": 0.3123,
+      "rms": 0.036273,
+      "zcr": 0.44526,
+      "bands": {
+        "low": 0.0035,
+        "mid": 0.0098,
+        "high": 0.9867
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 232,
+      "time": 7.733333,
+      "viseme": "G",
+      "mouthOpen": 0.3795,
+      "rms": 0.044618,
+      "zcr": 0.42753,
+      "bands": {
+        "low": 0.0006,
+        "mid": 0.0117,
+        "high": 0.9877
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 233,
+      "time": 7.766667,
+      "viseme": "G",
+      "mouthOpen": 0.3095,
+      "rms": 0.035938,
+      "zcr": 0.19499,
+      "bands": {
+        "low": 0.0058,
+        "mid": 0.3132,
+        "high": 0.6809
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 234,
+      "time": 7.8,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.001452,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 235,
+      "time": 7.833333,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.010528,
+      "zcr": 0.11783,
+      "bands": {
+        "low": 0.2243,
+        "mid": 0.6985,
+        "high": 0.0772
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 236,
+      "time": 7.866667,
+      "viseme": "E",
+      "mouthOpen": 0.9208,
+      "rms": 0.130037,
+      "zcr": 0.0365,
+      "bands": {
+        "low": 0.9808,
+        "mid": 0.0181,
+        "high": 0.0011
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 237,
+      "time": 7.9,
+      "viseme": "E",
+      "mouthOpen": 0.9293,
+      "rms": 0.131577,
+      "zcr": 0.0292,
+      "bands": {
+        "low": 0.9333,
+        "mid": 0.0647,
+        "high": 0.0019
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 238,
+      "time": 7.933333,
+      "viseme": "E",
+      "mouthOpen": 0.8511,
+      "rms": 0.117545,
+      "zcr": 0.02815,
+      "bands": {
+        "low": 0.9383,
+        "mid": 0.0601,
+        "high": 0.0016
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 239,
+      "time": 7.966667,
+      "viseme": "E",
+      "mouthOpen": 0.8092,
+      "rms": 0.110211,
+      "zcr": 0.03128,
+      "bands": {
+        "low": 0.9822,
+        "mid": 0.0163,
+        "high": 0.0015
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 240,
+      "time": 8.0,
+      "viseme": "E",
+      "mouthOpen": 0.8275,
+      "rms": 0.113391,
+      "zcr": 0.03024,
+      "bands": {
+        "low": 0.9726,
+        "mid": 0.0263,
+        "high": 0.001
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 241,
+      "time": 8.033333,
+      "viseme": "E",
+      "mouthOpen": 0.7906,
+      "rms": 0.107021,
+      "zcr": 0.02086,
+      "bands": {
+        "low": 0.9888,
+        "mid": 0.0102,
+        "high": 0.001
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 242,
+      "time": 8.066667,
+      "viseme": "E",
+      "mouthOpen": 0.6605,
+      "rms": 0.085437,
+      "zcr": 0.01147,
+      "bands": {
+        "low": 0.9866,
+        "mid": 0.0122,
+        "high": 0.0012
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 243,
+      "time": 8.1,
+      "viseme": "E",
+      "mouthOpen": 0.6426,
+      "rms": 0.082605,
+      "zcr": 0.0146,
+      "bands": {
+        "low": 0.9664,
+        "mid": 0.0318,
+        "high": 0.0018
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 244,
+      "time": 8.133333,
+      "viseme": "E",
+      "mouthOpen": 0.6655,
+      "rms": 0.086251,
+      "zcr": 0.01668,
+      "bands": {
+        "low": 0.9882,
+        "mid": 0.0101,
+        "high": 0.0016
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 245,
+      "time": 8.166667,
+      "viseme": "E",
+      "mouthOpen": 0.5707,
+      "rms": 0.071472,
+      "zcr": 0.04797,
+      "bands": {
+        "low": 0.9656,
+        "mid": 0.0019,
+        "high": 0.0325
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 246,
+      "time": 8.2,
+      "viseme": "F",
+      "mouthOpen": 0.4185,
+      "rms": 0.049749,
+      "zcr": 0.09698,
+      "bands": {
+        "low": 0.8575,
+        "mid": 0.0012,
+        "high": 0.1414
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 247,
+      "time": 8.233333,
+      "viseme": "E",
+      "mouthOpen": 0.5828,
+      "rms": 0.073317,
+      "zcr": 0.03545,
+      "bands": {
+        "low": 0.9711,
+        "mid": 0.0068,
+        "high": 0.0221
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 248,
+      "time": 8.266667,
+      "viseme": "E",
+      "mouthOpen": 0.7926,
+      "rms": 0.107365,
+      "zcr": 0.01251,
+      "bands": {
+        "low": 0.9927,
+        "mid": 0.0042,
+        "high": 0.0031
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 249,
+      "time": 8.3,
+      "viseme": "E",
+      "mouthOpen": 0.8256,
+      "rms": 0.113072,
+      "zcr": 0.01251,
+      "bands": {
+        "low": 0.9981,
+        "mid": 0.0009,
+        "high": 0.001
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 250,
+      "time": 8.333333,
+      "viseme": "E",
+      "mouthOpen": 0.7548,
+      "rms": 0.100937,
+      "zcr": 0.01043,
+      "bands": {
+        "low": 0.9995,
+        "mid": 0.0003,
+        "high": 0.0003
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 251,
+      "time": 8.366667,
+      "viseme": "F",
+      "mouthOpen": 0.3718,
+      "rms": 0.043635,
+      "zcr": 0.09593,
+      "bands": {
+        "low": 0.809,
+        "mid": 0.0205,
+        "high": 0.1705
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 252,
+      "time": 8.4,
+      "viseme": "E",
+      "mouthOpen": 0.7312,
+      "rms": 0.096973,
+      "zcr": 0.04171,
+      "bands": {
+        "low": 0.9922,
+        "mid": 0.0047,
+        "high": 0.0032
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 253,
+      "time": 8.433333,
+      "viseme": "E",
+      "mouthOpen": 0.8609,
+      "rms": 0.119264,
+      "zcr": 0.01147,
+      "bands": {
+        "low": 0.9919,
+        "mid": 0.0077,
+        "high": 0.0004
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 254,
+      "time": 8.466667,
+      "viseme": "E",
+      "mouthOpen": 0.6707,
+      "rms": 0.087076,
+      "zcr": 0.01043,
+      "bands": {
+        "low": 0.9992,
+        "mid": 0.0008,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 255,
+      "time": 8.5,
+      "viseme": "E",
+      "mouthOpen": 0.6213,
+      "rms": 0.079242,
+      "zcr": 0.01043,
+      "bands": {
+        "low": 0.9998,
+        "mid": 0.0002,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 256,
+      "time": 8.533333,
+      "viseme": "E",
+      "mouthOpen": 0.6288,
+      "rms": 0.080428,
+      "zcr": 0.01251,
+      "bands": {
+        "low": 0.9994,
+        "mid": 0.0006,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 257,
+      "time": 8.566667,
+      "viseme": "E",
+      "mouthOpen": 0.8194,
+      "rms": 0.111979,
+      "zcr": 0.03128,
+      "bands": {
+        "low": 0.9838,
+        "mid": 0.0149,
+        "high": 0.0013
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 258,
+      "time": 8.6,
+      "viseme": "E",
+      "mouthOpen": 0.7623,
+      "rms": 0.102193,
+      "zcr": 0.02815,
+      "bands": {
+        "low": 0.9666,
+        "mid": 0.0248,
+        "high": 0.0086
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 259,
+      "time": 8.633333,
+      "viseme": "E",
+      "mouthOpen": 0.7797,
+      "rms": 0.105153,
+      "zcr": 0.04275,
+      "bands": {
+        "low": 0.9641,
+        "mid": 0.0037,
+        "high": 0.0321
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 260,
+      "time": 8.666667,
+      "viseme": "E",
+      "mouthOpen": 0.704,
+      "rms": 0.092487,
+      "zcr": 0.03337,
+      "bands": {
+        "low": 0.9576,
+        "mid": 0.0004,
+        "high": 0.042
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 261,
+      "time": 8.7,
+      "viseme": "E",
+      "mouthOpen": 0.5487,
+      "rms": 0.068179,
+      "zcr": 0.01147,
+      "bands": {
+        "low": 0.9886,
+        "mid": 0.0003,
+        "high": 0.0111
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 262,
+      "time": 8.733333,
+      "viseme": "F",
+      "mouthOpen": 0.2344,
+      "rms": 0.027446,
+      "zcr": 0.0219,
+      "bands": {
+        "low": 0.9995,
+        "mid": 0.0002,
+        "high": 0.0004
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 263,
+      "time": 8.766667,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.011089,
+      "zcr": 0.42649,
+      "bands": {
+        "low": 0.0611,
+        "mid": 0.0066,
+        "high": 0.9323
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 264,
+      "time": 8.8,
+      "viseme": "G",
+      "mouthOpen": 0.2041,
+      "rms": 0.024282,
+      "zcr": 0.50365,
+      "bands": {
+        "low": 0.001,
+        "mid": 0.0092,
+        "high": 0.9898
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 265,
+      "time": 8.833333,
+      "viseme": "A",
+      "mouthOpen": 0.1078,
+      "rms": 0.015533,
+      "zcr": 0.37852,
+      "bands": {
+        "low": 0.0502,
+        "mid": 0.0328,
+        "high": 0.9171
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 266,
+      "time": 8.866667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.001456,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 267,
+      "time": 8.9,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.000177,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 268,
+      "time": 8.933333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.001755,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 269,
+      "time": 8.966667,
+      "viseme": "E",
+      "mouthOpen": 0.4499,
+      "rms": 0.054008,
+      "zcr": 0.0438,
+      "bands": {
+        "low": 0.6876,
+        "mid": 0.3039,
+        "high": 0.0085
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 270,
+      "time": 9.0,
+      "viseme": "E",
+      "mouthOpen": 0.8118,
+      "rms": 0.110675,
+      "zcr": 0.01147,
+      "bands": {
+        "low": 0.9759,
+        "mid": 0.0201,
+        "high": 0.004
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 271,
+      "time": 9.033333,
+      "viseme": "E",
+      "mouthOpen": 0.8207,
+      "rms": 0.112205,
+      "zcr": 0.01564,
+      "bands": {
+        "low": 0.9787,
+        "mid": 0.0182,
+        "high": 0.0031
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 272,
+      "time": 9.066667,
+      "viseme": "E",
+      "mouthOpen": 0.7729,
+      "rms": 0.103986,
+      "zcr": 0.01147,
+      "bands": {
+        "low": 0.9973,
+        "mid": 0.0013,
+        "high": 0.0015
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 273,
+      "time": 9.1,
+      "viseme": "E",
+      "mouthOpen": 0.6681,
+      "rms": 0.08666,
+      "zcr": 0.01147,
+      "bands": {
+        "low": 0.9984,
+        "mid": 0.0011,
+        "high": 0.0006
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 274,
+      "time": 9.133333,
+      "viseme": "F",
+      "mouthOpen": 0.4339,
+      "rms": 0.05183,
+      "zcr": 0.01251,
+      "bands": {
+        "low": 0.9986,
+        "mid": 0.001,
+        "high": 0.0004
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 275,
+      "time": 9.166667,
+      "viseme": "F",
+      "mouthOpen": 0.3534,
+      "rms": 0.041302,
+      "zcr": 0.02294,
+      "bands": {
+        "low": 0.9879,
+        "mid": 0.0065,
+        "high": 0.0056
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 276,
+      "time": 9.2,
+      "viseme": "E",
+      "mouthOpen": 0.6191,
+      "rms": 0.078906,
+      "zcr": 0.04901,
+      "bands": {
+        "low": 0.8716,
+        "mid": 0.1172,
+        "high": 0.0112
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 277,
+      "time": 9.233333,
+      "viseme": "E",
+      "mouthOpen": 0.5635,
+      "rms": 0.070398,
+      "zcr": 0.07925,
+      "bands": {
+        "low": 0.5563,
+        "mid": 0.4191,
+        "high": 0.0246
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 278,
+      "time": 9.266667,
+      "viseme": "C",
+      "mouthOpen": 0.4068,
+      "rms": 0.048193,
+      "zcr": 0.10219,
+      "bands": {
+        "low": 0.3884,
+        "mid": 0.5443,
+        "high": 0.0672
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 279,
+      "time": 9.3,
+      "viseme": "C",
+      "mouthOpen": 0.3845,
+      "rms": 0.045264,
+      "zcr": 0.09281,
+      "bands": {
+        "low": 0.5158,
+        "mid": 0.4307,
+        "high": 0.0534
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 280,
+      "time": 9.333333,
+      "viseme": "E",
+      "mouthOpen": 0.5459,
+      "rms": 0.067759,
+      "zcr": 0.04797,
+      "bands": {
+        "low": 0.946,
+        "mid": 0.0445,
+        "high": 0.0095
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 281,
+      "time": 9.366667,
+      "viseme": "E",
+      "mouthOpen": 0.5993,
+      "rms": 0.075841,
+      "zcr": 0.01356,
+      "bands": {
+        "low": 0.9929,
+        "mid": 0.005,
+        "high": 0.0021
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 282,
+      "time": 9.4,
+      "viseme": "F",
+      "mouthOpen": 0.4004,
+      "rms": 0.047346,
+      "zcr": 0.01564,
+      "bands": {
+        "low": 0.986,
+        "mid": 0.0055,
+        "high": 0.0085
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 283,
+      "time": 9.433333,
+      "viseme": "F",
+      "mouthOpen": 0.3018,
+      "rms": 0.035028,
+      "zcr": 0.03128,
+      "bands": {
+        "low": 0.9665,
+        "mid": 0.0012,
+        "high": 0.0323
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 284,
+      "time": 9.466667,
+      "viseme": "F",
+      "mouthOpen": 0.3655,
+      "rms": 0.042829,
+      "zcr": 0.0438,
+      "bands": {
+        "low": 0.9654,
+        "mid": 0.0022,
+        "high": 0.0324
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 285,
+      "time": 9.5,
+      "viseme": "F",
+      "mouthOpen": 0.3356,
+      "rms": 0.039094,
+      "zcr": 0.0365,
+      "bands": {
+        "low": 0.9599,
+        "mid": 0.0058,
+        "high": 0.0343
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 286,
+      "time": 9.533333,
+      "viseme": "F",
+      "mouthOpen": 0.2151,
+      "rms": 0.025408,
+      "zcr": 0.06048,
+      "bands": {
+        "low": 0.9461,
+        "mid": 0.0091,
+        "high": 0.0448
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 287,
+      "time": 9.566667,
+      "viseme": "A",
+      "mouthOpen": 0.0925,
+      "rms": 0.014359,
+      "zcr": 0.05944,
+      "bands": {
+        "low": 0.9518,
+        "mid": 0.0162,
+        "high": 0.032
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 288,
+      "time": 9.6,
+      "viseme": "A",
+      "mouthOpen": 0.0863,
+      "rms": 0.013903,
+      "zcr": 0.03128,
+      "bands": {
+        "low": 0.9899,
+        "mid": 0.003,
+        "high": 0.0071
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 289,
+      "time": 9.633333,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.010354,
+      "zcr": 0.08759,
+      "bands": {
+        "low": 0.942,
+        "mid": 0.0258,
+        "high": 0.0322
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 290,
+      "time": 9.666667,
+      "viseme": "A",
+      "mouthOpen": 0.1044,
+      "rms": 0.015269,
+      "zcr": 0.36809,
+      "bands": {
+        "low": 0.0702,
+        "mid": 0.0087,
+        "high": 0.9211
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 291,
+      "time": 9.7,
+      "viseme": "A",
+      "mouthOpen": 0.1751,
+      "rms": 0.021436,
+      "zcr": 0.44526,
+      "bands": {
+        "low": 0.0016,
+        "mid": 0.0047,
+        "high": 0.9937
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 292,
+      "time": 9.733333,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.012897,
+      "zcr": 0.37122,
+      "bands": {
+        "low": 0.002,
+        "mid": 0.0298,
+        "high": 0.9683
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 293,
+      "time": 9.766667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.002794,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 294,
+      "time": 9.8,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.000257,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 295,
+      "time": 9.833333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 3.8e-05,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 2,
+      "emotion": "thinking",
+      "speaker": "sage"
+    },
+    {
+      "frame": 296,
+      "time": 9.866667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 297,
+      "time": 9.9,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 298,
+      "time": 9.933333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 299,
+      "time": 9.966667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 300,
+      "time": 10.0,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 301,
+      "time": 10.033333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 302,
+      "time": 10.066667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 303,
+      "time": 10.1,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 304,
+      "time": 10.133333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.001401,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 305,
+      "time": 10.166667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.008924,
+      "zcr": 0.20438,
+      "bands": {
+        "low": 0.0483,
+        "mid": 0.4846,
+        "high": 0.4672
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 306,
+      "time": 10.2,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.011747,
+      "zcr": 0.20855,
+      "bands": {
+        "low": 0.0369,
+        "mid": 0.4949,
+        "high": 0.4682
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 307,
+      "time": 10.233333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.004112,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 308,
+      "time": 10.266667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.000571,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 309,
+      "time": 10.3,
+      "viseme": "D",
+      "mouthOpen": 0.9075,
+      "rms": 0.127612,
+      "zcr": 0.1512,
+      "bands": {
+        "low": 0.3225,
+        "mid": 0.3701,
+        "high": 0.3075
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 310,
+      "time": 10.333333,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.24257,
+      "zcr": 0.07299,
+      "bands": {
+        "low": 0.594,
+        "mid": 0.3567,
+        "high": 0.0493
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 311,
+      "time": 10.366667,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.177857,
+      "zcr": 0.06048,
+      "bands": {
+        "low": 0.6467,
+        "mid": 0.3139,
+        "high": 0.0394
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 312,
+      "time": 10.4,
+      "viseme": "E",
+      "mouthOpen": 0.5175,
+      "rms": 0.063594,
+      "zcr": 0.06152,
+      "bands": {
+        "low": 0.9778,
+        "mid": 0.0058,
+        "high": 0.0164
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 313,
+      "time": 10.433333,
+      "viseme": "E",
+      "mouthOpen": 0.7894,
+      "rms": 0.106807,
+      "zcr": 0.05005,
+      "bands": {
+        "low": 0.8065,
+        "mid": 0.182,
+        "high": 0.0115
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 314,
+      "time": 10.466667,
+      "viseme": "E",
+      "mouthOpen": 0.9522,
+      "rms": 0.135774,
+      "zcr": 0.05735,
+      "bands": {
+        "low": 0.8646,
+        "mid": 0.0112,
+        "high": 0.1242
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 315,
+      "time": 10.5,
+      "viseme": "E",
+      "mouthOpen": 0.9203,
+      "rms": 0.129936,
+      "zcr": 0.06778,
+      "bands": {
+        "low": 0.8452,
+        "mid": 0.0017,
+        "high": 0.1531
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 316,
+      "time": 10.533333,
+      "viseme": "F",
+      "mouthOpen": 0.4306,
+      "rms": 0.051378,
+      "zcr": 0.11262,
+      "bands": {
+        "low": 0.706,
+        "mid": 0.0012,
+        "high": 0.2928
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 317,
+      "time": 10.566667,
+      "viseme": "G",
+      "mouthOpen": 0.2456,
+      "rms": 0.028649,
+      "zcr": 0.37539,
+      "bands": {
+        "low": 0.1159,
+        "mid": 0.0381,
+        "high": 0.846
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 318,
+      "time": 10.6,
+      "viseme": "G",
+      "mouthOpen": 0.4131,
+      "rms": 0.049032,
+      "zcr": 0.39625,
+      "bands": {
+        "low": 0.0093,
+        "mid": 0.0064,
+        "high": 0.9843
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 319,
+      "time": 10.633333,
+      "viseme": "B",
+      "mouthOpen": 0.2368,
+      "rms": 0.027699,
+      "zcr": 0.18978,
+      "bands": {
+        "low": 0.3692,
+        "mid": 0.2686,
+        "high": 0.3622
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 320,
+      "time": 10.666667,
+      "viseme": "E",
+      "mouthOpen": 0.5675,
+      "rms": 0.070988,
+      "zcr": 0.04171,
+      "bands": {
+        "low": 0.852,
+        "mid": 0.1337,
+        "high": 0.0143
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 321,
+      "time": 10.7,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.145999,
+      "zcr": 0.03858,
+      "bands": {
+        "low": 0.7104,
+        "mid": 0.2888,
+        "high": 0.0008
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 322,
+      "time": 10.733333,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.153425,
+      "zcr": 0.03858,
+      "bands": {
+        "low": 0.9182,
+        "mid": 0.0818,
+        "high": 0.0001
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 323,
+      "time": 10.766667,
+      "viseme": "F",
+      "mouthOpen": 0.3984,
+      "rms": 0.047086,
+      "zcr": 0.04067,
+      "bands": {
+        "low": 0.8321,
+        "mid": 0.1678,
+        "high": 0.0001
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 324,
+      "time": 10.8,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.011793,
+      "zcr": 0.15016,
+      "bands": {
+        "low": 0.0762,
+        "mid": 0.4755,
+        "high": 0.4483
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 325,
+      "time": 10.833333,
+      "viseme": "E",
+      "mouthOpen": 0.6344,
+      "rms": 0.081297,
+      "zcr": 0.14703,
+      "bands": {
+        "low": 0.833,
+        "mid": 0.0686,
+        "high": 0.0983
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 326,
+      "time": 10.866667,
+      "viseme": "E",
+      "mouthOpen": 0.9031,
+      "rms": 0.126826,
+      "zcr": 0.05005,
+      "bands": {
+        "low": 0.8752,
+        "mid": 0.0951,
+        "high": 0.0298
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 327,
+      "time": 10.9,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.152264,
+      "zcr": 0.01981,
+      "bands": {
+        "low": 0.9898,
+        "mid": 0.0082,
+        "high": 0.002
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 328,
+      "time": 10.933333,
+      "viseme": "E",
+      "mouthOpen": 0.8706,
+      "rms": 0.12099,
+      "zcr": 0.01668,
+      "bands": {
+        "low": 0.9941,
+        "mid": 0.0055,
+        "high": 0.0004
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 329,
+      "time": 10.966667,
+      "viseme": "E",
+      "mouthOpen": 0.4883,
+      "rms": 0.059396,
+      "zcr": 0.02711,
+      "bands": {
+        "low": 0.9942,
+        "mid": 0.0056,
+        "high": 0.0002
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 330,
+      "time": 11.0,
+      "viseme": "F",
+      "mouthOpen": 0.336,
+      "rms": 0.03914,
+      "zcr": 0.0365,
+      "bands": {
+        "low": 0.9917,
+        "mid": 0.0037,
+        "high": 0.0046
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 331,
+      "time": 11.033333,
+      "viseme": "E",
+      "mouthOpen": 0.5255,
+      "rms": 0.064761,
+      "zcr": 0.05318,
+      "bands": {
+        "low": 0.9653,
+        "mid": 0.0283,
+        "high": 0.0064
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 332,
+      "time": 11.066667,
+      "viseme": "E",
+      "mouthOpen": 0.6215,
+      "rms": 0.07928,
+      "zcr": 0.05109,
+      "bands": {
+        "low": 0.8625,
+        "mid": 0.1355,
+        "high": 0.002
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 333,
+      "time": 11.1,
+      "viseme": "C",
+      "mouthOpen": 0.6457,
+      "rms": 0.083089,
+      "zcr": 0.11157,
+      "bands": {
+        "low": 0.3281,
+        "mid": 0.6479,
+        "high": 0.0241
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 334,
+      "time": 11.133333,
+      "viseme": "D",
+      "mouthOpen": 0.687,
+      "rms": 0.089712,
+      "zcr": 0.122,
+      "bands": {
+        "low": 0.4763,
+        "mid": 0.4914,
+        "high": 0.0323
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 335,
+      "time": 11.166667,
+      "viseme": "E",
+      "mouthOpen": 0.7276,
+      "rms": 0.096379,
+      "zcr": 0.04901,
+      "bands": {
+        "low": 0.9127,
+        "mid": 0.0795,
+        "high": 0.0078
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 336,
+      "time": 11.2,
+      "viseme": "E",
+      "mouthOpen": 0.9091,
+      "rms": 0.127914,
+      "zcr": 0.01877,
+      "bands": {
+        "low": 0.994,
+        "mid": 0.0057,
+        "high": 0.0004
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 337,
+      "time": 11.233333,
+      "viseme": "E",
+      "mouthOpen": 1.0,
+      "rms": 0.155295,
+      "zcr": 0.01668,
+      "bands": {
+        "low": 0.9975,
+        "mid": 0.0021,
+        "high": 0.0004
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 338,
+      "time": 11.266667,
+      "viseme": "E",
+      "mouthOpen": 0.8678,
+      "rms": 0.120498,
+      "zcr": 0.1512,
+      "bands": {
+        "low": 0.9947,
+        "mid": 0.0036,
+        "high": 0.0018
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 339,
+      "time": 11.3,
+      "viseme": "B",
+      "mouthOpen": 0.5689,
+      "rms": 0.071202,
+      "zcr": 0.70594,
+      "bands": {
+        "low": 0.2382,
+        "mid": 0.0112,
+        "high": 0.7506
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 340,
+      "time": 11.333333,
+      "viseme": "G",
+      "mouthOpen": 0.2996,
+      "rms": 0.034766,
+      "zcr": 0.50469,
+      "bands": {
+        "low": 0.0392,
+        "mid": 0.1449,
+        "high": 0.8159
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 341,
+      "time": 11.366667,
+      "viseme": "A",
+      "mouthOpen": 0.0873,
+      "rms": 0.013981,
+      "zcr": 0.25652,
+      "bands": {
+        "low": 0.086,
+        "mid": 0.558,
+        "high": 0.356
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 342,
+      "time": 11.4,
+      "viseme": "A",
+      "mouthOpen": 0.1323,
+      "rms": 0.017558,
+      "zcr": 0.25443,
+      "bands": {
+        "low": 0.0963,
+        "mid": 0.6,
+        "high": 0.3037
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 343,
+      "time": 11.433333,
+      "viseme": "C",
+      "mouthOpen": 0.2609,
+      "rms": 0.030339,
+      "zcr": 0.17831,
+      "bands": {
+        "low": 0.3744,
+        "mid": 0.4517,
+        "high": 0.1738
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 344,
+      "time": 11.466667,
+      "viseme": "E",
+      "mouthOpen": 0.7571,
+      "rms": 0.101311,
+      "zcr": 0.0438,
+      "bands": {
+        "low": 0.7976,
+        "mid": 0.1992,
+        "high": 0.0032
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 345,
+      "time": 11.5,
+      "viseme": "E",
+      "mouthOpen": 0.7522,
+      "rms": 0.100493,
+      "zcr": 0.05318,
+      "bands": {
+        "low": 0.7686,
+        "mid": 0.2225,
+        "high": 0.0089
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 346,
+      "time": 11.533333,
+      "viseme": "E",
+      "mouthOpen": 0.6704,
+      "rms": 0.087032,
+      "zcr": 0.03754,
+      "bands": {
+        "low": 0.889,
+        "mid": 0.1045,
+        "high": 0.0066
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 347,
+      "time": 11.566667,
+      "viseme": "E",
+      "mouthOpen": 0.6534,
+      "rms": 0.084307,
+      "zcr": 0.0146,
+      "bands": {
+        "low": 0.9983,
+        "mid": 0.0015,
+        "high": 0.0001
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 348,
+      "time": 11.6,
+      "viseme": "B",
+      "mouthOpen": 0.2926,
+      "rms": 0.033949,
+      "zcr": 0.21585,
+      "bands": {
+        "low": 0.808,
+        "mid": 0.0095,
+        "high": 0.1825
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 349,
+      "time": 11.633333,
+      "viseme": "A",
+      "mouthOpen": 0.1752,
+      "rms": 0.021445,
+      "zcr": 0.35975,
+      "bands": {
+        "low": 0.105,
+        "mid": 0.0678,
+        "high": 0.8272
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 350,
+      "time": 11.666667,
+      "viseme": "E",
+      "mouthOpen": 0.5105,
+      "rms": 0.062566,
+      "zcr": 0.06674,
+      "bands": {
+        "low": 0.8453,
+        "mid": 0.1276,
+        "high": 0.0272
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 351,
+      "time": 11.7,
+      "viseme": "C",
+      "mouthOpen": 0.4409,
+      "rms": 0.052784,
+      "zcr": 0.1001,
+      "bands": {
+        "low": 0.3918,
+        "mid": 0.5549,
+        "high": 0.0534
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 352,
+      "time": 11.733333,
+      "viseme": "C",
+      "mouthOpen": 0.3528,
+      "rms": 0.041232,
+      "zcr": 0.11887,
+      "bands": {
+        "low": 0.5127,
+        "mid": 0.3603,
+        "high": 0.127
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 353,
+      "time": 11.766667,
+      "viseme": "A",
+      "mouthOpen": 0.1638,
+      "rms": 0.020371,
+      "zcr": 0.11887,
+      "bands": {
+        "low": 0.8073,
+        "mid": 0.0621,
+        "high": 0.1306
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 354,
+      "time": 11.8,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.008206,
+      "zcr": 0.19604,
+      "bands": {
+        "low": 0.0516,
+        "mid": 0.1837,
+        "high": 0.7647
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 355,
+      "time": 11.833333,
+      "viseme": "A",
+      "mouthOpen": 0.1651,
+      "rms": 0.020491,
+      "zcr": 0.41606,
+      "bands": {
+        "low": 0.0399,
+        "mid": 0.1814,
+        "high": 0.7787
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 356,
+      "time": 11.866667,
+      "viseme": "G",
+      "mouthOpen": 0.2522,
+      "rms": 0.029376,
+      "zcr": 0.58081,
+      "bands": {
+        "low": 0.0022,
+        "mid": 0.008,
+        "high": 0.9898
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 357,
+      "time": 11.9,
+      "viseme": "A",
+      "mouthOpen": 0.1178,
+      "rms": 0.016339,
+      "zcr": 0.50261,
+      "bands": {
+        "low": 0.0025,
+        "mid": 0.003,
+        "high": 0.9945
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 358,
+      "time": 11.933333,
+      "viseme": "A",
+      "mouthOpen": 0.1254,
+      "rms": 0.016972,
+      "zcr": 0.35871,
+      "bands": {
+        "low": 0.0803,
+        "mid": 0.0259,
+        "high": 0.8938
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 359,
+      "time": 11.966667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.00333,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 360,
+      "time": 12.0,
+      "viseme": "F",
+      "mouthOpen": 0.3023,
+      "rms": 0.035085,
+      "zcr": 0.1001,
+      "bands": {
+        "low": 0.6285,
+        "mid": 0.2804,
+        "high": 0.0911
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 361,
+      "time": 12.033333,
+      "viseme": "F",
+      "mouthOpen": 0.3658,
+      "rms": 0.042868,
+      "zcr": 0.05214,
+      "bands": {
+        "low": 0.8216,
+        "mid": 0.1344,
+        "high": 0.044
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 362,
+      "time": 12.066667,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.009681,
+      "zcr": 0.12304,
+      "bands": {
+        "low": 0.3209,
+        "mid": 0.6428,
+        "high": 0.0363
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 363,
+      "time": 12.1,
+      "viseme": "A",
+      "mouthOpen": 0.1088,
+      "rms": 0.015614,
+      "zcr": 0.20647,
+      "bands": {
+        "low": 0.1246,
+        "mid": 0.8111,
+        "high": 0.0643
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 364,
+      "time": 12.133333,
+      "viseme": "D",
+      "mouthOpen": 0.8113,
+      "rms": 0.110588,
+      "zcr": 0.09906,
+      "bands": {
+        "low": 0.5749,
+        "mid": 0.3806,
+        "high": 0.0446
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 365,
+      "time": 12.166667,
+      "viseme": "D",
+      "mouthOpen": 1.0,
+      "rms": 0.149379,
+      "zcr": 0.08863,
+      "bands": {
+        "low": 0.4049,
+        "mid": 0.5718,
+        "high": 0.0233
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 366,
+      "time": 12.2,
+      "viseme": "D",
+      "mouthOpen": 0.8014,
+      "rms": 0.108871,
+      "zcr": 0.10532,
+      "bands": {
+        "low": 0.3592,
+        "mid": 0.6172,
+        "high": 0.0236
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 367,
+      "time": 12.233333,
+      "viseme": "E",
+      "mouthOpen": 0.5618,
+      "rms": 0.070137,
+      "zcr": 0.1001,
+      "bands": {
+        "low": 0.8683,
+        "mid": 0.0918,
+        "high": 0.0398
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 368,
+      "time": 12.266667,
+      "viseme": "B",
+      "mouthOpen": 0.4665,
+      "rms": 0.05632,
+      "zcr": 0.59228,
+      "bands": {
+        "low": 0.1141,
+        "mid": 0.0064,
+        "high": 0.8795
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 369,
+      "time": 12.3,
+      "viseme": "G",
+      "mouthOpen": 0.3893,
+      "rms": 0.045894,
+      "zcr": 0.92492,
+      "bands": {
+        "low": 0.0125,
+        "mid": 0.0218,
+        "high": 0.9657
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 370,
+      "time": 12.333333,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.01057,
+      "zcr": 0.51095,
+      "bands": {
+        "low": 0.9044,
+        "mid": 0.0306,
+        "high": 0.065
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 371,
+      "time": 12.366667,
+      "viseme": "F",
+      "mouthOpen": 0.3361,
+      "rms": 0.039157,
+      "zcr": 0.06882,
+      "bands": {
+        "low": 0.9241,
+        "mid": 0.0573,
+        "high": 0.0186
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 372,
+      "time": 12.4,
+      "viseme": "B",
+      "mouthOpen": 0.48,
+      "rms": 0.058219,
+      "zcr": 0.34724,
+      "bands": {
+        "low": 0.9476,
+        "mid": 0.0051,
+        "high": 0.0473
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 373,
+      "time": 12.433333,
+      "viseme": "G",
+      "mouthOpen": 0.3879,
+      "rms": 0.045712,
+      "zcr": 0.84359,
+      "bands": {
+        "low": 0.0418,
+        "mid": 0.0105,
+        "high": 0.9478
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 374,
+      "time": 12.466667,
+      "viseme": "G",
+      "mouthOpen": 0.3678,
+      "rms": 0.04312,
+      "zcr": 0.73618,
+      "bands": {
+        "low": 0.0108,
+        "mid": 0.002,
+        "high": 0.9872
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 375,
+      "time": 12.5,
+      "viseme": "H",
+      "mouthOpen": 0.6579,
+      "rms": 0.085029,
+      "zcr": 0.15224,
+      "bands": {
+        "low": 0.9662,
+        "mid": 0.0034,
+        "high": 0.0304
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 376,
+      "time": 12.533333,
+      "viseme": "E",
+      "mouthOpen": 0.5873,
+      "rms": 0.073991,
+      "zcr": 0.04484,
+      "bands": {
+        "low": 0.933,
+        "mid": 0.0052,
+        "high": 0.0618
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 377,
+      "time": 12.566667,
+      "viseme": "A",
+      "mouthOpen": 0.1861,
+      "rms": 0.022493,
+      "zcr": 0.08133,
+      "bands": {
+        "low": 0.9003,
+        "mid": 0.0041,
+        "high": 0.0956
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 378,
+      "time": 12.6,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.00448,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 379,
+      "time": 12.633333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.006555,
+      "zcr": 0.08446,
+      "bands": {
+        "low": 0.1423,
+        "mid": 0.8504,
+        "high": 0.0072
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 380,
+      "time": 12.666667,
+      "viseme": "A",
+      "mouthOpen": 0.2256,
+      "rms": 0.026504,
+      "zcr": 0.05214,
+      "bands": {
+        "low": 0.6814,
+        "mid": 0.3166,
+        "high": 0.0019
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 381,
+      "time": 12.7,
+      "viseme": "C",
+      "mouthOpen": 0.2478,
+      "rms": 0.028888,
+      "zcr": 0.09698,
+      "bands": {
+        "low": 0.5273,
+        "mid": 0.4244,
+        "high": 0.0483
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 382,
+      "time": 12.733333,
+      "viseme": "A",
+      "mouthOpen": 0.1918,
+      "rms": 0.023059,
+      "zcr": 0.09802,
+      "bands": {
+        "low": 0.6581,
+        "mid": 0.2869,
+        "high": 0.055
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 383,
+      "time": 12.766667,
+      "viseme": "A",
+      "mouthOpen": 0.1137,
+      "rms": 0.016011,
+      "zcr": 0.02711,
+      "bands": {
+        "low": 0.9576,
+        "mid": 0.0374,
+        "high": 0.0051
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 384,
+      "time": 12.8,
+      "viseme": "A",
+      "mouthOpen": 0.08,
+      "rms": 0.00961,
+      "zcr": 0.1001,
+      "bands": {
+        "low": 0.9863,
+        "mid": 0.012,
+        "high": 0.0017
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 385,
+      "time": 12.833333,
+      "viseme": "A",
+      "mouthOpen": 0.2051,
+      "rms": 0.024388,
+      "zcr": 0.74244,
+      "bands": {
+        "low": 0.063,
+        "mid": 0.0282,
+        "high": 0.9089
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 386,
+      "time": 12.866667,
+      "viseme": "G",
+      "mouthOpen": 0.3326,
+      "rms": 0.03873,
+      "zcr": 0.78624,
+      "bands": {
+        "low": 0.0009,
+        "mid": 0.0042,
+        "high": 0.9949
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 387,
+      "time": 12.9,
+      "viseme": "G",
+      "mouthOpen": 0.2213,
+      "rms": 0.026052,
+      "zcr": 0.66006,
+      "bands": {
+        "low": 0.0017,
+        "mid": 0.0059,
+        "high": 0.9924
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 388,
+      "time": 12.933333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0076,
+      "zcr": 0.44004,
+      "bands": {
+        "low": 0.021,
+        "mid": 0.076,
+        "high": 0.903
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 389,
+      "time": 12.966667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.000283,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 390,
+      "time": 13.0,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 6.1e-05,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": 3,
+      "emotion": "happy",
+      "speaker": "nova"
+    },
+    {
+      "frame": 391,
+      "time": 13.033333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 392,
+      "time": 13.066667,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 393,
+      "time": 13.1,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    },
+    {
+      "frame": 394,
+      "time": 13.133333,
+      "viseme": "X",
+      "mouthOpen": 0.0,
+      "rms": 0.0,
+      "zcr": 0.0,
+      "bands": {
+        "low": 0.0,
+        "mid": 0.0,
+        "high": 0.0
+      },
+      "cueIndex": null,
+      "emotion": "neutral"
+    }
+  ],
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.08,
+      "end": 3.2017,
+      "text": "How does a Transformer know which words matter?",
+      "emotion": "curious",
+      "words": [
+        {
+          "word": "How",
+          "start": 0.08,
+          "end": 0.3341,
+          "peakEnergy": 0.1614
+        },
+        {
+          "word": "does",
+          "start": 0.3341,
+          "end": 0.6057,
+          "peakEnergy": 0.1612
+        },
+        {
+          "word": "a",
+          "start": 0.6057,
+          "end": 0.8246,
+          "peakEnergy": 0.1596
+        },
+        {
+          "word": "Transformer",
+          "start": 0.8246,
+          "end": 1.622,
+          "peakEnergy": 0.1422
+        },
+        {
+          "word": "know",
+          "start": 1.622,
+          "end": 1.8937,
+          "peakEnergy": 0.2355
+        },
+        {
+          "word": "which",
+          "start": 1.8937,
+          "end": 2.1829,
+          "peakEnergy": 0.109
+        },
+        {
+          "word": "words",
+          "start": 2.1829,
+          "end": 2.4722,
+          "peakEnergy": 0.1018
+        },
+        {
+          "word": "matter?",
+          "start": 2.4722,
+          "end": 3.2017,
+          "peakEnergy": 0.1274
+        }
+      ],
+      "speaker": "sage"
+    },
+    {
+      "index": 1,
+      "start": 3.5017,
+      "end": 6.1113,
+      "text": "Each token compares its Query vector to Keys!",
+      "emotion": "excited",
+      "words": [
+        {
+          "word": "Each",
+          "start": 3.5017,
+          "end": 3.7049,
+          "peakEnergy": 0.1763
+        },
+        {
+          "word": "token",
+          "start": 3.7049,
+          "end": 4.0718,
+          "peakEnergy": 0.1974
+        },
+        {
+          "word": "compares",
+          "start": 4.0718,
+          "end": 4.6287,
+          "peakEnergy": 0.143
+        },
+        {
+          "word": "its",
+          "start": 4.6287,
+          "end": 4.8187,
+          "peakEnergy": 0.1181
+        },
+        {
+          "word": "Query",
+          "start": 4.8187,
+          "end": 5.1856,
+          "peakEnergy": 0.1949
+        },
+        {
+          "word": "vector",
+          "start": 5.1856,
+          "end": 5.5657,
+          "peakEnergy": 0.1733
+        },
+        {
+          "word": "to",
+          "start": 5.5657,
+          "end": 5.7425,
+          "peakEnergy": 0.0536
+        },
+        {
+          "word": "Keys!",
+          "start": 5.7425,
+          "end": 6.1113,
+          "peakEnergy": 0.0677
+        }
+      ],
+      "speaker": "nova"
+    },
+    {
+      "index": 2,
+      "start": 6.4113,
+      "end": 9.853,
+      "text": "Softmax turns scores into weights on Values.",
+      "emotion": "thinking",
+      "words": [
+        {
+          "word": "Softmax",
+          "start": 6.4113,
+          "end": 6.9975,
+          "peakEnergy": 0.1994
+        },
+        {
+          "word": "turns",
+          "start": 6.9975,
+          "end": 7.3201,
+          "peakEnergy": 0.1305
+        },
+        {
+          "word": "scores",
+          "start": 7.3201,
+          "end": 7.8867,
+          "peakEnergy": 0.1857
+        },
+        {
+          "word": "into",
+          "start": 7.8867,
+          "end": 8.414,
+          "peakEnergy": 0.1316
+        },
+        {
+          "word": "weights",
+          "start": 8.414,
+          "end": 8.7759,
+          "peakEnergy": 0.1193
+        },
+        {
+          "word": "on",
+          "start": 8.7759,
+          "end": 9.0396,
+          "peakEnergy": 0.1122
+        },
+        {
+          "word": "Values.",
+          "start": 9.0396,
+          "end": 9.853,
+          "peakEnergy": 0.1122
+        }
+      ],
+      "speaker": "sage"
+    },
+    {
+      "index": 3,
+      "start": 10.153,
+      "end": 13.0187,
+      "text": "Every token blends context across the sequence!",
+      "emotion": "happy",
+      "words": [
+        {
+          "word": "Every",
+          "start": 10.153,
+          "end": 10.6826,
+          "peakEnergy": 0.2426
+        },
+        {
+          "word": "token",
+          "start": 10.6826,
+          "end": 11.0582,
+          "peakEnergy": 0.1534
+        },
+        {
+          "word": "blends",
+          "start": 11.0582,
+          "end": 11.2931,
+          "peakEnergy": 0.1553
+        },
+        {
+          "word": "context",
+          "start": 11.2931,
+          "end": 11.6956,
+          "peakEnergy": 0.1205
+        },
+        {
+          "word": "across",
+          "start": 11.6956,
+          "end": 12.0847,
+          "peakEnergy": 0.0626
+        },
+        {
+          "word": "the",
+          "start": 12.0847,
+          "end": 12.2792,
+          "peakEnergy": 0.1494
+        },
+        {
+          "word": "sequence!",
+          "start": 12.2792,
+          "end": 13.0187,
+          "peakEnergy": 0.085
+        }
+      ],
+      "speaker": "nova"
+    }
+  ]
+}

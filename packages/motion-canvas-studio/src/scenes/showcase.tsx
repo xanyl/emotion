@@ -244,7 +244,7 @@ export default makeScene2D(function* (view) {
         fill="#020617EE"
         stroke={accent}
         lineWidth={3}
-        opacity={0}
+        opacity={1}
         layout
         justifyContent="center"
         alignItems="center"

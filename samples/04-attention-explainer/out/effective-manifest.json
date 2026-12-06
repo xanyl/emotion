@@ -1,0 +1,89 @@
+{
+  "title": "How Transformer Attention Works in 20 Seconds",
+  "subtitle": "Hybrid Motion Canvas + Manim CE + Kokoro-ONNX",
+  "engine": "hybrid",
+  "ratio": "16:9",
+  "fps": 30,
+  "quality": "h",
+  "speaker": "sage",
+  "emotion": "curious",
+  "musicMood": "curious_pluck",
+  "music": {
+    "mood": "curious_pluck",
+    "bpm": 108,
+    "gainDb": -14,
+    "duckDb": -10
+  },
+  "sfxGainDb": -2.5,
+  "scenes": [
+    {
+      "id": "attention-hook",
+      "engine": "motion-canvas",
+      "title": "How Attention Works",
+      "subtitle": "Query · Key · Value Similarity",
+      "speaker": "sage",
+      "emotion": "curious",
+      "duration": 4.2,
+      "text": "How does a Transformer know which words matter?",
+      "sfx": [
+        {
+          "name": "whoosh",
+          "time": 0,
+          "intensity": 0.7
+        }
+      ]
+    },
+    {
+      "id": "dot-product",
+      "engine": "manim",
+      "manimScene": "EmotionVectorScene",
+      "title": "Query-Key Vector Alignment",
+      "speaker": "nova",
+      "emotion": "excited",
+      "duration": 4.5,
+      "text": "Each token compares its Query vector to Keys!",
+      "sfx": [
+        {
+          "name": "bell",
+          "time": 0.05,
+          "intensity": 0.65
+        }
+      ]
+    },
+    {
+      "id": "softmax-weights",
+      "engine": "manim",
+      "manimScene": "EmotionShowcaseScene",
+      "title": "Softmax Attention Weights",
+      "subtitle": "Weighted Sum of Value Vectors",
+      "speaker": "sage",
+      "emotion": "thinking",
+      "duration": 4.5,
+      "text": "Softmax turns scores into weights on Values.",
+      "sfx": [
+        {
+          "name": "whoosh",
+          "time": 0,
+          "intensity": 0.6
+        }
+      ]
+    },
+    {
+      "id": "attention-takeaway",
+      "engine": "motion-canvas",
+      "title": "Context In Every Token",
+      "subtitle": "Rendered 100% Free with eMotion",
+      "speaker": "nova",
+      "emotion": "happy",
+      "duration": 4,
+      "text": "Every token blends context across the sequence!",
+      "sfx": [
+        {
+          "name": "chime",
+          "time": 0.1,
+          "intensity": 0.75
+        }
+      ]
+    }
+  ]
+}

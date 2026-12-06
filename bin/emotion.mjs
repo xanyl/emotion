@@ -1039,6 +1039,59 @@ async function cmdRun(argv) {
       qaReport = {passed: qaRes.code === 0, raw: qaRes.stdout, stderr: qaRes.stderr};
     }
 
+    let healed = false;
+    if (flags['auto-heal'] && !qaReport?.passed) {
+      console.error('[emotion run] --auto-heal: patching flagged caption lengths / contrast and re-rendering...');
+      const wrap46 = (txt) => {
+        const words = String(txt || '').trim().split(/\s+/).filter(Boolean);
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+          const next = cur ? `${cur} ${w}` : w;
+          if (next.length <= 46 || !cur) cur = next;
+          else { lines.push(cur); cur = w; }
+        }
+        if (cur) lines.push(cur);
+        return lines.join('\n');
+      };
+      const healedScenes = alignedScenes.map((sc) => ({
+        ...sc,
+        text: sc.text ? wrap46(sc.text) : sc.text,
+        burnSubtitles: true,
+      }));
+      await dispatchRender({
+        engine,
+        out: finalVideo,
+        ratio,
+        fps,
+        durationSeconds: measuredDuration,
+        quality,
+        scene: flags.scene || effectiveManifest.manimScene,
+        audio: mixWav,
+        srt: srtPath,
+        speaker: speakerOverride || effectiveManifest.speaker,
+        emotion: emotionOverride || effectiveManifest.emotion,
+        character: effectiveManifest.character || 'nova',
+        visemes,
+        captions,
+        burnSubtitles: true,
+        props: {
+          ...effectiveManifest,
+          scenes: healedScenes,
+          visemes,
+          captions,
+          durationSeconds: measuredDuration,
+        },
+      });
+      const healQa = await runStreaming('node', qaArgs, {cwd: REPO_ROOT, capture: true, allowNonZero: true});
+      try {
+        qaReport = JSON.parse(healQa.stdout);
+      } catch {
+        qaReport = {passed: healQa.code === 0, raw: healQa.stdout, stderr: healQa.stderr};
+      }
+      healed = Boolean(qaReport?.passed);
+    }
+
     const summary = {
       ok: Boolean(qaReport?.passed),
       video: finalVideo,
@@ -1094,6 +1147,15 @@ async function cmdInstallSkill(argv) {
   process.exitCode = res.code;
 }
 
+async function cmdPreview(argv) {
+  const {flags, positional} = parseFlags(argv);
+  const {createPreviewServer} = await import('./preview_server.mjs');
+  const port = Number(flags.port || 4173);
+  const projectDir = positional[0] ? path.resolve(positional[0]) : process.cwd();
+  const {port: boundPort} = await createPreviewServer({port, projectDir}).listen();
+  console.log(`eMotion Previewer running at http://127.0.0.1:${boundPort} (Ctrl+C to stop)`);
+}
+
 function printHelp() {
   console.log(`eMotion Video Studio CLI (100% Free & Open-Source)
 
@@ -1142,6 +1204,9 @@ async function main() {
       break;
     case 'qa':
       await cmdQa(rest);
+      break;
+    case 'preview':
+      await cmdPreview(rest);
       break;
     case 'install-skill':
       await cmdInstallSkill(rest);

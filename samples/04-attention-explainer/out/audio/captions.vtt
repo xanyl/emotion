@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:03.202
+How does a Transformer know which words
+matter?
+
+00:00:03.502 --> 00:00:06.111
+Each token compares its Query vector to
+Keys!
+
+00:00:06.411 --> 00:00:09.853
+Softmax turns scores into weights on
+Values.
+
+00:00:10.153 --> 00:00:13.019
+Every token blends context across the
+sequence!
