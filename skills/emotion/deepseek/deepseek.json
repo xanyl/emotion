@@ -3,15 +3,15 @@
   "schema_version": "1.0",
   "name": "emotion",
   "display_name": "eMotion Video Studio (DeepSeek Tool & Manifest Schema)",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
-  "description": "100% free & open-source AI video creation schema for DeepSeek R1/V3/Chat, local Ollama (deepseek-r1 / deepseek-coder), Cline, OpenCode, and Roo Code.",
+  "description": "100% free & open-source AI video creation schema for DeepSeek R1/V3/Chat, local Ollama (qwen2.5:3b / deepseek-r1 / qwen2.5:14b), Cline, OpenCode, and Roo Code.",
   "endpoints": {
     "ollama_default": "http://localhost:11434/v1",
     "deepseek_api": "https://api.deepseek.com/v1"
   },
   "recommended_models": {
-    "ollama": ["deepseek-r1", "deepseek-r1:14b", "deepseek-coder-v2"],
+    "ollama": ["qwen2.5:3b", "deepseek-r1:7b", "deepseek-r1", "qwen2.5:14b", "deepseek-r1:14b"],
     "api": ["deepseek-chat", "deepseek-reasoner"]
   },
   "tool_definitions": [
@@ -79,6 +79,26 @@
                 "properties": {
                   "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
                   "title": { "type": "string" },
+                  "archetype": {
+                    "type": "string",
+                    "enum": [
+                      "hook_kinetic",
+                      "dialogue_stage",
+                      "data_chart",
+                      "vs_split",
+                      "code_terminal",
+                      "timeline_flow",
+                      "callout_stat",
+                      "broll_kenburns",
+                      "manim_math",
+                      "motion_diagram",
+                      "default"
+                    ]
+                  },
+                  "transition": {
+                    "type": "string",
+                    "enum": ["cut", "zoom_punch", "slide_left", "flash"]
+                  },
                   "engine": {
                     "type": "string",
                     "enum": ["drawn", "remotion", "motion-canvas", "manim", "rive", "hybrid"]
@@ -126,7 +146,12 @@
                             "sparkle",
                             "thud",
                             "bell",
-                            "chime"
+                            "chime",
+                            "riser",
+                            "swoosh_hit",
+                            "type_tick",
+                            "boom_sub",
+                            "ui_click"
                           ]
                         },
                         "time": { "type": "number", "minimum": 0 },
@@ -143,9 +168,13 @@
     }
   ],
   "cli_pipeline": {
+    "profile": "node bin/emotion.mjs profile",
     "setup_voices": "node bin/emotion.mjs setup-voices",
+    "expand_prompt": "node bin/emotion.mjs expand \"...\" --out project/manifest.json",
     "generate_manifest": "python3 skills/emotion/deepseek/manifest_from_deepseek.py --prompt \"...\" --out project/manifest.json",
-    "zero_touch_run": "node bin/emotion.mjs run project/manifest.json --out project/final.mp4",
-    "visual_qa": "node packages/qa/src/visual_qa.mjs --video project/final.mp4 --out-dir project/qa"
+    "zero_touch_run": "node bin/emotion.mjs run project/manifest.json --out project/final-16x9.mp4 --auto-heal",
+    "youtube_package": "node bin/emotion.mjs youtube project/manifest.json --out project/",
+    "series_daily": "node bin/emotion.mjs daily ./series.json",
+    "visual_qa": "node packages/qa/src/visual_qa.mjs --video project/final-16x9.mp4 --out-dir project/qa"
   }
 }

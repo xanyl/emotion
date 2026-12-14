@@ -20,6 +20,7 @@ from packages.audio import (
     PRESTON_BLAIR_VISEMES,
     SFX_NAMES,
     SPEAKER_CASTS,
+    TTS_CASCADE,
     analyze_wav_visemes,
     apply_emotion_prosody,
     build_captions,
@@ -30,6 +31,7 @@ from packages.audio import (
     mix_tracks,
     parse_kokoro_blend,
     read_wav_mono,
+    resolve_ffmpeg_bin,
     resolve_speaker_cast,
     save_sfx,
     synthesize_music_bed,
@@ -78,7 +80,7 @@ def test_tts_synthetic_and_auto_wav_creation(tmp_path: Path) -> None:
         backend="auto",
     )
     assert auto_wav.is_file()
-    assert auto_res.backend in {"kokoro", "piper", "say", "espeak-ng", "synthetic"}
+    assert auto_res.backend in set(TTS_CASCADE)
     assert auto_res.duration > 0.4
 
 
@@ -87,12 +89,50 @@ def test_tts_cascade_fallback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setattr("packages.audio.tts_lipsync._synthesize_kokoro", lambda *a, **kw: (_ for _ in ()).throw(FileNotFoundError("no kokoro")))
     monkeypatch.setattr("packages.audio.tts_lipsync._synthesize_piper", lambda *a, **kw: (_ for _ in ()).throw(FileNotFoundError("no piper")))
     monkeypatch.setattr("packages.audio.tts_lipsync._synthesize_say", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("no say")))
+    monkeypatch.setattr("packages.audio.tts_lipsync._synthesize_powershell", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("no powershell")))
     monkeypatch.setattr("packages.audio.tts_lipsync._synthesize_espeak", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("no espeak")))
 
     fallback_wav = tmp_path / "fallback.wav"
     res = synthesize_speech("Offline CI fallback works.", fallback_wav, backend="auto")
     assert res.backend == "synthetic"
     assert fallback_wav.is_file()
+
+
+def test_windows_powershell_sapi_tts_mock(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    assert "powershell" in TTS_CASCADE
+    monkeypatch.setattr("packages.audio.tts_lipsync.sys.platform", "win32")
+    monkeypatch.setattr("packages.audio.tts_lipsync._synthesize_kokoro", lambda *a, **kw: (_ for _ in ()).throw(FileNotFoundError("no kokoro")))
+    monkeypatch.setattr("packages.audio.tts_lipsync._synthesize_piper", lambda *a, **kw: (_ for _ in ()).throw(FileNotFoundError("no piper")))
+    monkeypatch.setattr(
+        "packages.audio.tts_lipsync.which_bin",
+        lambda name: r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" if "powershell" in name else None,
+    )
+
+    captured_calls: list[dict[str, object]] = []
+
+    def fake_run_cmd(cmd: list[str], *, input_text: str | None = None, timeout: float = 120.0, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+        _ = (input_text, timeout)
+        assert env is not None
+        txt = Path(env["EMOTION_SAPI_TXT"]).read_text(encoding="utf-8")
+        wav_out = Path(env["EMOTION_SAPI_WAV"])
+        write_wav_pcm16(wav_out, _make_harmonic_voice_carrier(0.45, 22050), 22050)
+        captured_calls.append({"cmd": cmd, "txt": txt, "rate": env["EMOTION_SAPI_RATE"], "voices": env["EMOTION_SAPI_VOICES"]})
+        return subprocess.CompletedProcess(cmd, 0, stdout="Microsoft David Desktop\n", stderr="")
+
+    monkeypatch.setattr("packages.audio.tts_lipsync.run_cmd", fake_run_cmd)
+
+    win_wav = tmp_path / "win_auto.wav"
+    res = synthesize_speech("Testing \"Windows 11\" SAPI — zero models!", win_wav, speaker="atlas", emotion="excited", backend="auto")
+    assert win_wav.is_file()
+    assert res.backend == "powershell"
+    assert res.voice == "Microsoft David Desktop"
+    assert "David" in str(captured_calls[-1]["voices"])
+    assert "Testing \"Windows 11\" SAPI" in str(captured_calls[-1]["txt"])
+
+    sapi_wav = tmp_path / "win_sapi_alias.wav"
+    res_alias = synthesize_speech("Direct SAPI alias check.", sapi_wav, speaker="nova", backend="sapi")
+    assert res_alias.backend == "powershell"
+    assert "Zira" in str(captured_calls[-1]["voices"])
 
 
 def test_mocked_kokoro_and_piper_synthesis(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -281,6 +321,25 @@ def test_lipsync_visemes_silence_and_speech_fps(tmp_path: Path) -> None:
         assert len(vis["cues"][0]["words"]) >= 5
 
 
+def _assert_monotonic_words(cue: dict[str, object]) -> None:
+    words = cue["words"]  # type: ignore[index]
+    assert isinstance(words, list)
+    expected_tokens = str(cue["text"]).split()  # type: ignore[index]
+    assert [w["word"] for w in words] == expected_tokens
+    c_start = float(cue["start"])  # type: ignore[index, arg-type]
+    c_end = float(cue["end"])  # type: ignore[index, arg-type]
+    prev_end = c_start
+    for w in words:
+        assert set(w.keys()) == {"word", "start", "end"}
+        ws = float(w["start"])
+        we = float(w["end"])
+        assert ws >= c_start - 1e-6
+        assert we <= c_end + 1e-6
+        assert ws >= prev_end - 1e-6
+        assert we > ws
+        prev_end = we
+
+
 def test_semantic_captions_json_srt_vtt(tmp_path: Path) -> None:
     cues = [
         {"start": 0.1, "end": 1.45, "text": "Welcome to eMotion Studio.", "emotion": "happy"},
@@ -290,7 +349,9 @@ def test_semantic_captions_json_srt_vtt(tmp_path: Path) -> None:
     assert cap_data["duration"] == 3.6
     assert cap_data["fps"] == 30
     assert len(cap_data["cues"]) == 2
-    assert set(cap_data["cues"][0].keys()) == {"start", "end", "text", "emotion"}
+    assert set(cap_data["cues"][0].keys()) == {"start", "end", "text", "emotion", "words"}
+    for cue in cap_data["cues"]:
+        _assert_monotonic_words(cue)
 
     written = write_captions(
         cap_data,
@@ -309,6 +370,27 @@ def test_semantic_captions_json_srt_vtt(tmp_path: Path) -> None:
     assert vtt_text.startswith("WEBVTT\n\n")
     assert "00:00:00.100 --> 00:00:01.450\n" in vtt_text
     assert "00:00:01.650 --> 00:00:03.400\n" in vtt_text
+
+
+def test_word_timestamps_energy_envelope_alignment(tmp_path: Path) -> None:
+    sr = 24000
+    # Cue spans [0.0, 2.0] with silence for first 0.7s and strong speech energy in [0.7s, 2.0s].
+    audio = np.zeros(sr * 2, dtype=np.float64)
+    audio[int(sr * 0.7) :] = _make_harmonic_voice_carrier(1.3, sr, f0=175.0)
+    wav_path = tmp_path / "energy_cue.wav"
+    write_wav_pcm16(wav_path, audio, sr)
+
+    cues = [{"start": 0.0, "end": 2.0, "text": "one two three four", "emotion": "neutral"}]
+    uniform_caps = build_captions(cues, duration=2.0, fps=30)
+    energy_caps = build_captions(cues, duration=2.0, fps=30, wav_path=wav_path)
+
+    _assert_monotonic_words(uniform_caps["cues"][0])
+    _assert_monotonic_words(energy_caps["cues"][0])
+
+    # Leading silence makes the first word run longer before hitting high speech energy.
+    u_first_end = uniform_caps["cues"][0]["words"][0]["end"]
+    e_first_end = energy_caps["cues"][0]["words"][0]["end"]
+    assert e_first_end > u_first_end + 0.15
 
 
 def test_procedural_sfx_music_autoduck_and_loudnorm(tmp_path: Path) -> None:
@@ -379,6 +461,45 @@ def test_procedural_sfx_music_autoduck_and_loudnorm(tmp_path: Path) -> None:
     assert ebur_direct["integrated_lufs"] == pytest.approx(ebur["integrated_lufs"], abs=0.2)
 
 
+def test_youtube_retention_sfx_and_ffmpeg_resolution(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    sr = 24000
+    retention_sfx = ("riser", "swoosh_hit", "type_tick", "boom_sub", "ui_click")
+    waves: dict[str, np.ndarray] = {}
+    for name in retention_sfx:
+        assert name in SFX_NAMES
+        arr = synthesize_sfx(name, sample_rate=sr, seed=11)
+        assert len(arr) > 500
+        assert np.all(np.isfinite(arr))
+        assert float(np.sqrt(np.mean(arr * arr))) > 0.01
+        waves[name] = arr
+
+    def _centroid(sig: np.ndarray) -> float:
+        freqs = np.fft.rfftfreq(len(sig), 1.0 / sr)
+        mag = np.abs(np.fft.rfft(sig))
+        return float(np.sum(freqs * mag) / (np.sum(mag) + 1e-9))
+
+    # boom_sub must be strongly sub-bass compared to crisp type_tick & ui_click.
+    assert _centroid(waves["boom_sub"]) < 320.0 < _centroid(waves["ui_click"]) < _centroid(waves["type_tick"])
+
+    # riser must grow in energy from its first third to its final third.
+    riser = waves["riser"]
+    third = len(riser) // 3
+    rms_early = float(np.sqrt(np.mean(riser[:third] ** 2)))
+    rms_late = float(np.sqrt(np.mean(riser[-third:] ** 2)))
+    assert rms_late > rms_early * 2.5
+
+    # Verify imageio-ffmpeg fallback resolution when system ffmpeg is missing from PATH.
+    fake_ffmpeg = tmp_path / "ffmpeg.exe"
+    fake_ffmpeg.write_bytes(b"mock-ffmpeg")
+    monkeypatch.setattr("packages.audio._utils.which_bin", lambda name: None)
+    monkeypatch.delenv("FFMPEG_PATH", raising=False)
+    monkeypatch.delenv("IMAGEIO_FFMPEG_EXE", raising=False)
+    dummy_imageio = types.ModuleType("imageio_ffmpeg")
+    dummy_imageio.get_ffmpeg_exe = lambda: str(fake_ffmpeg)  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "imageio_ffmpeg", dummy_imageio)
+    assert resolve_ffmpeg_bin() == str(fake_ffmpeg)
+
+
 def test_cli_build_and_single_shot_subcommands(tmp_path: Path) -> None:
     manifest = {
         "fps": 30,
@@ -428,6 +549,8 @@ def test_cli_build_and_single_shot_subcommands(tmp_path: Path) -> None:
     report = json.loads((out_dir / "audio-report.json").read_text(encoding="utf-8"))
     assert vis["fps"] == 30
     assert len(caps["cues"]) == 2
+    for cue in caps["cues"]:
+        _assert_monotonic_words(cue)
     assert -18.5 <= report["mastering"]["ebur128"]["integrated_lufs"] <= -13.5
     assert report["mastering"]["ebur128"]["true_peak_dbtp"] <= -1.0
 
@@ -435,6 +558,7 @@ def test_cli_build_and_single_shot_subcommands(tmp_path: Path) -> None:
     shot_wav = tmp_path / "shot.wav"
     assert cli_main(["tts", "--text", "Quick test.", "--out", str(shot_wav), "--backend", "synthetic", "--visemes", str(tmp_path / "shot_vis.json")]) == 0
     assert cli_main(["sfx", "--name", "chime", "--out", str(tmp_path / "chime.wav")]) == 0
+    assert cli_main(["sfx", "--name", "boom_sub", "--out", str(tmp_path / "boom_sub.wav")]) == 0
     assert cli_main(["music", "--mood", "ambient_pad", "--duration", "2.0", "--out", str(tmp_path / "pad.wav")]) == 0
     assert cli_main(["setup-voices", "--list"]) == 0
 

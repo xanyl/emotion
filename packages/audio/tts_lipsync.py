@@ -23,6 +23,7 @@ from ._utils import (
     ffmpeg_convert_to_wav,
     read_wav_mono,
     resample_audio,
+    resolve_ffmpeg_bin,
     run_cmd,
     which_bin,
     write_wav_pcm16,
@@ -44,7 +45,7 @@ from .voices import (
 )
 
 PRESTON_BLAIR_VISEMES: tuple[str, ...] = ("X", "A", "B", "C", "D", "E", "F", "G", "H")
-TTS_CASCADE: tuple[str, ...] = ("kokoro", "piper", "say", "espeak-ng", "synthetic")
+TTS_CASCADE: tuple[str, ...] = ("kokoro", "piper", "say", "powershell", "espeak-ng", "synthetic")
 
 _KOKORO_CACHE: dict[tuple[str, str], Any] = {}
 _PIPER_CACHE: dict[str, Any] = {}
@@ -92,7 +93,14 @@ def list_say_voices() -> dict[str, str]:
         _SAY_VOICES_CACHE = {}
         return _SAY_VOICES_CACHE
 
-    proc = subprocess.run(["say", "-v", "?"], text=True, capture_output=True, check=False)
+    proc = subprocess.run(
+        ["say", "-v", "?"],
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        capture_output=True,
+        check=False,
+    )
     voices: dict[str, str] = {}
     if proc.returncode == 0:
         for line in proc.stdout.splitlines():
@@ -285,7 +293,7 @@ def _synthesize_say(
         raise RuntimeError("macOS `say` is only supported on Darwin.")
     if not which_bin("say"):
         raise RuntimeError("`say` binary not found.")
-    if not which_bin("ffmpeg"):
+    if not resolve_ffmpeg_bin():
         raise RuntimeError("`ffmpeg` binary required to convert `say` AIFF output.")
 
     profile = get_emotion_profile(emotion)
@@ -308,6 +316,107 @@ def _synthesize_say(
         arr, _ = read_wav_mono(wav_file)
 
     return arr, sample_rate, voice_name or "system-default"
+
+
+def _sapi_voice_hints(cast: SpeakerCast) -> str:
+    """Build comma-separated Windows SAPI voice substring preferences for a speaker."""
+    hints: list[str] = []
+    if cast.say_voice:
+        hints.append(cast.say_voice)
+    if cast.name in {"atlas", "sage"} or cast.base_pitch_hz < 165.0:
+        hints.extend(["David", "Mark", "George", "Daniel"])
+    else:
+        hints.extend(["Zira", "Hazel", "Susan", "Eva", "Samantha"])
+    seen: list[str] = []
+    for h in hints:
+        clean = h.strip()
+        if clean and clean not in seen:
+            seen.append(clean)
+    return ",".join(seen)
+
+
+def _synthesize_powershell(
+    text: str,
+    cast: SpeakerCast,
+    emotion: str,
+    *,
+    sample_rate: int,
+    rate: float,
+) -> tuple[np.ndarray, int, str]:
+    """Synthesize speech on Windows via PowerShell System.Speech.Synthesis.SpeechSynthesizer."""
+    if sys.platform != "win32":
+        raise RuntimeError("Windows SAPI TTS via PowerShell is only supported on Windows.")
+    ps_bin = which_bin("powershell") or which_bin("powershell.exe") or which_bin("pwsh")
+    if not ps_bin:
+        raise RuntimeError("`powershell` binary not found.")
+
+    profile = get_emotion_profile(emotion)
+    rate_mult = profile.say_rate_mult * rate
+    sapi_rate = int(round(np.clip((rate_mult - 1.0) * 6.0, -8, 8)))
+    voice_hints = _sapi_voice_hints(cast)
+
+    ps_script = (
+        "$ErrorActionPreference = 'Stop'\n"
+        "Add-Type -AssemblyName System.Speech\n"
+        "$synth = New-Object System.Speech.Synthesis.SpeechSynthesizer\n"
+        "try {\n"
+        "  $synth.Rate = [int]$env:EMOTION_SAPI_RATE\n"
+        "  $hints = @($env:EMOTION_SAPI_VOICES -split ',') | Where-Object { $_ -ne '' }\n"
+        "  $voices = @($synth.GetInstalledVoices() | Where-Object { $_.Enabled })\n"
+        "  $picked = $false\n"
+        "  foreach ($h in $hints) {\n"
+        "    foreach ($v in $voices) {\n"
+        "      if ($v.VoiceInfo.Name -like \"*$h*\") {\n"
+        "        $synth.SelectVoice($v.VoiceInfo.Name)\n"
+        "        $picked = $true\n"
+        "        break\n"
+        "      }\n"
+        "    }\n"
+        "    if ($picked) { break }\n"
+        "  }\n"
+        "  $synth.SetOutputToWaveFile($env:EMOTION_SAPI_WAV)\n"
+        "  $txt = [System.IO.File]::ReadAllText($env:EMOTION_SAPI_TXT, [System.Text.Encoding]::UTF8)\n"
+        "  $synth.Speak($txt)\n"
+        "  Write-Output $synth.Voice.Name\n"
+        "} finally {\n"
+        "  try { $synth.SetOutputToNull() } catch {}\n"
+        "  $synth.Dispose()\n"
+        "}\n"
+    )
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = Path(tmpdir)
+        txt_file = tmp / "line.txt"
+        wav_file = tmp / "line.wav"
+        txt_file.write_text(text, encoding="utf-8")
+
+        env = os.environ.copy()
+        env["EMOTION_SAPI_TXT"] = str(txt_file)
+        env["EMOTION_SAPI_WAV"] = str(wav_file)
+        env["EMOTION_SAPI_RATE"] = str(sapi_rate)
+        env["EMOTION_SAPI_VOICES"] = voice_hints
+
+        proc = run_cmd(
+            [
+                ps_bin,
+                "-NoProfile",
+                "-NonInteractive",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                ps_script,
+            ],
+            env=env,
+        )
+        if not wav_file.is_file() or wav_file.stat().st_size <= 44:
+            raise RuntimeError("Windows SAPI TTS produced an empty WAV file.")
+        arr, sr = read_wav_mono(wav_file)
+
+    if sr != sample_rate:
+        arr = resample_audio(arr, sr, sample_rate)
+    lines = [ln.strip() for ln in (proc.stdout or "").splitlines() if ln.strip()]
+    chosen_voice = lines[-1] if lines else "windows-sapi"
+    return arr, sample_rate, chosen_voice
 
 
 def _synthesize_espeak(
@@ -484,7 +593,7 @@ def synthesize_speech(
     cache_dir: str | Path | None = None,
     seed: int = 0,
 ) -> TTSResult:
-    """Synthesize offline speech WAV via Kokoro -> Piper -> macOS say -> espeak-ng -> synthetic."""
+    """Synthesize offline speech WAV via Kokoro -> Piper -> macOS say / Windows SAPI -> espeak-ng -> synthetic."""
     clean_text = (text or "").strip()
     if not clean_text:
         raise ValueError("Cannot synthesize empty text.")
@@ -493,6 +602,8 @@ def synthesize_speech(
     profile = get_emotion_profile(emotion)
     phrased = prepare_phrased_text(clean_text, profile.name)
     requested = (backend or "auto").strip().lower()
+    if requested == "sapi":
+        requested = "powershell"
 
     if requested == "auto":
         candidates = TTS_CASCADE
@@ -534,6 +645,14 @@ def synthesize_speech(
                 )
             elif cand == "say":
                 samples, sr, chosen_voice = _synthesize_say(
+                    phrased,
+                    cast,
+                    profile.name,
+                    sample_rate=sample_rate,
+                    rate=rate,
+                )
+            elif cand == "powershell":
+                samples, sr, chosen_voice = _synthesize_powershell(
                     phrased,
                     cast,
                     profile.name,
@@ -719,12 +838,57 @@ def build_narration_track(
     )
 
 
+def _compute_rms_envelope(wav_path: str | Path, hop_hz: float = 100.0) -> tuple[np.ndarray, float]:
+    """Compute a fine-grained RMS energy envelope from a WAV file."""
+    samples, sr = read_wav_mono(Path(os.fspath(wav_path)))
+    if len(samples) == 0 or sr <= 0:
+        return np.zeros(0, dtype=np.float64), hop_hz
+    hop = max(1, int(round(sr / float(hop_hz))))
+    win = max(hop, int(round(sr * 0.025)))
+    half = win // 2
+    padded = np.pad(samples, (half, half), mode="constant")
+    n_frames = max(1, int(math.ceil(len(samples) / float(hop))))
+    rms = np.zeros(n_frames, dtype=np.float64)
+    for idx in range(n_frames):
+        center = min(len(samples) - 1, idx * hop + hop // 2) + half
+        seg = padded[max(0, center - half) : center - half + win]
+        if len(seg) > 0:
+            rms[idx] = float(np.sqrt(np.mean(seg * seg)))
+    actual_hz = float(sr) / float(hop)
+    return rms, actual_hz
+
+
+def _normalize_word_timings(
+    raw_words: Sequence[dict[str, Any]],
+    cue_start: float,
+    cue_end: float,
+) -> list[dict[str, Any]]:
+    """Clamp and enforce monotonic word timings within [cue_start, cue_end]."""
+    q_start = round(float(cue_start), 4)
+    q_end = round(float(cue_end), 4)
+    cleaned: list[dict[str, Any]] = []
+    prev_end = q_start
+    for idx, entry in enumerate(raw_words):
+        word_str = str(entry.get("word") or "").strip()
+        if not word_str:
+            continue
+        w_s = max(prev_end, min(q_end, round(float(entry.get("start", prev_end)), 4)))
+        w_e = max(w_s, min(q_end, round(float(entry.get("end", w_s)), 4)))
+        if idx == len(raw_words) - 1 and w_e < q_end:
+            w_e = q_end
+        cleaned.append({"word": word_str, "start": w_s, "end": w_e})
+        prev_end = w_e
+    return cleaned
+
+
 def _estimate_word_timings(
     cue: dict[str, Any],
-    rms_values: np.ndarray | None = None,
+    rms_values: np.ndarray | Sequence[float] | None = None,
     fps: float = 30.0,
+    *,
+    include_peak_energy: bool = True,
 ) -> list[dict[str, Any]]:
-    """Estimate word start/end timings within a cue weighted by syllable count."""
+    """Estimate monotonic word timings weighted by character/syllable duration and speech energy."""
     text = str(cue.get("text") or "").strip()
     start = float(cue.get("start", 0.0))
     end = float(cue.get("end", start))
@@ -737,32 +901,75 @@ def _estimate_word_timings(
 
     weights: list[float] = []
     for w in words:
-        alpha = re.sub(r"[^a-zA-Z]", "", w)
-        syllables = max(1, len(re.findall(r"[aeiouy]+", alpha.lower())))
-        punct_pad = 0.6 if w.endswith((",", ";", ":")) else (1.1 if w.endswith((".", "!", "?")) else 0.0)
-        weights.append(float(syllables) + 0.35 * len(alpha) * 0.25 + punct_pad)
+        alpha = re.sub(r"[^a-zA-Z0-9]", "", w)
+        letters = re.sub(r"[^a-zA-Z]", "", w)
+        syllables = (
+            max(1, len(re.findall(r"[aeiouy]+", letters.lower())))
+            if letters
+            else max(1, (len(alpha) + 1) // 2)
+        )
+        char_len = max(1, len(alpha) if alpha else len(w))
+        punct_pad = 0.55 if w.endswith((",", ";", ":")) else (0.95 if w.endswith((".", "!", "?")) else 0.0)
+        weights.append(float(syllables) + 0.18 * float(char_len) + punct_pad)
 
     total_w = sum(weights) or float(len(words))
-    span = end - start
-    cursor = start
+    cum_frac = np.zeros(len(words) + 1, dtype=np.float64)
+    cum_frac[1:] = np.cumsum(weights) / total_w
+    cum_frac[-1] = 1.0
+
+    rms_arr = np.asarray(rms_values, dtype=np.float64) if rms_values is not None else np.zeros(0, dtype=np.float64)
+    if len(rms_arr) > 0 and fps > 0:
+        rms_times = (np.arange(len(rms_arr), dtype=np.float64) + 0.5) / float(fps)
+        m_bins = max(32, min(512, int(round((end - start) * max(float(fps), 100.0)))))
+        t_grid = np.linspace(start, end, m_bins + 1)
+        t_mid = 0.5 * (t_grid[:-1] + t_grid[1:])
+        env = np.interp(t_mid, rms_times, rms_arr)
+        max_e = float(np.max(env))
+        if max_e > 1e-4:
+            norm_e = np.clip(env / max_e, 0.0, 1.0)
+            if len(norm_e) >= 3:
+                norm_e = np.convolve(np.pad(norm_e, (1, 1), mode="edge"), [0.25, 0.5, 0.25], mode="valid")
+            activity = 0.25 + 0.75 * norm_e
+            cdf = np.concatenate(([0.0], np.cumsum(activity)))
+            cdf /= cdf[-1]
+            raw_bounds = np.interp(cum_frac, cdf, t_grid)
+        else:
+            raw_bounds = start + cum_frac * (end - start)
+    else:
+        raw_bounds = start + cum_frac * (end - start)
+
+    q_start = round(start, 4)
+    q_end = round(end, 4)
+    n_words = len(words)
+    bounds = [round(float(x), 4) for x in raw_bounds]
+    bounds[0] = q_start
+    bounds[-1] = q_end
+
+    min_step = 0.0001 if (q_end - q_start) >= n_words * 0.0001 else 0.0
+    for k in range(1, n_words):
+        lo = round(bounds[k - 1] + min_step, 4)
+        hi = round(q_end - (n_words - k) * min_step, 4)
+        if hi < lo:
+            hi = lo
+        bounds[k] = min(hi, max(lo, bounds[k]))
+
     aligned: list[dict[str, Any]] = []
-    for w, wt in zip(words, weights):
-        w_dur = span * (wt / total_w)
-        w_end = min(end, cursor + w_dur)
-        peak_open = 0.0
-        if rms_values is not None and len(rms_values) > 0:
-            f0 = max(0, min(len(rms_values) - 1, int(math.floor(cursor * fps))))
-            f1 = max(f0 + 1, min(len(rms_values), int(math.ceil(w_end * fps))))
-            peak_open = float(np.max(rms_values[f0:f1]))
-        aligned.append(
-            {
-                "word": w,
-                "start": round(cursor, 4),
-                "end": round(w_end, 4),
-                "peakEnergy": round(peak_open, 4),
-            }
-        )
-        cursor = w_end
+    for idx, w in enumerate(words):
+        w_start = bounds[idx]
+        w_end = bounds[idx + 1]
+        entry: dict[str, Any] = {
+            "word": w,
+            "start": w_start,
+            "end": w_end,
+        }
+        if include_peak_energy:
+            peak_open = 0.0
+            if len(rms_arr) > 0 and fps > 0:
+                f0 = max(0, min(len(rms_arr) - 1, int(math.floor(w_start * fps))))
+                f1 = max(f0 + 1, min(len(rms_arr), int(math.ceil(w_end * fps))))
+                peak_open = float(np.max(rms_arr[f0:f1]))
+            entry["peakEnergy"] = round(peak_open, 4)
+        aligned.append(entry)
     return aligned
 
 
@@ -984,8 +1191,20 @@ def build_captions(
     duration: float,
     *,
     fps: int | float = 30,
+    wav_path: str | Path | None = None,
+    rms_values: Sequence[float] | np.ndarray | None = None,
+    envelope_fps: float | None = None,
 ) -> dict[str, Any]:
-    """Build normalized semantic captions JSON structure `{ duration, fps, cues }`."""
+    """Build normalized semantic captions JSON `{ duration, fps, cues }` with word timestamps."""
+    env_arr: np.ndarray | None = None
+    env_rate = float(envelope_fps or fps)
+    if rms_values is not None:
+        env_arr = np.asarray(rms_values, dtype=np.float64)
+    elif wav_path is not None:
+        wp = Path(os.fspath(wav_path))
+        if wp.is_file():
+            env_arr, env_rate = _compute_rms_envelope(wp)
+
     clean_cues: list[dict[str, Any]] = []
     prev_end = 0.0
     for raw in cues:
@@ -1000,14 +1219,34 @@ def build_captions(
             end = min(float(duration), end)
             if end <= start:
                 start = max(0.0, end - 0.1)
+        q_start = round(start, 3)
+        q_end = round(end, 3)
         item: dict[str, Any] = {
-            "start": round(start, 3),
-            "end": round(end, 3),
+            "start": q_start,
+            "end": q_end,
             "text": text,
             "emotion": str(raw.get("emotion") or "neutral"),
         }
         if raw.get("speaker"):
             item["speaker"] = str(raw["speaker"])
+
+        if env_arr is not None and len(env_arr) > 0:
+            item["words"] = _estimate_word_timings(
+                item,
+                rms_values=env_arr,
+                fps=env_rate,
+                include_peak_energy=False,
+            )
+        elif isinstance(raw.get("words"), list) and raw["words"]:
+            item["words"] = _normalize_word_timings(raw["words"], q_start, q_end)
+        else:
+            item["words"] = _estimate_word_timings(
+                item,
+                rms_values=None,
+                fps=float(fps),
+                include_peak_energy=False,
+            )
+
         clean_cues.append(item)
         prev_end = end
 

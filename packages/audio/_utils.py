@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import os
 import shutil
 import subprocess
 import wave
@@ -21,19 +22,48 @@ def which_bin(name: str) -> str | None:
     return shutil.which(name)
 
 
+def resolve_ffmpeg_bin() -> str | None:
+    """Resolve an ffmpeg executable via PATH, env overrides, or imageio-ffmpeg."""
+    on_path = which_bin("ffmpeg")
+    if on_path:
+        return on_path
+
+    for env_key in ("FFMPEG_PATH", "IMAGEIO_FFMPEG_EXE"):
+        candidate = os.environ.get(env_key)
+        if candidate:
+            cand_path = Path(candidate).expanduser()
+            if cand_path.is_file():
+                return str(cand_path)
+
+    try:
+        import imageio_ffmpeg  # noqa: PLC0415
+
+        bundled = imageio_ffmpeg.get_ffmpeg_exe()
+        if bundled and Path(bundled).is_file():
+            return str(bundled)
+    except Exception:  # noqa: BLE001
+        pass
+
+    return None
+
+
 def run_cmd(
     cmd: Sequence[str],
     *,
     input_text: str | None = None,
     timeout: float = 120.0,
+    env: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess[str]:
     """Run a subprocess command and raise RuntimeError with diagnostics on failure."""
     proc = subprocess.run(
-        list(cmd),
+        [str(part) for part in cmd],
         input=input_text,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         capture_output=True,
         timeout=timeout,
+        env=env,
         check=False,
     )
     if proc.returncode != 0:
@@ -103,10 +133,11 @@ def ffmpeg_convert_to_wav(
     channels: int = 1,
 ) -> Path:
     """Convert any audio input to PCM 16-bit WAV via FFmpeg."""
-    ffmpeg_bin = which_bin("ffmpeg")
+    ffmpeg_bin = resolve_ffmpeg_bin()
     if not ffmpeg_bin:
-        raise RuntimeError("ffmpeg binary not found on PATH")
-    dst = Path(dst_wav)
+        raise RuntimeError("ffmpeg binary not found on PATH or via imageio-ffmpeg")
+    src = Path(os.fspath(src_path))
+    dst = Path(os.fspath(dst_wav))
     dst.parent.mkdir(parents=True, exist_ok=True)
     run_cmd(
         [
@@ -116,7 +147,7 @@ def ffmpeg_convert_to_wav(
             "error",
             "-y",
             "-i",
-            str(src_path),
+            str(src),
             "-ac",
             str(channels),
             "-ar",

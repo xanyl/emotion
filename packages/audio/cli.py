@@ -178,7 +178,7 @@ def build_from_manifest(
         out_json=visemes_path,
     )
 
-    captions_data = build_captions(built_cues, duration=duration, fps=fps)
+    captions_data = build_captions(built_cues, duration=duration, fps=fps, wav_path=narration_wav)
     caption_files = write_captions(
         captions_data,
         json_path=out / "captions.json",
@@ -295,7 +295,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p_build.add_argument("--manifest", required=True, help="Path to input JSON manifest.")
     p_build.add_argument("--out", required=True, help="Output directory.")
     p_build.add_argument("--fps", type=int, default=None, help="Override frame rate (24/30/60).")
-    p_build.add_argument("--backend", default=None, help="TTS backend: auto|kokoro|piper|say|espeak-ng|synthetic.")
+    p_build.add_argument("--backend", default=None, help="TTS backend: auto|kokoro|piper|say|powershell|espeak-ng|synthetic.")
     p_build.add_argument("--voice", default=None, help="Override default voice.")
     p_build.add_argument("--speaker", default=None, help="Override default speaker preset.")
     p_build.add_argument("--no-master", action="store_true", help="Skip FFmpeg loudnorm mastering.")
@@ -407,7 +407,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             payload["visemes"] = {"path": args.visemes, "frameCount": vis["frameCount"]}
         if args.captions:
             cap_path = Path(args.captions)
-            caps = build_captions(cue, duration=res.duration, fps=args.fps)
+            caps = build_captions(cue, duration=res.duration, fps=args.fps, wav_path=args.out)
             written = write_captions(
                 caps,
                 json_path=cap_path,

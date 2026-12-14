@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 from pathlib import Path
 from typing import Any, Sequence
@@ -17,8 +18,8 @@ from ._utils import (
     probe_wav_info,
     read_wav_mono,
     resample_audio,
+    resolve_ffmpeg_bin,
     run_cmd,
-    which_bin,
     write_wav_pcm16,
 )
 
@@ -33,6 +34,11 @@ SFX_NAMES: tuple[str, ...] = (
     "thud",
     "bell",
     "chime",
+    "riser",
+    "swoosh_hit",
+    "type_tick",
+    "boom_sub",
+    "ui_click",
 )
 
 MUSIC_MOODS: tuple[str, ...] = (
@@ -53,6 +59,11 @@ _SFX_DEFAULT_DURATIONS: dict[str, float] = {
     "thud": 0.35,
     "bell": 1.20,
     "chime": 1.10,
+    "riser": 1.40,
+    "swoosh_hit": 0.62,
+    "type_tick": 0.05,
+    "boom_sub": 1.10,
+    "ui_click": 0.06,
 }
 
 
@@ -237,6 +248,146 @@ def _synth_chime(duration: float, sr: int, rng: np.random.Generator) -> np.ndarr
     return sig
 
 
+def _synth_riser(duration: float, sr: int, rng: np.random.Generator) -> np.ndarray:
+    """Synthesize a cinematic tension-building pitch & filtered noise riser."""
+    t = _time_axis(duration, sr)
+    n = len(t)
+    prog = np.linspace(0.0, 1.0, n, endpoint=False)
+
+    # Exponential pitch glide across octaves + accelerating tension pulse.
+    base_freq = 92.0 * (12.0 ** (prog ** 1.35))
+    phase = 2.0 * math.pi * np.cumsum(base_freq) / float(sr)
+    tone = (
+        0.58 * np.sin(phase)
+        + 0.30 * np.sin(2.0 * phase)
+        + 0.14 * np.sin(3.0 * phase)
+    )
+    trem_rate = 4.0 + 16.0 * (prog ** 1.6)
+    trem_phase = 2.0 * math.pi * np.cumsum(trem_rate) / float(sr)
+    tone *= 0.72 + 0.28 * np.sin(trem_phase)
+
+    # Swept bandpass pink noise layer for airy cinema lift.
+    noise = _pinkish_noise(n, rng)
+    win_len = min(512, max(64, n // 6))
+    hop = max(16, win_len // 4)
+    win = np.hanning(win_len)
+    freqs = np.fft.rfftfreq(win_len, d=1.0 / float(sr))
+    air = np.zeros(n, dtype=np.float64)
+    norm = np.zeros(n, dtype=np.float64)
+    for pos in range(0, max(1, n - win_len + 1), hop):
+        p = pos / max(1.0, float(n - win_len))
+        center_hz = 280.0 * (14.0 ** (p ** 1.2))
+        bw = 180.0 + 1100.0 * p
+        bp = np.exp(-0.5 * ((freqs - center_hz) / max(50.0, bw)) ** 2)
+        frame = noise[pos : pos + win_len] * win
+        air[pos : pos + win_len] += np.fft.irfft(np.fft.rfft(frame) * bp, n=win_len) * win
+        norm[pos : pos + win_len] += win * win
+    mask = norm > 1e-8
+    air[mask] /= norm[mask]
+
+    build_env = (prog ** 1.75) * (1.0 - np.exp(-t / 0.06))
+    peak_cut = max(4, int(round(sr * 0.025)))
+    if peak_cut < n:
+        build_env[-peak_cut:] *= np.linspace(1.0, 0.05, peak_cut)
+    return (0.65 * tone + 0.55 * air) * build_env
+
+
+def _synth_swoosh_hit(duration: float, sr: int, rng: np.random.Generator) -> np.ndarray:
+    """Synthesize a rapid transition whoosh leading into a punchy sub impact."""
+    t = _time_axis(duration, sr)
+    n = len(t)
+    hit_t = min(duration * 0.42, 0.26)
+
+    # Pre-hit accelerating whoosh sweep.
+    noise = _pinkish_noise(n, rng)
+    win_len = min(384, max(64, n // 5))
+    hop = max(16, win_len // 4)
+    win = np.hanning(win_len)
+    freqs = np.fft.rfftfreq(win_len, d=1.0 / float(sr))
+    whoosh = np.zeros(n, dtype=np.float64)
+    norm = np.zeros(n, dtype=np.float64)
+    for pos in range(0, max(1, n - win_len + 1), hop):
+        t_pos = pos / float(sr)
+        p = min(1.0, t_pos / max(hit_t, 0.05))
+        center_hz = 240.0 + 2500.0 * (p ** 1.4)
+        bw = 240.0 + 950.0 * p
+        bp = np.exp(-0.5 * ((freqs - center_hz) / max(50.0, bw)) ** 2)
+        frame = noise[pos : pos + win_len] * win
+        whoosh[pos : pos + win_len] += np.fft.irfft(np.fft.rfft(frame) * bp, n=win_len) * win
+        norm[pos : pos + win_len] += win * win
+    mask = norm > 1e-8
+    whoosh[mask] /= norm[mask]
+
+    whoosh_env = np.where(
+        t <= hit_t,
+        (t / max(hit_t, 1e-4)) ** 1.4,
+        np.exp(-(t - hit_t) / 0.055),
+    )
+
+    # Sub-bass punch + transient snap at hit_t.
+    dt_hit = np.maximum(0.0, t - hit_t)
+    active_hit = (t >= hit_t).astype(np.float64)
+    sub_freq = 38.0 + 95.0 * np.exp(-dt_hit / 0.028)
+    sub_phase = 2.0 * math.pi * np.cumsum(sub_freq) / float(sr)
+    sub_punch = active_hit * np.sin(sub_phase) * np.exp(-dt_hit / max(0.09, duration * 0.28))
+
+    snap_sos = butter(2, [min(700.0, sr * 0.18), min(4200.0, sr * 0.45)], btype="bandpass", fs=sr, output="sos")
+    snap = sosfilt(snap_sos, rng.standard_normal(n)) * active_hit * np.exp(-dt_hit / 0.018) * 0.45
+
+    return 0.55 * whoosh * whoosh_env + 0.90 * sub_punch + snap
+
+
+def _synth_type_tick(duration: float, sr: int, rng: np.random.Generator) -> np.ndarray:
+    """Synthesize a crisp mechanical keyboard / code typing click."""
+    t = _time_axis(duration, sr)
+    n = len(t)
+
+    # High-passed mechanical switch transient.
+    noise = rng.standard_normal(n)
+    hp_hz = min(2200.0, sr * 0.30)
+    hp_sos = butter(2, hp_hz, btype="highpass", fs=sr, output="sos")
+    click_burst = sosfilt(hp_sos, noise) * np.exp(-t / 0.0045)
+
+    # Keycap body resonances.
+    body = (
+        0.70 * np.sin(2.0 * math.pi * min(1150.0, sr * 0.42) * t) * np.exp(-t / 0.009)
+        + 0.45 * np.sin(2.0 * math.pi * min(2650.0, sr * 0.45) * t) * np.exp(-t / 0.006)
+    )
+    return 0.75 * click_burst + 0.55 * body
+
+
+def _synth_boom_sub(duration: float, sr: int, rng: np.random.Generator) -> np.ndarray:
+    """Synthesize a deep cinema bass impact for giant stats and hooks."""
+    t = _time_axis(duration, sr)
+    n = len(t)
+
+    freq = 31.0 + 78.0 * np.exp(-t / 0.045)
+    phase = 2.0 * math.pi * np.cumsum(freq) / float(sr)
+    # Include soft harmonic saturation so sub impact reads clearly on laptop speakers.
+    sub_core = np.sin(phase) + 0.28 * np.sin(2.0 * phase) * np.exp(-t / 0.14)
+    sub_sat = np.tanh(sub_core * 1.45) / math.tanh(1.45)
+    sub_env = (1.0 - np.exp(-t / 0.003)) * np.exp(-t / max(0.24, duration * 0.36))
+
+    noise = rng.standard_normal(n)
+    lp_sos = butter(2, min(320.0, sr * 0.18), btype="lowpass", fs=sr, output="sos")
+    impact_body = sosfilt(lp_sos, noise) * np.exp(-t / 0.035) * 0.42
+    return sub_sat * sub_env + impact_body
+
+
+def _synth_ui_click(duration: float, sr: int, rng: np.random.Generator) -> np.ndarray:
+    """Synthesize a clean modern UI pop/click."""
+    t = _time_axis(duration, sr)
+    freq = 540.0 + 760.0 * np.exp(-t / 0.008)
+    phase = 2.0 * math.pi * np.cumsum(freq) / float(sr)
+    tone = np.sin(phase) + 0.22 * np.sin(2.0 * phase)
+    env = (1.0 - np.exp(-t / 0.0015)) * np.exp(-t / max(0.014, duration * 0.28))
+
+    imp_n = min(len(t), max(6, int(round(sr * 0.003))))
+    tick = np.zeros_like(t)
+    tick[:imp_n] = rng.standard_normal(imp_n) * np.linspace(0.30, 0.0, imp_n)
+    return tone * env + tick
+
+
 _SFX_SYNTHS = {
     "whoosh": _synth_whoosh,
     "pop": _synth_pop,
@@ -248,6 +399,11 @@ _SFX_SYNTHS = {
     "thud": _synth_thud,
     "bell": _synth_bell,
     "chime": _synth_chime,
+    "riser": _synth_riser,
+    "swoosh_hit": _synth_swoosh_hit,
+    "type_tick": _synth_type_tick,
+    "boom_sub": _synth_boom_sub,
+    "ui_click": _synth_ui_click,
 }
 
 
@@ -653,16 +809,17 @@ def mix_tracks(
 
 def measure_ebur128(audio_path: str | Path) -> dict[str, Any]:
     """Measure Integrated LUFS, LRA, and True Peak dBTP via FFmpeg ebur128."""
-    ffmpeg_bin = which_bin("ffmpeg")
+    ffmpeg_bin = resolve_ffmpeg_bin()
     if not ffmpeg_bin:
-        raise RuntimeError("ffmpeg binary not found on PATH")
+        raise RuntimeError("ffmpeg binary not found on PATH or via imageio-ffmpeg")
 
+    audio_file = Path(os.fspath(audio_path))
     proc = run_cmd(
         [
             ffmpeg_bin,
             "-hide_banner",
             "-i",
-            str(audio_path),
+            str(audio_file),
             "-af",
             "ebur128=peak=true",
             "-f",
@@ -716,12 +873,12 @@ def master_loudnorm(
     channels: int | None = None,
 ) -> dict[str, Any]:
     """Master audio to target LUFS & True Peak via 2-pass FFmpeg loudnorm and verify with ebur128."""
-    ffmpeg_bin = which_bin("ffmpeg")
+    ffmpeg_bin = resolve_ffmpeg_bin()
     if not ffmpeg_bin:
-        raise RuntimeError("ffmpeg binary not found on PATH")
+        raise RuntimeError("ffmpeg binary not found on PATH or via imageio-ffmpeg")
 
-    src = Path(input_wav)
-    dst = Path(output_wav)
+    src = Path(os.fspath(input_wav))
+    dst = Path(os.fspath(output_wav))
     dst.parent.mkdir(parents=True, exist_ok=True)
 
     if sample_rate is None or channels is None:

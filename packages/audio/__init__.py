@@ -1,6 +1,6 @@
 """100% free, offline-first TTS, lip-sync, caption, and procedural sound design package."""
 
-from ._utils import DEFAULT_SAMPLE_RATE, probe_wav_info, read_wav_mono, write_wav_pcm16
+from ._utils import DEFAULT_SAMPLE_RATE, probe_wav_info, read_wav_mono, resolve_ffmpeg_bin, write_wav_pcm16
 from .emotion_prosody import (
     EMOTION_PROFILES,
     SUPPORTED_EMOTIONS,
@@ -89,6 +89,7 @@ __all__ = [
     "pitch_shift_contour",
     "probe_wav_info",
     "read_wav_mono",
+    "resolve_ffmpeg_bin",
     "resolve_speaker_cast",
     "save_sfx",
     "synthesize_breath_in",

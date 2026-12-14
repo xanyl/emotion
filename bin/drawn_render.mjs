@@ -151,72 +151,82 @@ export async function renderDrawnVideo(options = {}) {
   const canvas = createCanvas(width, height);
   const ctx = canvas.getContext('2d');
 
-  // Spawn FFmpeg accepting PNG stream over stdin
-  const ffmpegArgs = [
-    '-y',
-    '-f',
-    'image2pipe',
-    '-vcodec',
-    'png',
-    '-framerate',
-    String(fps),
-    '-i',
-    '-',
-  ];
-
   const audioPath = options.audio ? path.resolve(options.audio) : '';
   const srtPath = options.srt ? path.resolve(options.srt) : '';
-  if (audioPath && fs.existsSync(audioPath)) {
-    ffmpegArgs.push('-i', audioPath);
-  }
-  if (srtPath && fs.existsSync(srtPath)) {
-    ffmpegArgs.push('-i', srtPath);
-  }
+  const hasAudio = Boolean(audioPath && fs.existsSync(audioPath));
+  const hasSrt = Boolean(srtPath && fs.existsSync(srtPath));
 
-  ffmpegArgs.push('-map', '0:v:0');
-  if (audioPath && fs.existsSync(audioPath)) {
-    ffmpegArgs.push('-map', '1:a:0');
-  }
-  if (srtPath && fs.existsSync(srtPath)) {
-    ffmpegArgs.push('-map', `${audioPath && fs.existsSync(audioPath) ? 2 : 1}:0`, '-c:s', 'mov_text');
-  }
+  const runPipeAttempt = async (useHardwareEncoder) => {
+    const encoder = options.encoder;
+    const hwPre = useHardwareEncoder && Array.isArray(encoder?.preInputArgs) ? encoder.preInputArgs : [];
+    const hwVideoArgs =
+      useHardwareEncoder && encoder?.hardwareAccelerated && Array.isArray(encoder?.ffmpegArgs)
+        ? encoder.ffmpegArgs
+        : ['-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p'];
 
-  ffmpegArgs.push(
-    '-c:v',
-    'libx264',
-    '-preset',
-    'fast',
-    '-crf',
-    '18',
-    '-pix_fmt',
-    'yuv420p',
-  );
-  if (audioPath && fs.existsSync(audioPath)) {
-    ffmpegArgs.push('-c:a', 'aac', '-b:a', '192k', '-shortest');
-  }
-  ffmpegArgs.push(outPath);
+    const ffmpegArgs = [
+      '-y',
+      ...hwPre,
+      '-f',
+      'image2pipe',
+      '-vcodec',
+      'png',
+      '-framerate',
+      String(fps),
+      '-i',
+      '-',
+    ];
+    if (hasAudio) ffmpegArgs.push('-i', audioPath);
+    if (hasSrt) ffmpegArgs.push('-i', srtPath);
 
-  const ffmpeg = spawn('ffmpeg', ffmpegArgs, {stdio: ['pipe', 'pipe', 'pipe']});
-  let ffmpegStderr = '';
-  ffmpeg.stderr.on('data', (d) => {
-    ffmpegStderr += d.toString();
-  });
+    ffmpegArgs.push('-map', '0:v:0');
+    if (hasAudio) ffmpegArgs.push('-map', '1:a:0');
+    if (hasSrt) ffmpegArgs.push('-map', `${hasAudio ? 2 : 1}:0`, '-c:s', 'mov_text');
 
-  const ffmpegDone = new Promise((resolve, reject) => {
-    ffmpeg.on('error', reject);
-    ffmpeg.on('close', (code) => {
-      if (code === 0) resolve();
-      else reject(new Error(`ffmpeg exited ${code}:\n${ffmpegStderr}`));
+    if (useHardwareEncoder && encoder?.vfPrefix) {
+      ffmpegArgs.push('-vf', encoder.vfPrefix);
+    }
+    ffmpegArgs.push(...hwVideoArgs);
+
+    if (hasAudio) {
+      ffmpegArgs.push('-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-t', durationSeconds.toFixed(4));
+    }
+    ffmpegArgs.push(outPath);
+
+    const ffmpeg = spawn('ffmpeg', ffmpegArgs, {stdio: ['pipe', 'pipe', 'pipe']});
+    let ffmpegStderr = '';
+    let pipeClosed = false;
+    ffmpeg.stderr.on('data', (d) => {
+      ffmpegStderr += d.toString();
     });
-  });
+    ffmpeg.stdin.on('error', () => {
+      pipeClosed = true;
+    });
+
+    const ffmpegDone = new Promise((resolve, reject) => {
+      ffmpeg.on('error', reject);
+      ffmpeg.on('close', (code) => {
+        if (code === 0) resolve();
+        else reject(new Error(`ffmpeg exited ${code}:\n${ffmpegStderr}`));
+      });
+    });
+
+    return {ffmpeg, ffmpegDone, isPipeClosed: () => pipeClosed};
+  };
+
+  let pipeState = await runPipeAttempt(Boolean(options.encoder?.hardwareAccelerated));
+  let ffmpeg = pipeState.ffmpeg;
+  let ffmpegDone = pipeState.ffmpegDone;
 
   const rigCenterX = isPortrait ? width * 0.5 : width * 0.28;
   const rigGroundY = isPortrait ? height * 0.67 : height * 0.78;
   const rigScale = isPortrait ? 1.55 : 1.48;
 
-  try {
-    for (let frame = 0; frame < totalFrames; frame++) {
-      const t = frame / fps;
+  const renderFramesToFfmpeg = async (targetFfmpeg, targetDone, isClosed) => {
+    try {
+      for (let frame = 0; frame < totalFrames; frame++) {
+        if (isClosed()) break;
+        const t = frame / fps;
       const activeCue = cues.find((c) => t >= c.start && t <= c.end);
       const activeScene =
         scenes.find((s) => typeof s.start === 'number' && typeof s.end === 'number' && t >= s.start && t <= s.end) ||
@@ -403,21 +413,43 @@ export async function renderDrawnVideo(options = {}) {
       ctx.fillStyle = accent;
       ctx.fillRect(0, height - 8, width * ((frame + 1) / totalFrames), 8);
 
-      const pngBuf = canvas.toBuffer('image/png');
-      if (!ffmpeg.stdin.write(pngBuf)) {
-        await new Promise((resolve) => ffmpeg.stdin.once('drain', resolve));
+        const pngBuf = canvas.toBuffer('image/png');
+        if (!targetFfmpeg.stdin.destroyed && !isClosed()) {
+          if (!targetFfmpeg.stdin.write(pngBuf)) {
+            await new Promise((resolve) => targetFfmpeg.stdin.once('drain', resolve));
+          }
+        }
+      }
+
+      if (!targetFfmpeg.stdin.destroyed) {
+        targetFfmpeg.stdin.end();
+      }
+      await targetDone;
+    } catch (err) {
+      targetFfmpeg.kill('SIGTERM');
+      throw err;
+    } finally {
+      if (!targetFfmpeg.stdin.destroyed) {
+        targetFfmpeg.stdin.destroy();
       }
     }
+  };
 
-    ffmpeg.stdin.end();
-    await ffmpegDone;
-  } catch (err) {
-    ffmpeg.kill('SIGTERM');
-    throw err;
-  } finally {
-    if (!ffmpeg.stdin.destroyed) {
-      ffmpeg.stdin.destroy();
+  try {
+    try {
+      await renderFramesToFfmpeg(ffmpeg, ffmpegDone, pipeState.isPipeClosed);
+    } catch (hwErr) {
+      if (options.encoder?.hardwareAccelerated) {
+        console.error(`[drawn_render] Hardware encoder failed (${hwErr.message.split('\n')[0]}), falling back to libx264...`);
+        pipeState = await runPipeAttempt(false);
+        ffmpeg = pipeState.ffmpeg;
+        ffmpegDone = pipeState.ffmpegDone;
+        await renderFramesToFfmpeg(ffmpeg, ffmpegDone, pipeState.isPipeClosed);
+      } else {
+        throw hwErr;
+      }
     }
+  } finally {
     riveBridge?.dispose?.();
   }
 

@@ -1,0 +1,24 @@
+{
+  "name": "@emotion/youtube",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "YouTube Growth Factory: 1280x720 high-CTR thumbnails, SEO metadata/chapters, and native 9:16 Shorts extractor",
+  "license": "MIT",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./thumbnail": "./src/thumbnail.mjs",
+    "./metadata": "./src/metadata.mjs",
+    "./shorts": "./src/shorts_extractor.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}

@@ -53,7 +53,26 @@ VALID_SFX = (
     "thud",
     "bell",
     "chime",
+    "riser",
+    "swoosh_hit",
+    "type_tick",
+    "boom_sub",
+    "ui_click",
 )
+VALID_ARCHETYPES = (
+    "hook_kinetic",
+    "dialogue_stage",
+    "data_chart",
+    "vs_split",
+    "code_terminal",
+    "timeline_flow",
+    "callout_stat",
+    "broll_kenburns",
+    "manim_math",
+    "motion_diagram",
+    "default",
+)
+VALID_TRANSITIONS = ("cut", "zoom_punch", "slide_left", "flash")
 
 SYSTEM_PROMPT = """You are eMotion Video Studio's Director AI.
 Convert the user's video idea into a SINGLE valid JSON object (`manifest.json`) with NO markdown commentary outside the JSON.
@@ -96,7 +115,9 @@ Required schema:
 Allowed characters: nova, chalk, bit
 Allowed speakers: nova, atlas, narrator, sage, spark
 Allowed emotions: neutral, happy, excited, warm, curious, sad, angry, dramatic, surprised, skeptical, whisper, thinking, worried
-Allowed sfx names: whoosh, pop, tap, chalk, paper, footstep, sparkle, thud, bell, chime
+Allowed archetypes: hook_kinetic, dialogue_stage, data_chart, vs_split, code_terminal, timeline_flow, callout_stat, broll_kenburns, manim_math, motion_diagram
+Allowed transitions: cut, zoom_punch, slide_left, flash
+Allowed sfx names: whoosh, pop, tap, chalk, paper, footstep, sparkle, thud, bell, chime, riser, swoosh_hit, type_tick, boom_sub, ui_click
 Keep 2-5 concise, vivid scenes unless the prompt specifies otherwise. Output valid JSON only."""
 
 
@@ -186,19 +207,39 @@ def validate_manifest(data: Any, default_ratio: str = "16:9", default_engine: st
                 }
             )
 
-        normalized_scenes.append(
-            {
-                "id": sc_id,
-                "title": str(scene.get("title") or f"Scene {idx}").strip(),
-                "engine": sc_engine,
-                "character": character,
-                "speaker": speaker,
-                "emotion": emotion,
-                "text": text,
-                "pauseAfter": max(0.0, float(scene.get("pauseAfter", scene.get("pause_after", 0.25)))),
-                "sfx": norm_sfx,
-            }
-        )
+        scene_obj: dict[str, Any] = {
+            "id": sc_id,
+            "title": str(scene.get("title") or f"Scene {idx}").strip(),
+            "engine": sc_engine,
+            "character": character,
+            "speaker": speaker,
+            "emotion": emotion,
+            "text": text,
+            "pauseAfter": max(0.0, float(scene.get("pauseAfter", scene.get("pause_after", 0.25)))),
+            "sfx": norm_sfx,
+        }
+        if scene.get("archetype") in VALID_ARCHETYPES:
+            scene_obj["archetype"] = scene["archetype"]
+        if scene.get("transition") in VALID_TRANSITIONS:
+            scene_obj["transition"] = scene["transition"]
+        for extra_key in (
+            "chartData",
+            "vsData",
+            "codeSnippet",
+            "timelineSteps",
+            "statValue",
+            "statLabel",
+            "brollImage",
+            "brollQuery",
+            "formula",
+            "secondaryCharacter",
+            "secondarySpeaker",
+            "badge",
+            "accentColor",
+        ):
+            if extra_key in scene and scene[extra_key] is not None:
+                scene_obj[extra_key] = scene[extra_key]
+        normalized_scenes.append(scene_obj)
 
     music_raw = data.get("music") if isinstance(data.get("music"), dict) else {}
     mood = str(music_raw.get("mood") or "auto").lower()

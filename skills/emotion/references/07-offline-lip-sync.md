@@ -1,6 +1,6 @@
-# 07 — Offline Voice, Lip-Sync & Captions (`packages/audio/tts_lipsync.py`)
+# 07 — Offline Voice, Lip-Sync & Word Captions (`packages/audio/tts_lipsync.py`)
 
-**Rule #1 (Audio-First):** Generate voice audio, `visemes.json`, and `captions.json` / `.srt` / `.vtt` *before* animating scenes. All character timing, scene cuts, and mouth shapes lock to the actual generated audio duration.
+**Rule #1 (Audio-First):** Generate voice audio, `visemes.json`, and `captions.json` (with per-word karaoke timestamps) / `.srt` / `.vtt` *before* animating scenes. All character timing, scene cuts, and mouth shapes lock to the actual generated audio duration.
 
 ## 100% Free Offline TTS Cascade & Voice Setup
 
@@ -10,13 +10,16 @@ Auto-fetch free neural voice weights once (cached locally, zero API keys):
 node bin/emotion.mjs setup-voices
 ```
 
-`packages/audio/tts_lipsync.py` selects the highest-quality local voice available without network calls or paid APIs:
+`packages/audio/tts_lipsync.py` selects the highest-quality local voice available without network calls or paid APIs (`TTS_CASCADE = ("kokoro", "piper", "say", "powershell", "espeak-ng", "synthetic")`):
 
-1. **Kokoro-ONNX v1.0:** Ultra-human multi-voice neural TTS (when cached via `emotion setup-voices`).
-2. **Piper ONNX (`piper-tts`):** Fast offline neural TTS voices.
-3. **macOS `say`:** High-quality offline system voices (e.g., `Samantha`, `Daniel`, `Alex`) converted via `ffmpeg` to clean mono PCM WAV.
-4. **`espeak-ng`:** Open-source cross-platform formant TTS for Linux/CI environments.
-5. **Deterministic Synthetic Formant Fallback:** Pure-Python vocal-tract formant synthesizer guaranteeing non-empty, speech-like spectral envelopes in minimal CI containers.
+1. **Kokoro-ONNX v1.0 (`kokoro`):** Ultra-human multi-voice neural TTS (when cached via `emotion setup-voices`).
+2. **Piper ONNX (`piper`):** Fast offline neural TTS voices.
+3. **macOS `say` (`say`):** Offline system voices (e.g., `Samantha`, `Daniel`, `Alex`) converted via `ffmpeg` to clean mono PCM WAV.
+4. **Windows PowerShell SAPI (`powershell` / `sapi` alias):** Offline `System.Speech.Synthesis.SpeechSynthesizer` -> WAV via `_synthesize_powershell()` using environment-variable path/text passing — guarantees Windows 11 hosts (like Dell G5 5587) always synthesize clean voiceover even before downloading Kokoro/Piper models.
+5. **`espeak-ng`:** Open-source cross-platform formant TTS for Linux/CI environments.
+6. **Deterministic Synthetic Formant Fallback (`synthetic`):** Pure-Python vocal-tract formant synthesizer guaranteeing non-empty, speech-like spectral envelopes in minimal CI containers.
+
+FFmpeg path resolution uses `resolve_ffmpeg_bin()` (`PATH` -> `FFMPEG_PATH` / `IMAGEIO_FFMPEG_EXE` -> `imageio_ffmpeg.get_ffmpeg_exe()`) with `os.fspath` path normalization for Windows/Linux/macOS portability.
 
 ## Multi-Speaker Casting & Expressive Emotion Tags
 
@@ -43,11 +46,12 @@ Emits frame-accurate **Preston Blair visemes** + `mouthOpen` (`0.0..1.0`):
 - `G`: Tongue/dental (`L`, `TH`)
 - `H`: Pursed (`OO`, `W`, `Q`)
 
-## Semantic Captions (`captions.json`, `.srt`, `.vtt`)
+## Word-Level Karaoke Captions (`captions.json`, `.srt`, `.vtt`)
 
-Produces exact cue intervals `{ start, end, text, emotion }` synchronized with scene beats:
-- Wrap captions to concise semantic phrases (`<= 42` chars/line, `1–2` lines) so viewers read at natural speaking cadence.
-- Preserve per-cue `emotion` tags so `CharacterRig2D` automatically shifts expressions in sync with spoken lines.
+`build_captions()` produces exact cue intervals `{ start, end, text, emotion, speaker, words }` synchronized with scene beats:
+- **`words` Array (`[{ word, start, end }]`):** Monotonic, strictly bounded inside `[cue.start, cue.end]`, computed by `_estimate_word_timings()` using character/syllable + punctuation weighting warped by the local speech RMS energy envelope (`_compute_rms_envelope()` in `packages/audio/cli.py`). Consumed directly by `WordHighlightCaptions.tsx` in Remotion.
+- **Readable `.srt` / `.vtt`:** Wraps captions to concise semantic phrases (`<= 44` chars/line, `1–2` lines) while preserving clean, backward-compatible `.srt` and `.vtt` files.
+- **Emotion Sync:** Preserves per-cue `emotion` tags so `CharacterRig2D` automatically shifts expressions in sync with spoken lines.
 
 ## CLI Usage (`packages/audio/cli.py`)
 
@@ -55,7 +59,7 @@ Produces exact cue intervals `{ start, end, text, emotion }` synchronized with s
 # Cache Kokoro-ONNX v1.0 & Piper ONNX models (or --list to inspect cache)
 uv run --python 3.12 python -m packages.audio.cli setup-voices --provider all
 
-# Full manifest audio + visemes + captions + mastered mix build
+# Full manifest audio + visemes + word-level captions + mastered mix build
 uv run --python 3.12 python -m packages.audio.cli build \
   --manifest project/manifest.json \
   --out project/audio_out \

@@ -1,0 +1,19 @@
+{
+  "name": "@emotion/automation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Curated series state management and daily YouTube episode automation for eMotion Video Studio",
+  "license": "MIT",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./series": "./src/series_runner.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

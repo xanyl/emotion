@@ -18,7 +18,12 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {
+  detectHardwareProfile,
+  formatHardwareSummary,
+  selectVideoEncoder,
+} from '../packages/core/src/hardware.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -85,12 +90,25 @@ function findChromeBinary() {
     '/usr/bin/google-chrome',
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
+    ...(process.platform === 'win32'
+      ? [
+          path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+          path.join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+          path.join(process.env.LOCALAPPDATA || '', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+          path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+        ]
+      : []),
   ];
   for (const c of candidates) {
-    if (fs.existsSync(c)) return c;
+    if (c && fs.existsSync(c)) return c;
   }
-  const pwCache = path.join(os.homedir(), 'Library', 'Caches', 'ms-playwright');
-  if (fs.existsSync(pwCache)) {
+  const pwRoots = [
+    path.join(os.homedir(), 'Library', 'Caches', 'ms-playwright'),
+    path.join(os.homedir(), '.cache', 'ms-playwright'),
+    path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'ms-playwright'),
+  ];
+  for (const pwCache of pwRoots) {
+    if (!fs.existsSync(pwCache)) continue;
     const dirs = fs
       .readdirSync(pwCache)
       .filter((d) => d.startsWith('chromium-') || d.startsWith('chromium_headless_shell-'))
@@ -102,6 +120,8 @@ function findChromeBinary() {
         path.join(pwCache, dir, 'chrome-mac', 'Google Chrome for Testing.app', 'Contents', 'MacOS', 'Google Chrome for Testing'),
         path.join(pwCache, dir, 'chrome-headless-shell-mac-arm64', 'chrome-headless-shell'),
         path.join(pwCache, dir, 'chrome-linux', 'chrome'),
+        path.join(pwCache, dir, 'chrome-win', 'chrome.exe'),
+        path.join(pwCache, dir, 'chrome-headless-shell-win64', 'chrome-headless-shell.exe'),
       ];
       for (const bin of bins) {
         if (fs.existsSync(bin)) return bin;
@@ -109,6 +129,50 @@ function findChromeBinary() {
     }
   }
   return null;
+}
+
+export function resolveHardwareRuntime(opts = {}) {
+  if (opts.encoder && typeof opts.encoder === 'object' && opts.encoder.codec) {
+    const concurrency = opts.concurrency ? Number(opts.concurrency) : opts.encoder.remotionConcurrency;
+    return {profile: opts.hardwareProfile || null, encoder: opts.encoder, remotionConcurrency: concurrency};
+  }
+  const profile = opts.hardwareProfile || detectHardwareProfile();
+  const encoder = selectVideoEncoder(profile, typeof opts.encoder === 'string' ? opts.encoder : 'auto');
+  const remotionConcurrency = opts.concurrency ? Math.max(1, Number(opts.concurrency)) : encoder.remotionConcurrency;
+  return {profile, encoder, remotionConcurrency};
+}
+
+async function runFfmpegEncodeWithFallback({inputArgs, vf, postArgs = [], outFile, encoder}) {
+  const tryHw = Boolean(encoder?.hardwareAccelerated && Array.isArray(encoder?.ffmpegArgs));
+  if (tryHw) {
+    const hwVf = encoder.vfPrefix ? (vf ? `${vf},${encoder.vfPrefix}` : encoder.vfPrefix) : vf;
+    const hwArgs = [
+      '-y',
+      ...(encoder.preInputArgs || []),
+      ...inputArgs,
+      ...(hwVf ? ['-vf', hwVf] : []),
+      ...encoder.ffmpegArgs,
+      ...postArgs,
+      outFile,
+    ];
+    try {
+      await runStreaming('ffmpeg', hwArgs, {capture: true});
+      return encoder.codec;
+    } catch (err) {
+      console.error(`[emotion] Hardware encoder "${encoder.codec}" failed (${err.message.split('\n')[0]}), falling back to libx264...`);
+    }
+  }
+
+  const fbArgs = [
+    '-y',
+    ...inputArgs,
+    ...(vf ? ['-vf', vf] : []),
+    ...(encoder?.fallbackArgs || ['-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p']),
+    ...postArgs,
+    outFile,
+  ];
+  await runStreaming('ffmpeg', fbArgs);
+  return 'libx264';
 }
 
 function parseFlags(argv) {
@@ -227,17 +291,20 @@ async function cmdDoctor(argv) {
     ? fs.readdirSync(voiceCacheDir).filter((f) => f.endsWith('.onnx') || f.endsWith('.bin'))
     : [];
   const sayCheck = process.platform === 'darwin' ? runSyncCapture('which', ['say']) : {ok: false};
-  const espeakCheck = runSyncCapture('which', ['espeak-ng']);
+  const winSapiCheck =
+    process.platform === 'win32' ? runSyncCapture('where', ['powershell']) : {ok: false};
+  const espeakCheck = runSyncCapture(process.platform === 'win32' ? 'where' : 'which', ['espeak-ng']);
   const ttsSummary = [
     piperCheck.ok ? 'piper-tts' : null,
     kokoroCheck.ok ? 'kokoro-onnx' : null,
     sayCheck.ok ? 'macOS say' : null,
+    winSapiCheck.ok ? 'Windows SAPI' : null,
     espeakCheck.ok ? 'espeak-ng' : null,
     cachedOnnx.length > 0 ? `${cachedOnnx.length} cached model(s)` : '0 cached models (run setup-voices)',
   ]
     .filter(Boolean)
     .join(', ');
-  add('piper-tts / offline-tts', piperCheck.ok || sayCheck.ok || espeakCheck.ok, ttsSummary, true);
+  add('piper-tts / offline-tts', piperCheck.ok || sayCheck.ok || winSapiCheck.ok || espeakCheck.ok, ttsSummary, true);
 
   // Chrome / Chromium
   const chromeBin = findChromeBinary();
@@ -283,11 +350,21 @@ async function cmdDoctor(argv) {
   const qaOk = fs.existsSync(QA_SCRIPT);
   add('packages/core+audio+qa', coreOk && audioOk && qaOk, `core=${coreOk} audio=${audioOk} qa=${qaOk}`, true);
 
+  // Hardware profile & encoder selection
+  const hwProfile = detectHardwareProfile();
+  const hwEncoder = selectVideoEncoder(hwProfile, flags.encoder || 'auto');
+  add(
+    'hardware-encoder',
+    true,
+    `${hwEncoder.codec} (fallback=${hwEncoder.fallbackCodec}, remotionConcurrency=${hwEncoder.remotionConcurrency}, ollama=${hwEncoder.recommendedOllamaModel}, tier=${hwEncoder.profileTier})`,
+    false,
+  );
+
   const requiredFailed = checks.filter((c) => c.required && !c.ok);
   const allOk = requiredFailed.length === 0;
 
   if (flags.json) {
-    console.log(JSON.stringify({ok: allOk, checks}, null, 2));
+    console.log(JSON.stringify({ok: allOk, checks, hardware: {profile: hwProfile, encoder: hwEncoder}}, null, 2));
   } else {
     console.log('eMotion Video Studio — Environment Doctor\n');
     for (const c of checks) {
@@ -545,6 +622,7 @@ async function renderWithRemotion(opts) {
     const cmd = fs.existsSync(remotionBin) ? remotionBin : 'npx';
     const baseArgs = fs.existsSync(remotionBin) ? [] : ['remotion'];
     const chromeBin = findChromeBinary();
+    const hw = resolveHardwareRuntime(opts);
 
     const args = [
       ...baseArgs,
@@ -556,13 +634,22 @@ async function renderWithRemotion(opts) {
       propsFile,
       '--public-dir',
       publicDir,
+      '--concurrency',
+      String(hw.remotionConcurrency),
       '--overwrite',
     ];
     if (chromeBin) {
       args.push('--browser-executable', chromeBin);
     }
 
-    await runStreaming(cmd, args, {cwd: REMOTION_DIR});
+    await runStreaming(cmd, args, {
+      cwd: REMOTION_DIR,
+      env: {
+        ...process.env,
+        EMOTION_REMOTION_CONCURRENCY: String(hw.remotionConcurrency),
+        REMOTION_CONCURRENCY: String(hw.remotionConcurrency),
+      },
+    });
 
     // Optionally attach soft mov_text SRT subtitle stream without re-encoding video
     if (opts.srt && fs.existsSync(opts.srt)) {
@@ -586,7 +673,14 @@ async function renderWithRemotion(opts) {
       await fsp.copyFile(muxedTmp, outMp4);
     }
 
-    return {ok: true, engine: 'remotion', output: outMp4, ratio: props.ratio, fps: props.fps};
+    return {
+      ok: true,
+      engine: 'remotion',
+      output: outMp4,
+      ratio: props.ratio,
+      fps: props.fps,
+      concurrency: hw.remotionConcurrency,
+    };
   } finally {
     await fsp.rm(tmpDir, {recursive: true, force: true}).catch(() => {});
   }
@@ -747,23 +841,14 @@ async function renderHybrid(opts) {
 
       const w = ratio === '9:16' ? 1080 : 1920;
       const h = ratio === '9:16' ? 1920 : 1080;
-      await runStreaming('ffmpeg', [
-        '-y',
-        '-i',
-        scClip,
-        '-vf',
-        `scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2,fps=${fps},tpad=stop_mode=clone:stop_duration=2,format=yuv420p`,
-        '-t',
-        scDur.toFixed(3),
-        '-an',
-        '-c:v',
-        'libx264',
-        '-preset',
-        'fast',
-        '-crf',
-        '18',
-        scNorm,
-      ]);
+      const hw = resolveHardwareRuntime(opts);
+      await runFfmpegEncodeWithFallback({
+        inputArgs: ['-i', scClip],
+        vf: `scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2,fps=${fps},tpad=stop_mode=clone:stop_duration=2,format=yuv420p`,
+        postArgs: ['-t', scDur.toFixed(3), '-an'],
+        outFile: scNorm,
+        encoder: hw.encoder,
+      });
       clipPaths.push(scNorm);
     }
 
@@ -794,24 +879,30 @@ async function renderHybrid(opts) {
   }
 }
 
-async function dispatchRender(opts) {
-  const engine = String(opts.engine || 'remotion').toLowerCase();
+export async function dispatchRender(opts) {
+  const hw = resolveHardwareRuntime(opts);
+  const enrichedOpts = {
+    ...opts,
+    encoder: hw.encoder,
+    concurrency: hw.remotionConcurrency,
+  };
+  const engine = String(enrichedOpts.engine || 'remotion').toLowerCase();
   switch (engine) {
     case 'remotion':
-      return await renderWithRemotion(opts);
+      return await renderWithRemotion(enrichedOpts);
     case 'motion-canvas':
     case 'motion_canvas':
     case 'mc':
-      return await renderWithMotionCanvas(opts);
+      return await renderWithMotionCanvas(enrichedOpts);
     case 'manim':
-      return await renderWithManim(opts);
+      return await renderWithManim(enrichedOpts);
     case 'drawn':
     case 'rive': {
       const {renderDrawnVideo} = await import('./drawn_render.mjs');
-      return await renderDrawnVideo({...opts, engine});
+      return await renderDrawnVideo({...enrichedOpts, engine});
     }
     case 'hybrid':
-      return await renderHybrid(opts);
+      return await renderHybrid(enrichedOpts);
     default:
       throw new Error(`Unsupported engine "${engine}". Use: remotion | motion-canvas | manim | drawn | rive | hybrid`);
   }
@@ -855,6 +946,8 @@ async function cmdRender(argv) {
     speaker: flags.speaker ? String(flags.speaker) : props.speaker,
     emotion: flags.emotion ? String(flags.emotion) : props.emotion,
     character: flags.character ? String(flags.character) : props.character,
+    encoder: flags.encoder ? String(flags.encoder) : props.encoder,
+    concurrency: flags.concurrency ? Number(flags.concurrency) : undefined,
     visemes,
     captions,
     props,
@@ -983,7 +1076,13 @@ async function cmdRun(argv) {
   });
 
   // Step 2: Render video via selected engine
-  console.error(`[emotion run] Step 2/3: Rendering ${measuredDuration.toFixed(2)}s (${ratio} @ ${fps}fps) with "${engine}"...`);
+  const hw = resolveHardwareRuntime({
+    encoder: flags.encoder ? String(flags.encoder) : effectiveManifest.encoder,
+    concurrency: flags.concurrency ? Number(flags.concurrency) : undefined,
+  });
+  console.error(
+    `[emotion run] Step 2/3: Rendering ${measuredDuration.toFixed(2)}s (${ratio} @ ${fps}fps) with "${engine}" [encoder=${hw.encoder.codec}, concurrency=${hw.remotionConcurrency}]...`,
+  );
   const renderSummary = await dispatchRender({
     engine,
     out: finalVideo,
@@ -997,6 +1096,8 @@ async function cmdRun(argv) {
     speaker: speakerOverride || effectiveManifest.speaker,
     emotion: emotionOverride || effectiveManifest.emotion,
     character: effectiveManifest.character || 'nova',
+    encoder: hw.encoder,
+    concurrency: hw.remotionConcurrency,
     visemes,
     captions,
     props: {
@@ -1072,6 +1173,8 @@ async function cmdRun(argv) {
         speaker: speakerOverride || effectiveManifest.speaker,
         emotion: emotionOverride || effectiveManifest.emotion,
         character: effectiveManifest.character || 'nova',
+        encoder: hw.encoder,
+        concurrency: hw.remotionConcurrency,
         visemes,
         captions,
         burnSubtitles: true,
@@ -1156,6 +1259,229 @@ async function cmdPreview(argv) {
   console.log(`eMotion Previewer running at http://127.0.0.1:${boundPort} (Ctrl+C to stop)`);
 }
 
+// ---------------------------------------------------------------------------
+// 9. profile, expand, youtube, series, daily
+// ---------------------------------------------------------------------------
+async function cmdProfile(argv) {
+  const {flags} = parseFlags(argv);
+  const profile = detectHardwareProfile();
+  const selection = selectVideoEncoder(profile, flags.encoder ? String(flags.encoder) : 'auto');
+  if (flags.json) {
+    console.log(JSON.stringify({ok: true, profile, selection}, null, 2));
+    return;
+  }
+  console.log('eMotion Video Studio — Hardware & Encoder Profile\n');
+  console.log(formatHardwareSummary(profile, selection));
+}
+
+async function cmdExpand(argv) {
+  const {flags, positional} = parseFlags(argv);
+  const prompt = String(flags.prompt || positional.join(' ') || '').trim();
+  if (!prompt) {
+    throw new Error('Missing prompt. Usage: node bin/emotion.mjs expand "<prompt>" [--out manifest.json]');
+  }
+  const {expandPromptToManifest} = await import('../packages/director/src/intent_director.mjs');
+  const hw = resolveHardwareRuntime({encoder: flags.encoder ? String(flags.encoder) : 'auto'});
+  const manifest = await expandPromptToManifest({
+    prompt,
+    series: flags.series ? String(flags.series) : undefined,
+    episodeNumber: flags.episode ? Number(flags.episode) : undefined,
+    format: flags.format ? String(flags.format) : undefined,
+    ratio: flags.ratio ? String(flags.ratio) : flags.format === '9:16' ? '9:16' : '16:9',
+    fps: flags.fps ? Number(flags.fps) : 30,
+    engine: flags.engine ? String(flags.engine) : 'remotion',
+    provider: flags.provider ? String(flags.provider) : undefined,
+    model: flags.model ? String(flags.model) : undefined,
+    offline: Boolean(flags.offline),
+    resolveAssets: Boolean(flags['resolve-assets']),
+    hardwareProfile: {
+      ...hw.profile,
+      recommendedOllamaModel: hw.encoder.recommendedOllamaModel,
+      remotionConcurrency: hw.remotionConcurrency,
+    },
+  });
+
+  if (flags.out) {
+    const outPath = path.resolve(String(flags.out));
+    await fsp.mkdir(path.dirname(outPath), {recursive: true});
+    await fsp.writeFile(outPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+    console.log(JSON.stringify({ok: true, manifest: outPath, title: manifest.title, scenes: manifest.scenes.length, meta: manifest.meta}, null, 2));
+  } else {
+    console.log(JSON.stringify(manifest, null, 2));
+  }
+}
+
+async function cmdYoutube(argv) {
+  const {flags, positional} = parseFlags(argv);
+  const manifestArg = flags.manifest || positional[0];
+  if (!manifestArg) {
+    throw new Error('Missing manifest path. Usage: node bin/emotion.mjs youtube <manifest.json> [--out <dir>]');
+  }
+  const absManifest = path.resolve(String(manifestArg));
+  if (!fs.existsSync(absManifest)) {
+    throw new Error(`Manifest not found: ${absManifest}`);
+  }
+  const manifest = JSON.parse(await fsp.readFile(absManifest, 'utf8'));
+  const baseDir = path.dirname(absManifest);
+  const outDir = path.resolve(String(flags.out || baseDir));
+  await fsp.mkdir(outDir, {recursive: true});
+
+  const findSibling = (explicit, relCandidates) => {
+    if (explicit && fs.existsSync(path.resolve(String(explicit)))) return path.resolve(String(explicit));
+    for (const rel of relCandidates) {
+      const p1 = path.join(outDir, rel);
+      if (fs.existsSync(p1)) return p1;
+      const p2 = path.join(baseDir, rel);
+      if (fs.existsSync(p2)) return p2;
+    }
+    return null;
+  };
+
+  const audioPath = findSibling(flags.audio, ['audio/mix.wav', 'audio/narration.wav', 'mix.wav']);
+  const captionsPath = findSibling(flags.captions, ['audio/captions.json', 'captions.json']);
+  const visemesPath = findSibling(flags.visemes, ['audio/visemes.json', 'visemes.json']);
+  const captions = captionsPath ? JSON.parse(await fsp.readFile(captionsPath, 'utf8')) : null;
+  const visemes = visemesPath ? JSON.parse(await fsp.readFile(visemesPath, 'utf8')) : null;
+
+  const {extractShort, generateThumbnail, generateYoutubeMetadata} = await import('../packages/youtube/src/index.mjs');
+  const hw = resolveHardwareRuntime({
+    encoder: flags.encoder ? String(flags.encoder) : undefined,
+    concurrency: flags.concurrency ? Number(flags.concurrency) : undefined,
+  });
+
+  const seriesName = flags.series ? String(flags.series) : manifest.seriesName;
+  const episodeNumber = flags.episode ? Number(flags.episode) : manifest.episodeNumber;
+
+  let thumbnail = null;
+  if (!flags['skip-thumbnail']) {
+    thumbnail = await generateThumbnail({
+      manifest,
+      hookText: flags.hook ? String(flags.hook) : undefined,
+      seriesName,
+      episodeNumber,
+      outPath: path.join(outDir, 'thumbnail.png'),
+    });
+  }
+
+  let metadata = null;
+  if (!flags['skip-metadata']) {
+    metadata = await generateYoutubeMetadata({
+      manifest,
+      captions,
+      series: {
+        seriesName,
+        episodeNumber,
+        youtubePlaylistUrl: flags.playlist ? String(flags.playlist) : manifest.youtube?.seriesUrl,
+      },
+      outDir,
+    });
+  }
+
+  let shortCut = null;
+  if (!flags['skip-short']) {
+    const shortManifest = {...manifest};
+    if (flags['short-range']) {
+      const parts = String(flags['short-range']).split(/[-,:]/).map(Number);
+      if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
+        shortManifest.shortRange = {start: parts[0], end: parts[1]};
+      }
+    }
+    shortCut = await extractShort({
+      manifest: shortManifest,
+      captions,
+      visemes,
+      audio: audioPath || '',
+      fps: Number(flags.fps || manifest.fps || 30),
+      engine: String(flags.engine || manifest.engine || 'remotion'),
+      out: path.join(outDir, 'short-9x16.mp4'),
+      concurrency: hw.remotionConcurrency,
+      encoder: hw.encoder,
+      renderFn: dispatchRender,
+    });
+  }
+
+  console.log(
+    JSON.stringify(
+      {
+        ok: true,
+        outDir,
+        thumbnail: thumbnail?.path || null,
+        metadataJson: metadata?.jsonPath || null,
+        metadataMd: metadata?.mdPath || null,
+        short: shortCut?.output || null,
+      },
+      null,
+      2,
+    ),
+  );
+}
+
+async function cmdSeries(argv) {
+  const sub = argv[0];
+  const rest = argv.slice(1);
+  const {flags, positional} = parseFlags(rest);
+  const {addEpisode, initSeries, listEpisodes} = await import('../packages/automation/src/series_runner.mjs');
+
+  if (sub === 'init') {
+    const seriesPath = path.resolve(String(flags.file || flags.series || positional[0] || './series.json'));
+    const res = await initSeries(seriesPath, {
+      seriesName: flags.name || flags.seriesName || positional[1] || 'eMotion Series',
+      cast: flags.cast,
+      visualStyle: flags.style || flags.visualStyle,
+      engine: flags.engine,
+      ratio: flags.ratio,
+      fps: flags.fps ? Number(flags.fps) : undefined,
+      outboxDir: flags.outbox,
+      youtubePlaylistUrl: flags.playlist,
+      force: Boolean(flags.force),
+    });
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+
+  if (sub === 'add') {
+    const seriesPath = path.resolve(String(flags.file || flags.series || positional[0] || './series.json'));
+    const prompt = String(flags.prompt || positional[1] || flags.title || '').trim();
+    const res = await addEpisode(seriesPath, {
+      prompt,
+      title: flags.title ? String(flags.title) : undefined,
+      number: flags.number ? Number(flags.number) : undefined,
+      id: flags.id ? String(flags.id) : undefined,
+      speaker: flags.speaker ? String(flags.speaker) : undefined,
+      emotion: flags.emotion ? String(flags.emotion) : undefined,
+      engine: flags.engine ? String(flags.engine) : undefined,
+    });
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+
+  if (sub === 'list') {
+    const seriesPath = path.resolve(String(flags.file || flags.series || positional[0] || './series.json'));
+    const res = await listEpisodes(seriesPath, {status: flags.status ? String(flags.status) : undefined});
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+
+  throw new Error('Usage: node bin/emotion.mjs series <init|add|list> [series.json] [options]');
+}
+
+async function cmdDaily(argv) {
+  const {flags, positional} = parseFlags(argv);
+  const seriesPath = path.resolve(String(flags.series || flags.file || positional[0] || './series.json'));
+  const {runDailyEpisode} = await import('../packages/automation/src/series_runner.mjs');
+  const res = await runDailyEpisode(seriesPath, {
+    episode: flags.episode,
+    outboxDir: flags.outbox ? String(flags.outbox) : undefined,
+    engine: flags.engine ? String(flags.engine) : undefined,
+    ratio: flags.ratio ? String(flags.ratio) : undefined,
+    fps: flags.fps ? Number(flags.fps) : undefined,
+    provider: flags.provider ? String(flags.provider) : undefined,
+    encoder: flags.encoder ? String(flags.encoder) : undefined,
+    skipShort: Boolean(flags['skip-short']),
+  });
+  console.log(JSON.stringify(res, null, 2));
+}
+
 function printHelp() {
   console.log(`eMotion Video Studio CLI (100% Free & Open-Source)
 
@@ -1164,6 +1490,11 @@ Usage:
 
 Commands:
   doctor         Verify Node, FFmpeg, FFprobe, uv/Python, Manim, Piper/Kokoro, Remotion, Motion Canvas
+  profile        Show detected OS, GPU/VRAM, FFmpeg encoder, Remotion concurrency & Ollama model
+  expand <prompt> Expand a short prompt into a retention-engineered manifest.json
+  youtube <mf>   Generate 1280x720 thumbnail, SEO metadata/chapters & native 9:16 Short
+  series <cmd>   Manage curated series: init | add | list
+  daily <series> Run next pending episode (expand -> emotion run -> YouTube package)
   init [dir]     Scaffold a new eMotion video project with manifest.json
   setup-voices   Pre-download free offline Kokoro-ONNX v1.0 & Piper neural voices
   swarm-plan     Generate /swarm scene-sharded plan (swarm-manifest.json)
@@ -1186,6 +1517,21 @@ async function main() {
   switch (cmd) {
     case 'doctor':
       await cmdDoctor(rest);
+      break;
+    case 'profile':
+      await cmdProfile(rest);
+      break;
+    case 'expand':
+      await cmdExpand(rest);
+      break;
+    case 'youtube':
+      await cmdYoutube(rest);
+      break;
+    case 'series':
+      await cmdSeries(rest);
+      break;
+    case 'daily':
+      await cmdDaily(rest);
       break;
     case 'init':
       await cmdInit(rest);
@@ -1218,7 +1564,10 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(`[emotion] Error: ${err?.stack || err}`);
-  process.exitCode = 1;
-});
+const isMainModule = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+if (isMainModule) {
+  main().catch((err) => {
+    console.error(`[emotion] Error: ${err?.stack || err}`);
+    process.exitCode = 1;
+  });
+}

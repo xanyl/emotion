@@ -39,6 +39,7 @@ const EXPECTED_REFERENCES = [
   "11-manim.md",
   "12-rive.md",
   "13-swarm-workflow.md",
+  "14-youtube-series-automation.md",
 ];
 
 const IGNORE_NAMES = new Set([".DS_Store", "node_modules", "__pycache__", ".git", ".venv"]);

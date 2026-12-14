@@ -1,13 +1,30 @@
 import React from 'react';
 import {Composition, type CalculateMetadataFunction} from 'remotion';
 import {EmotionComposition} from './EmotionComposition';
-import type {EmotionStudioProps} from './types';
+import type {EmotionStudioProps, SceneBeat} from './types';
 
 const resolveDimensions = (ratio?: string) => {
   if (ratio === '9:16') {
     return {width: 1080, height: 1920};
   }
   return {width: 1920, height: 1080};
+};
+
+const inferScenesDuration = (scenes?: SceneBeat[]): number => {
+  if (!Array.isArray(scenes) || scenes.length === 0) {
+    return 0;
+  }
+  let maxEnd = 0;
+  let sumDur = 0;
+  for (const sc of scenes) {
+    if (typeof sc.end === 'number' && sc.end > maxEnd) {
+      maxEnd = sc.end;
+    }
+    if (typeof sc.duration === 'number' && sc.duration > 0) {
+      sumDur += sc.duration;
+    }
+  }
+  return Math.max(maxEnd, sumDur);
 };
 
 const inferDurationSeconds = (props: EmotionStudioProps): number => {
@@ -20,13 +37,22 @@ const inferDurationSeconds = (props: EmotionStudioProps): number => {
   if (Array.isArray(props.captions) && props.captions.length > 0) {
     return Math.max(...props.captions.map((c) => c.end || 0), 3);
   }
-  if (props.captions && !Array.isArray(props.captions) && Array.isArray(props.captions.cues) && props.captions.cues.length > 0) {
+  if (
+    props.captions &&
+    !Array.isArray(props.captions) &&
+    Array.isArray(props.captions.cues) &&
+    props.captions.cues.length > 0
+  ) {
     return Math.max(...props.captions.cues.map((c) => c.end || 0), 3);
+  }
+  const scenesDur = inferScenesDuration(props.scenes);
+  if (scenesDur > 0) {
+    return scenesDur;
   }
   return 6;
 };
 
-const calculateEmotionMetadata: CalculateMetadataFunction<EmotionStudioProps> = async ({
+export const calculateEmotionMetadata: CalculateMetadataFunction<EmotionStudioProps> = async ({
   props,
 }) => {
   const fps = typeof props.fps === 'number' && props.fps > 0 ? props.fps : 30;
@@ -44,11 +70,24 @@ const defaultProps: EmotionStudioProps = {
   ratio: '16:9',
   fps: 30,
   durationSeconds: 4,
-  title: 'eMotion Video Studio',
-  subtitle: 'Open-Source Kinetic Typography, Lottie Badges & Lip-Sync',
+  title: 'eMotion Cinema Studio',
+  subtitle: 'Open-Source Cinema Scene Grammar, Word-Highlight Captions & Lip-Sync',
   badgeLabel: 'REMOTION + LOTTIE',
   character: 'nova',
   emotion: 'excited',
+  scenes: [
+    {
+      id: 'hook',
+      archetype: 'hook_kinetic',
+      badge: 'CINEMA GRAMMAR',
+      title: 'Zero Paid APIs Cinema Engine',
+      subtitle: '8 creator archetypes, word-highlight captions, and 60fps spring motion.',
+      start: 0,
+      end: 4,
+      emotion: 'excited',
+      transition: 'zoom_punch',
+    },
+  ],
 };
 
 export const RemotionRoot: React.FC = () => {

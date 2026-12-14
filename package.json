@@ -14,8 +14,9 @@
   },
   "scripts": {
     "doctor": "node bin/emotion.mjs doctor",
+    "profile": "node bin/emotion.mjs profile",
     "install-skill": "node skills/emotion/scripts/install.mjs --all",
-    "test": "node --test packages/core/tests/*.test.mjs packages/qa/tests/*.test.mjs"
+    "test": "node --test packages/core/tests/*.test.mjs packages/director/tests/*.test.mjs packages/youtube/tests/*.test.mjs packages/automation/tests/*.test.mjs packages/qa/tests/*.test.mjs"
   },
   "engines": {
     "node": ">=20.0.0"

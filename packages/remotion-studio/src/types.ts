@@ -4,16 +4,39 @@ export type EmotionName =
   | 'neutral'
   | 'happy'
   | 'excited'
+  | 'warm'
+  | 'curious'
   | 'sad'
   | 'angry'
+  | 'dramatic'
   | 'surprised'
   | 'thinking'
   | 'skeptical'
-  | 'worried';
+  | 'worried'
+  | 'whisper';
 
 export type VisemeCode = 'X' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
 
 export type CharacterId = 'nova' | 'chalk' | 'bit';
+
+export type SceneArchetype =
+  | 'hook_kinetic'
+  | 'dialogue_stage'
+  | 'data_chart'
+  | 'vs_split'
+  | 'code_terminal'
+  | 'timeline_flow'
+  | 'callout_stat'
+  | 'broll_kenburns'
+  | 'default';
+
+export type SceneTransition = 'cut' | 'zoom_punch' | 'slide_left' | 'flash';
+
+export interface WordTiming {
+  word: string;
+  start: number;
+  end: number;
+}
 
 export interface VisemeFrame {
   frame?: number;
@@ -36,6 +59,7 @@ export interface CaptionCue {
   text: string;
   emotion?: EmotionName | string;
   speaker?: string;
+  words?: WordTiming[];
 }
 
 export interface CaptionTrack {
@@ -44,6 +68,81 @@ export interface CaptionTrack {
   cues?: CaptionCue[];
 }
 
+export interface ChartDatum {
+  label: string;
+  value: number;
+  color?: string;
+  suffix?: string;
+  highlight?: boolean;
+}
+
+export interface ChartDataObject {
+  title?: string;
+  subtitle?: string;
+  type?: 'bar' | 'line' | 'area' | string;
+  unit?: string;
+  items?: ChartDatum[];
+  data?: ChartDatum[];
+  points?: ChartDatum[];
+}
+
+export type ChartDataSpec = ChartDatum[] | ChartDataObject;
+
+export interface VsSideSpec {
+  title: string;
+  badge?: string;
+  accent?: string;
+  points?: string[];
+  items?: string[];
+  highlight?: string;
+  metric?: string;
+}
+
+export type VsDataSpec =
+  | {
+      left: VsSideSpec;
+      right: VsSideSpec;
+      vsLabel?: string;
+      verdict?: string;
+      winner?: 'left' | 'right' | string;
+    }
+  | {
+      leftTitle?: string;
+      rightTitle?: string;
+      leftLabel?: string;
+      rightLabel?: string;
+      leftPoints?: string[];
+      rightPoints?: string[];
+      leftBadge?: string;
+      rightBadge?: string;
+      vsLabel?: string;
+      verdict?: string;
+      winner?: 'left' | 'right' | string;
+    };
+
+export type CodeSnippetSpec =
+  | string
+  | {
+      code?: string;
+      lines?: string[];
+      language?: string;
+      filename?: string;
+      highlightLines?: number[];
+      output?: string;
+    };
+
+export type TimelineStepSpec =
+  | string
+  | {
+      title: string;
+      label?: string;
+      detail?: string;
+      description?: string;
+      time?: string;
+      step?: string;
+      status?: 'done' | 'active' | 'pending' | string;
+    };
+
 export interface SceneBeat {
   id?: string;
   title?: string;
@@ -51,9 +150,26 @@ export interface SceneBeat {
   text?: string;
   start?: number;
   end?: number;
+  duration?: number;
   emotion?: EmotionName | string;
   speaker?: string;
   character?: CharacterId | string;
+  secondaryCharacter?: CharacterId | string;
+  secondarySpeaker?: string;
+  archetype?: SceneArchetype | string;
+  transition?: SceneTransition | string;
+  chartData?: ChartDataSpec;
+  vsData?: VsDataSpec;
+  codeSnippet?: CodeSnippetSpec;
+  timelineSteps?: TimelineStepSpec[];
+  statValue?: string | number;
+  statLabel?: string;
+  brollImage?: string;
+  brollQuery?: string;
+  formula?: string;
+  badge?: string;
+  accentColor?: string;
+  engine?: string;
 }
 
 export interface EmotionStudioProps {

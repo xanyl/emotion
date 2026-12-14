@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "name": "emotion",
   "display_name": "eMotion Video Studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
-  "description": "100% free & open-source multi-engine AI animation and video creation skill for Muse Code, Meta Muse AI, Codex, and /swarm.",
+  "description": "100% free & open-source multi-engine AI animation, Cinema Scene Grammar, YouTube Growth Factory, and daily series automation skill for Muse Code, Meta Muse AI, Codex, and /swarm.",
   "entrypoint": "../SKILL.md",
   "prompt_bundle": "./MUSE_SKILL_PROMPT.md",
   "compat": {
@@ -20,13 +20,18 @@
     ]
   },
   "automation": {
+    "profile": "node bin/emotion.mjs profile",
     "setup_voices": "node bin/emotion.mjs setup-voices",
+    "expand_prompt": "node bin/emotion.mjs expand \"<prompt>\" --out project/manifest.json",
     "zero_touch_run": "node bin/emotion.mjs run <manifest.json> --out <output.mp4>",
+    "youtube_package": "node bin/emotion.mjs youtube <manifest.json> --out <dir>",
+    "series_daily": "node bin/emotion.mjs daily <series.json>",
     "swarm_plan": "node bin/emotion.mjs swarm-plan --manifest <manifest.json>"
   },
   "policy": {
     "zero_paid_apis": true,
     "audio_first_lipsync": true,
+    "native_aspect_only": true,
     "visual_qa_gate": true
   },
   "engines": [
@@ -50,7 +55,8 @@
     "motion-canvas",
     "manim",
     "rive",
-    "swarm-workflow"
+    "swarm-workflow",
+    "youtube-series-automation"
   ],
   "references_dir": "../references",
   "installer": "../scripts/install.mjs"

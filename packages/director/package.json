@@ -1,0 +1,22 @@
+{
+  "name": "@emotion-studio/director",
+  "version": "0.1.0",
+  "description": "Autonomous intent & YouTube retention scriptwriter for eMotion Video Studio (Ollama, OpenAI-compatible, and deterministic offline heuristic expander)",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/intent_director.mjs",
+  "exports": {
+    ".": "./src/intent_director.mjs",
+    "./retention": "./src/retention_rules.mjs",
+    "./cli": "./src/cli.mjs"
+  },
+  "bin": {
+    "emotion-director": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
