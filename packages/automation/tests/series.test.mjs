@@ -184,3 +184,46 @@ test('bin/emotion.mjs CLI profile, expand, and series init|add|list work end-to-
     await fsp.rm(tmpDir, {recursive: true, force: true});
   }
 });
+
+test('drawn_render.mjs falls back cleanly to libx264 when hardware encoder fails without unhandledRejection', async () => {
+  const tmpDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'emotion-drawn-fallback-'));
+  let unhandled = null;
+  const onUnhandled = (reason) => {
+    unhandled = reason;
+  };
+  process.on('unhandledRejection', onUnhandled);
+  try {
+    const {renderDrawnVideo} = await import('../../../bin/drawn_render.mjs');
+    const outMp4 = path.join(tmpDir, 'fallback.mp4');
+    const res = await renderDrawnVideo({
+      engine: 'drawn',
+      out: outMp4,
+      ratio: '9:16',
+      fps: 15,
+      durationSeconds: 1.5,
+      title: 'Fallback Test',
+      encoder: {
+        hardwareAccelerated: true,
+        codec: 'h264_nvenc',
+        ffmpegArgs: ['-c:v', 'broken_nonexistent_encoder_fallback_test'],
+      },
+    });
+    assert.equal(res.ok, true);
+    assert.ok(fs.existsSync(outMp4));
+    assert.equal(unhandled, null);
+
+    const probe = spawnSync(
+      'ffprobe',
+      ['-v', 'error', '-show_entries', 'stream=codec_name,width,height', '-of', 'json', outMp4],
+      {encoding: 'utf8'},
+    );
+    assert.equal(probe.status, 0, probe.stderr);
+    const streams = JSON.parse(probe.stdout).streams;
+    assert.equal(streams[0].codec_name, 'h264');
+    assert.equal(streams[0].width, 1080);
+    assert.equal(streams[0].height, 1920);
+  } finally {
+    process.off('unhandledRejection', onUnhandled);
+    await fsp.rm(tmpDir, {recursive: true, force: true});
+  }
+});

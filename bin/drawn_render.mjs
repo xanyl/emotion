@@ -202,16 +202,45 @@ export async function renderDrawnVideo(options = {}) {
     ffmpeg.stdin.on('error', () => {
       pipeClosed = true;
     });
+    ffmpeg.stdin.on('close', () => {
+      pipeClosed = true;
+    });
 
     const ffmpegDone = new Promise((resolve, reject) => {
-      ffmpeg.on('error', reject);
+      ffmpeg.on('error', (err) => {
+        pipeClosed = true;
+        reject(err);
+      });
       ffmpeg.on('close', (code) => {
+        pipeClosed = true;
         if (code === 0) resolve();
         else reject(new Error(`ffmpeg exited ${code}:\n${ffmpegStderr}`));
       });
     });
+    // Attach an immediate no-op catch so early exit (e.g. broken hw encoder) never triggers unhandledRejection
+    // before the frame loop reaches `await targetDone`.
+    ffmpegDone.catch(() => {});
 
     return {ffmpeg, ffmpegDone, isPipeClosed: () => pipeClosed};
+  };
+
+  const waitForDrainOrClose = (proc, isClosed) => {
+    if (isClosed() || proc.stdin.destroyed) return Promise.resolve();
+    return new Promise((resolve) => {
+      const done = () => {
+        proc.stdin.off('drain', done);
+        proc.stdin.off('close', done);
+        proc.stdin.off('error', done);
+        proc.off('close', done);
+        proc.off('error', done);
+        resolve();
+      };
+      proc.stdin.once('drain', done);
+      proc.stdin.once('close', done);
+      proc.stdin.once('error', done);
+      proc.once('close', done);
+      proc.once('error', done);
+    });
   };
 
   let pipeState = await runPipeAttempt(Boolean(options.encoder?.hardwareAccelerated));
@@ -416,7 +445,7 @@ export async function renderDrawnVideo(options = {}) {
         const pngBuf = canvas.toBuffer('image/png');
         if (!targetFfmpeg.stdin.destroyed && !isClosed()) {
           if (!targetFfmpeg.stdin.write(pngBuf)) {
-            await new Promise((resolve) => targetFfmpeg.stdin.once('drain', resolve));
+            await waitForDrainOrClose(targetFfmpeg, isClosed);
           }
         }
       }

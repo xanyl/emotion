@@ -152,6 +152,64 @@ describe('hardware profiler & encoder selector', () => {
     assert.equal(cpuEnc.hardwareAccelerated, false);
   });
 
+  it('disables nvenc on headless Linux without GPU even when ffmpeg -encoders lists h264_nvenc', () => {
+    const profile = detectHardwareProfile({
+      platform: 'linux',
+      arch: 'x64',
+      cpus: 4,
+      totalMemoryBytes: 16 * GB,
+      freeMemoryBytes: 12 * GB,
+      fsExists: () => false,
+      runCommand: (cmd, args) => {
+        if (cmd === 'nvidia-smi' || cmd === 'lspci') {
+          return { ok: false, stdout: '', stderr: 'not found' };
+        }
+        if (cmd === 'ffmpeg' && args.includes('-encoders')) {
+          return {
+            ok: true,
+            stdout: [
+              ' V....D libx264              libx264 H.264',
+              ' V....D h264_nvenc           NVIDIA NVENC H.264 encoder',
+              ' V....D h264_vaapi           VAAPI H.264 encoder',
+            ].join('\n'),
+            stderr: '',
+          };
+        }
+        return { ok: false, stdout: '', stderr: 'Cannot load libcuda.so.1' };
+      },
+    });
+
+    assert.equal(profile.capabilities.nvenc, false);
+    assert.equal(profile.capabilities.vaapi, false);
+    assert.ok(profile.availableEncoders.includes('h264_nvenc'));
+    const enc = selectVideoEncoder(profile);
+    assert.equal(enc.codec, 'libx264');
+    assert.equal(enc.hardwareAccelerated, false);
+  });
+
+  it('disables nvenc when NVIDIA GPU is present but ffmpeg encoder probe fails (missing libcuda)', () => {
+    const profile = detectHardwareProfile({
+      platform: 'linux',
+      arch: 'x64',
+      cpus: 8,
+      totalMemoryBytes: 16 * GB,
+      freeMemoryBytes: 10 * GB,
+      runCommand: (cmd, args) => {
+        if (cmd === 'nvidia-smi') {
+          return { ok: true, stdout: 'NVIDIA GeForce GTX 1050 Ti, 4096, 3512, 551.86', stderr: '' };
+        }
+        if (cmd === 'ffmpeg' && args.includes('-encoders')) {
+          return { ok: true, stdout: ' V....D libx264\n V....D h264_nvenc\n', stderr: '' };
+        }
+        return { ok: false, stdout: '', stderr: '[h264_nvenc] Cannot load libcuda.so.1' };
+      },
+    });
+
+    assert.equal(profile.capabilities.nvenc, false);
+    const enc = selectVideoEncoder(profile);
+    assert.equal(enc.codec, 'libx264');
+  });
+
   it('runs detectHardwareProfile() on the current host without throwing', () => {
     const live = detectHardwareProfile();
     assert.ok(live.platform);

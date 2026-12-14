@@ -240,13 +240,66 @@ export function detectHardwareProfile(options = {}) {
       driverVersion: null,
     };
 
+  const probeEncoderUsable = (codecArgs) => {
+    if (!ffmpegAvailable || options.skipEncoderProbe === true) return true;
+    const probeRes = runCmd(
+      ffmpegPath,
+      [
+        '-v',
+        'error',
+        '-f',
+        'lavfi',
+        '-i',
+        'color=c=black:s=64x64:d=0.04',
+        ...codecArgs,
+        '-f',
+        'null',
+        '-',
+      ],
+      3000,
+    );
+    return Boolean(probeRes.ok);
+  };
+
   const hasNvidia = gpus.some((g) => g.vendor === 'nvidia');
   const hasAppleVideoToolbox = osFamily === 'macos' && encoderSet.has('h264_videotoolbox');
-  const hasNvenc = encoderSet.has('h264_nvenc') && (hasNvidia || gpus.length === 0);
+  const hasNvenc =
+    encoderSet.has('h264_nvenc') &&
+    hasNvidia &&
+    probeEncoderUsable(['-frames:v', '1', '-c:v', 'h264_nvenc']);
+  const hasVaapiDevice = vaapiDevices.length > 0 || options.assumeVaapiDevice === true;
   const hasVaapi =
     osFamily === 'linux' &&
     encoderSet.has('h264_vaapi') &&
-    (vaapiDevices.length > 0 || options.assumeVaapiDevice === true);
+    hasVaapiDevice &&
+    (options.assumeVaapiDevice === true ||
+      options.skipEncoderProbe === true ||
+      Boolean(
+        ffmpegAvailable &&
+          runCmd(
+            ffmpegPath,
+            [
+              '-v',
+              'error',
+              '-vaapi_device',
+              vaapiDevices[0],
+              '-f',
+              'lavfi',
+              '-i',
+              'color=c=black:s=64x64:d=0.04',
+              '-vf',
+              'format=nv12,hwupload',
+              '-frames:v',
+              '1',
+              '-c:v',
+              'h264_vaapi',
+              '-f',
+              'null',
+              '-',
+            ],
+            3000,
+          ).ok,
+      ));
   const hasQsv = encoderSet.has('h264_qsv') && gpus.some((g) => g.vendor === 'intel');
   const hasAmf = encoderSet.has('h264_amf') && gpus.some((g) => g.vendor === 'amd');
   const hasLibx264 = encoderSet.has('libx264') || ffmpegAvailable;
@@ -388,11 +441,16 @@ export function selectVideoEncoder(profile = {}, preference = 'auto') {
   const remotionConcurrency = computeRemotionConcurrency(profile);
   const { recommendedOllamaModel, ollamaAlternatives } = selectOllamaModels(profile);
 
-  const canNvenc = Boolean(caps.nvenc || available.has('h264_nvenc'));
-  const canVideoToolbox = Boolean(caps.videotoolbox || (profile.osFamily === 'macos' && available.has('h264_videotoolbox')));
-  const canVaapi = Boolean(caps.vaapi || (profile.osFamily === 'linux' && available.has('h264_vaapi') && (profile.vaapiDevices?.length || 0) > 0));
-  const canQsv = Boolean(caps.qsv || available.has('h264_qsv'));
-  const canAmf = Boolean(caps.amf || available.has('h264_amf'));
+  const hasCapsObj = Boolean(profile && typeof profile === 'object' && 'capabilities' in profile && profile.capabilities);
+  const canNvenc = hasCapsObj ? Boolean(caps.nvenc) : available.has('h264_nvenc');
+  const canVideoToolbox = hasCapsObj
+    ? Boolean(caps.videotoolbox)
+    : (profile.osFamily === 'macos' && available.has('h264_videotoolbox'));
+  const canVaapi = hasCapsObj
+    ? Boolean(caps.vaapi)
+    : (profile.osFamily === 'linux' && available.has('h264_vaapi') && (profile.vaapiDevices?.length || 0) > 0);
+  const canQsv = hasCapsObj ? Boolean(caps.qsv) : available.has('h264_qsv');
+  const canAmf = hasCapsObj ? Boolean(caps.amf) : available.has('h264_amf');
 
   let codec = fallbackCodec;
   let ffmpegArgs = [...fallbackArgs];
