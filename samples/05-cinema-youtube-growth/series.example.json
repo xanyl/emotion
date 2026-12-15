@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "seriesName": "AI Architecture",
+  "slug": "ai-architecture",
+  "description": "Curated YouTube explainer series: AI Architecture",
+  "cast": [
+    "nova",
+    "atlas"
+  ],
+  "speaker": "nova",
+  "character": "nova",
+  "visualStyle": "cinema-dark",
+  "engine": "remotion",
+  "ratio": "16:9",
+  "fps": 30,
+  "youtubePlaylistUrl": "https://youtube.com/@emotionstudio/playlists",
+  "outboxDir": "outbox",
+  "createdAt": "2026-12-15T16:02:06.324Z",
+  "episodes": [
+    {
+      "id": "ep-01",
+      "number": 1,
+      "title": "attention transformers",
+      "prompt": "attention transformers",
+      "status": "done",
+      "outDir": "outbox/2026-12-15-ep01-attention-transformers",
+      "createdAt": "2026-12-15T16:02:06.457Z",
+      "completedAt": "2026-12-15T16:05:54.535Z",
+      "error": null,
+      "artifacts": {
+        "manifest": "outbox/2026-12-15-ep01-attention-transformers/manifest.json",
+        "video16x9": "outbox/2026-12-15-ep01-attention-transformers/final-16x9.mp4",
+        "short9x16": "outbox/2026-12-15-ep01-attention-transformers/short-9x16.mp4",
+        "thumbnail": "outbox/2026-12-15-ep01-attention-transformers/thumbnail.png",
+        "metadataJson": "outbox/2026-12-15-ep01-attention-transformers/youtube-metadata.json",
+        "metadataMd": "outbox/2026-12-15-ep01-attention-transformers/youtube-metadata.md",
+        "qaReport": "outbox/2026-12-15-ep01-attention-transformers/qa/qa-report.json",
+        "contactSheet": "outbox/2026-12-15-ep01-attention-transformers/qa/contact-sheet.png"
+      }
+    },
+    {
+      "id": "ep-02",
+      "number": 2,
+      "title": "why rockets use stages",
+      "prompt": "why rockets use stages",
+      "status": "pending",
+      "outDir": null,
+      "createdAt": "2026-12-15T16:02:06.590Z",
+      "completedAt": null,
+      "error": null
+    }
+  ]
+}

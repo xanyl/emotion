@@ -12,11 +12,11 @@
 
 ## Showcase Samples (100% Free & Offline Rendered)
 
-| 1. Drawn Rig & Multi-Speaker Lip-Sync (`16:9`) | 2. Native Portrait Remotion + Lottie + Rive (`9:16`) | 3. Hybrid Motion Canvas + Manim CE (`16:9`) |
-| :---: | :---: | :---: |
-| ![Sample 01 Preview](samples/01-emotion-rig-lipsync/preview.gif) | ![Sample 02 Preview](samples/02-remotion-lottie-motion/preview.gif) | ![Sample 03 Preview](samples/03-manim-motioncanvas-explainer/preview.gif) |
-| Kokoro `nova`/`atlas`/`spark` · `CharacterRig2D` · Line Boil · `-16.3 LUFS` | Remotion v4 · `@remotion/lottie` · `OpenStateMachine` · `-16.3 LUFS` | Motion Canvas v3 + Manim CE v0.22 · `sage`/`nova` · `-16.1 LUFS` |
-| [Watch MP4](samples/01-emotion-rig-lipsync/out/final.mp4) · [QA Sheet](samples/01-emotion-rig-lipsync/out/qa/contact-sheet.png) | [Watch MP4](samples/02-remotion-lottie-motion/out/final.mp4) · [QA Sheet](samples/02-remotion-lottie-motion/out/qa/contact-sheet.png) | [Watch MP4](samples/03-manim-motioncanvas-explainer/out/final.mp4) · [QA Sheet](samples/03-manim-motioncanvas-explainer/out/qa/contact-sheet.png) |
+| 1. Drawn Rig & Multi-Speaker Lip-Sync (`16:9`) | 2. Native Portrait Remotion + Lottie + Rive (`9:16`) | 3. Hybrid Motion Canvas + Manim CE (`16:9`) | 5. eMotion v3 Cinema + YouTube Growth (`16:9` & `9:16`) |
+| :---: | :---: | :---: | :---: |
+| ![Sample 01 Preview](samples/01-emotion-rig-lipsync/preview.gif) | ![Sample 02 Preview](samples/02-remotion-lottie-motion/preview.gif) | ![Sample 03 Preview](samples/03-manim-motioncanvas-explainer/preview.gif) | ![Sample 05 Preview](samples/05-cinema-youtube-growth/preview.gif) |
+| Kokoro `nova`/`atlas`/`spark` · `CharacterRig2D` · Line Boil · `-16.3 LUFS` | Remotion v4 · `@remotion/lottie` · `OpenStateMachine` · `-16.3 LUFS` | Motion Canvas v3 + Manim CE v0.22 · `sage`/`nova` · `-16.1 LUFS` | All 10 Cinema Scenes (`ManimMathScene` + `MotionDiagramScene`) · Thumbnail + `9:16` Short · `-16.3 LUFS` |
+| [Watch MP4](samples/01-emotion-rig-lipsync/out/final.mp4) · [QA Sheet](samples/01-emotion-rig-lipsync/out/qa/contact-sheet.png) | [Watch MP4](samples/02-remotion-lottie-motion/out/final.mp4) · [QA Sheet](samples/02-remotion-lottie-motion/out/qa/contact-sheet.png) | [Watch MP4](samples/03-manim-motioncanvas-explainer/out/final.mp4) · [QA Sheet](samples/03-manim-motioncanvas-explainer/out/qa/contact-sheet.png) | [Thumbnail](samples/05-cinema-youtube-growth/thumbnail.png) · [Short GIF](samples/05-cinema-youtube-growth/short-preview.gif) · [YouTube SEO](samples/05-cinema-youtube-growth/youtube-metadata.md) · [QA Sheet](samples/05-cinema-youtube-growth/qa-contact-sheet.png) |
 
 See [`samples/README.md`](samples/README.md), browse the [Live Showcase Page](https://xanyl.github.io/emotion/), or download standalone assets from the [v0.1.0 Release](https://github.com/xanyl/emotion/releases/tag/v0.1.0).
 
@@ -26,7 +26,7 @@ flowchart LR
   D --> A["Offline Multi-Speaker TTS (Kokoro / Piper / say / SAPI)"]
   A --> V["Preston Blair Visemes + Word Captions + Retention SFX & -16 LUFS Mix"]
   V --> E{"Cinema Scene & Engine Router"}
-  E --> E1["Remotion 8 Cinema Archetypes + WordHighlightCaptions"]
+  E --> E1["Remotion 10 Cinema Archetypes + WordHighlightCaptions"]
   E --> E2["Drawn + 2-Bone IK / Rive"]
   E --> E3["Motion Canvas + Manim CE"]
   E1 & E2 & E3 --> Y["YouTube Growth Factory (16:9 + 9:16 Short + 1280x720 Thumb + SEO)"]
@@ -108,6 +108,9 @@ node bin/emotion.mjs series init ./series.json --name "Space Bites" --cast "nova
 node bin/emotion.mjs series add ./series.json --prompt "black holes"
 node bin/emotion.mjs series list ./series.json
 node bin/emotion.mjs daily ./series.json
+
+# Launch the zero-dependency Local Studio Dashboard (Outbox Inspector, Hardware Telemetry & Rig Workbench)
+node bin/emotion.mjs preview --series ./series.json --outbox ./outbox
 ```
 
 Schedule daily unattended runs across every OS:
@@ -124,10 +127,10 @@ Schedule daily unattended runs across every OS:
 | **Intent & Retention Director** | `packages/director/` (`emotion expand`), local Ollama (`qwen2.5:3b`/`deepseek-r1`/`qwen2.5:14b`), deterministic heuristic fallback | Free / Offline |
 | **Voiceover & Word Lip-Sync** | Kokoro-ONNX v1.0, Piper ONNX, macOS `say`, Windows PowerShell SAPI, `espeak-ng`, NumPy/SciPy spectral visemes + `cue.words` | Free / Offline |
 | **Sound Design & Mastering** | NumPy/SciPy Foley + YouTube retention SFX (`riser`, `swoosh_hit`, `type_tick`, `boom_sub`, `ui_click`), auto-ducking, `-16 LUFS` `loudnorm` | Free / Offline |
-| **Cinema Scene Grammar** | Remotion OSS 8 scene components (`hook_kinetic`, `dialogue_stage`, `data_chart`, `vs_split`, `code_terminal`, `timeline_flow`, `callout_stat`, `broll_kenburns`), `WordHighlightCaptions` | Free / OSS |
+| **Cinema Scene Grammar** | Remotion OSS **10** scene components (`hook_kinetic`, `dialogue_stage`, `data_chart`, `vs_split`, `code_terminal`, `timeline_flow`, `callout_stat`, `broll_kenburns`, `ManimMathScene` with `formula`/`curveType`/`variables`, `MotionDiagramScene` with `nodes`/`edges`), `WordHighlightCaptions` | Free / OSS |
 | **2D Motion, Rigs & Drawn** | `@napi-rs/canvas`, pure JS springs/easings/2-bone IK, `CharacterRig2D` (`nova`, `chalk`, `bit`), seeded line boil, Wikimedia/Iconify fetcher | Free / OSS |
 | **Diagram & Math Explainers** | Motion Canvas (`@motion-canvas/core`, `@motion-canvas/2d`), Manim CE (`manim`, `tectonic`), `@rive-app/canvas` + `OpenStateMachine` | Free / OSS |
-| **YouTube Growth Factory** | `@napi-rs/canvas` `1280x720` thumbnails, SEO metadata/chapters, native `9:16` Shorts (`shorts_extractor.mjs`), curated `series.json` runner | Free / OSS |
+| **YouTube Growth Factory** | `@napi-rs/canvas` `1280x720` thumbnails, SEO metadata/chapters/`pinnedComment` CTA/`shortsPitch`, native `9:16` Shorts (`shorts_extractor.mjs`), curated `series.json` + `emotion preview` Studio Dashboard | Free / OSS |
 | **Hardware & Visual QA** | `hardware.mjs` (`h264_nvenc` / `h264_videotoolbox` / `h264_vaapi` / `libx264`), `ffprobe`, `ebur128`, Sharp pixel checks, `contact-sheet.png` | Free / OSS |
 
 ---
@@ -171,6 +174,8 @@ Explore the end-to-end showcase projects and verified QA artifacts under `sample
 - **`samples/01-emotion-rig-lipsync/`** — Hand-drawn / `CharacterRig2D` dialogue showcase with multi-speaker expressive voiceover, Preston Blair lip-sync, line boil, procedural Foley, and Visual QA contact sheet.
 - **`samples/02-remotion-lottie-motion/`** — Remotion composition combining spring kinetic typography, procedural `@remotion/lottie` graphics, Rive/OpenStateMachine badge reactions, synced captions, and `16:9` / `9:16` framing.
 - **`samples/03-manim-motioncanvas-explainer/`** — Hybrid STEM & architecture explainer combining Manim CE equations/vectors with Motion Canvas sequential diagrams, auto-ducked procedural bed, and full Visual QA report.
+- **`samples/04-attention-explainer/`** — Hybrid Motion Canvas + Manim CE transformer attention explainer with Kokoro-ONNX voices and Visual QA verification.
+- **`samples/05-cinema-youtube-growth/`** — Flagship eMotion v3 Cinema Scene + YouTube Growth Factory showcase generated end to end via `series init` → `series add "attention transformers"` → `daily`, featuring all 10 Remotion scene components (`ManimMathScene`, `MotionDiagramScene`, etc.), `1280x720` thumbnail, `pinnedComment` SEO metadata, native `9:16` Short preview, and Visual QA contact sheet.
 
 ---
 
@@ -186,20 +191,21 @@ Explore the end-to-end showcase projects and verified QA artifacts under `sample
 
 ```text
 emotion/
-├── bin/emotion.mjs                 # Unified CLI (doctor, profile, expand, run, youtube, series, daily, render, qa, swarm-plan)
+├── bin/emotion.mjs                 # Unified CLI (doctor, profile, expand, youtube, series, daily, preview, render, run, qa, swarm-plan)
+├── bin/preview_server.mjs          # Zero-dependency Local Studio Dashboard (Outbox Inspector, /api/profile, Rig Workbench)
 ├── install.sh                      # One-command installer for Codex, Muse AI, Gemini/Antigravity, Claude, DeepSeek
 ├── scripts/                        # Daily schedulers: schedule-windows.ps1, schedule-linux.sh, schedule-macos.sh
 ├── packages/
 │   ├── core/                       # Easing, springs, Camera2D, CharacterRig2D, drawn, Lottie, Rive, hardware.mjs, assets_fetcher.mjs
 │   ├── director/                   # Autonomous Intent & Retention Director (expandPromptToManifest, 10 Cinema archetypes)
 │   ├── audio/                      # Kokoro/Piper/say/SAPI TTS, word-level captions, visemes, retention SFX, -16 LUFS mix
-│   ├── remotion-studio/            # Remotion OSS Cinema Scenes (8 archetypes + WordHighlightCaptions + transitions)
+│   ├── remotion-studio/            # Remotion OSS Cinema Scenes (10 archetypes incl. ManimMathScene & MotionDiagramScene + WordHighlightCaptions)
 │   ├── motion-canvas-studio/       # Motion Canvas scenes + deterministic headless frame exporter
 │   ├── manim-studio/               # Manim CE math/vector scenes + FFmpeg audio/caption muxer
-│   ├── youtube/                    # 1280x720 thumbnail.png, youtube-metadata.{json,md}, native 9:16 Shorts extractor
-│   ├── automation/                 # Curated series.json manager + daily autonomous episode runner
+│   ├── youtube/                    # 1280x720 thumbnail.png, youtube-metadata.{json,md} (pinnedComment SEO), native 9:16 Shorts extractor
+│   ├── automation/                 # Curated series.json manager, outbox inspector & daily autonomous episode runner
 │   └── qa/                         # ffprobe, ebur128 loudness, blank/freeze pixel checks, contact-sheet generator
-├── samples/                        # 3 showcase projects with rendered MP4s & Visual QA contact sheets
+├── samples/                        # 5 showcase projects with rendered previews, YouTube packs & Visual QA contact sheets
 ├── skills/emotion/                 # Portable Agent Skill (Codex, Muse AI, Gemini/Antigravity, Claude, DeepSeek)
 ├── AGENTS.md                       # Codex / agent engineering contract
 ├── CLAUDE.md                       # Claude Code instructions

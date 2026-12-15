@@ -57,6 +57,8 @@ export const VALID_SPEAKERS = ['nova', 'atlas', 'narrator', 'sage', 'spark'];
 export const VALID_CHARACTERS = ['nova', 'chalk', 'bit'];
 export const VALID_RATIOS = ['16:9', '9:16'];
 export const VALID_MOODS = ['auto', 'ambient_pad', 'curious_pluck', 'upbeat_pulse', 'calm_chords'];
+export const VALID_CURVE_TYPES = ['exponential', 'logarithm', 'sine', 'parabola', 'logistic'];
+export const VALID_NODE_ROLES = ['input', 'process', 'core', 'output', 'feedback'];
 
 export const COLD_OPEN_MAX_SECONDS = 5.0;
 export const BEAT_MIN_SECONDS = 2.5;
@@ -180,6 +182,335 @@ function normalizeSfxList(sfxList, archetype) {
   return cleaned.length > 0 ? cleaned : defaultByArchetype[archetype] || [{ name: 'swoosh_hit', time: 0.0, intensity: 0.7 }];
 }
 
+const KNOWN_FORMULA_VARIABLES = new Map([
+  ['r_s', 'Horizon radius'],
+  ['G', 'Gravity constant'],
+  ['M', 'Core mass'],
+  ['c', 'Speed of light'],
+  ['Δv', 'Velocity budget'],
+  ['I_sp', 'Engine efficiency'],
+  ['g₀', 'Surface gravity'],
+  ['m₀', 'Wet liftoff mass'],
+  ['m_f', 'Dry empty mass'],
+  ['Q', 'Query vector'],
+  ['K', 'Key matrix'],
+  ['V', 'Value payload'],
+  ['d_k', 'Head dimension'],
+  ['P', 'Initial principal'],
+  ['r', 'Growth rate'],
+  ['n', 'Periods per year'],
+  ['t', 'Elapsed time'],
+  ['A', 'Amplitude / Value'],
+  ['T', 'Cycle period'],
+  ['B', 'Baseline offset'],
+  ['LTV', 'Lifetime value'],
+  ['ARPU', 'Monthly revenue'],
+  ['Churn', 'Drop-off rate'],
+  ['h', 'Hit probability'],
+  ['V₀', 'Initial value'],
+  ['i', 'Inflation rate'],
+  ['α', '|0⟩ amplitude'],
+  ['β', '|1⟩ amplitude'],
+  ['λ', 'Decay rate'],
+  ['ω', 'Angular frequency'],
+  ['x', 'Input driver'],
+]);
+
+function inferCurveType(text) {
+  const s = String(text || '').toLowerCase();
+  if (/\bln\b|\blog\b|logarithm|entropy|decibel|tsiolkovsky|binary search|b-tree|cache/.test(s)) {
+    return 'logarithm';
+  }
+  if (/\bsin\b|\bcos\b|wave|oscillat|circadian|ultradian|sleep|frequency|photon|qubit|superposition|acoust|harmon/.test(s)) {
+    return 'sine';
+  }
+  if (/\bsoftmax\b|logistic|sigmoid|carrying capacity|saturation|s-curve|adoption|churn|ltv|crispr|enzyme|attention/.test(s)) {
+    return 'logistic';
+  }
+  if (/\^2|²|parabola|quadratic|gravity|schwarzschild|kinetic|escape|inverse square|horizon|orbit/.test(s)) {
+    return 'parabola';
+  }
+  if (/exponential|compound|interest|inflation|decay|half-life|e\^|\^\s*t|\*\*|doubling/.test(s)) {
+    return 'exponential';
+  }
+  return 'logistic';
+}
+
+function defaultAxisLabelsForCurve(curveType) {
+  switch (curveType) {
+    case 'logarithm':
+      return { x: 'Scale Ratio (x)', y: 'Log Gain' };
+    case 'sine':
+      return { x: 'Phase / Time (t)', y: 'Wave Amplitude' };
+    case 'parabola':
+      return { x: 'Input Radius (x)', y: 'Quadratic Curvature' };
+    case 'exponential':
+      return { x: 'Time Horizon (t)', y: 'Compound Output' };
+    case 'logistic':
+    default:
+      return { x: 'Signal / Effort (x)', y: 'System Yield' };
+  }
+}
+
+function defaultFormulaForCurve(curveType) {
+  switch (curveType) {
+    case 'logarithm':
+      return 'y = k · ln(x / x₀)';
+    case 'sine':
+      return 'y(t) = A · sin(2πt / T) + B';
+    case 'parabola':
+      return 'y(x) = a · x² + c';
+    case 'exponential':
+      return 'A(t) = P · (1 + r)^t';
+    case 'logistic':
+    default:
+      return 'S(t) = K / (1 + e^(-r(t - t₀)))';
+  }
+}
+
+function extractVariablesFromFormula(formula, curveType) {
+  const f = String(formula || '');
+  const found = [];
+  const seen = new Set();
+
+  for (const [sym, label] of KNOWN_FORMULA_VARIABLES.entries()) {
+    if (f.includes(sym) && !seen.has(sym)) {
+      seen.add(sym);
+      found.push({ symbol: sym, label, highlight: found.length === 0 });
+      if (found.length >= 4) break;
+    }
+  }
+
+  if (found.length >= 2) return found;
+
+  const fallbackByCurve = {
+    logarithm: [
+      { symbol: 'x', label: 'Input ratio', highlight: true },
+      { symbol: 'k', label: 'Scaling constant', highlight: false },
+      { symbol: 'y', label: 'Diminishing gain', highlight: false },
+    ],
+    sine: [
+      { symbol: 'T', label: 'Cycle period', highlight: true },
+      { symbol: 'A', label: 'Peak amplitude', highlight: false },
+      { symbol: 't', label: 'Elapsed time', highlight: false },
+    ],
+    parabola: [
+      { symbol: 'x', label: 'Primary variable', highlight: true },
+      { symbol: 'a', label: 'Curvature gain', highlight: false },
+      { symbol: 'y', label: 'Squared response', highlight: false },
+    ],
+    exponential: [
+      { symbol: 't', label: 'Time in exponent', highlight: true },
+      { symbol: 'r', label: 'Compounding rate', highlight: false },
+      { symbol: 'P', label: 'Starting base', highlight: false },
+    ],
+    logistic: [
+      { symbol: 'r', label: 'Growth steepness', highlight: true },
+      { symbol: 'K', label: 'Carrying limit', highlight: false },
+      { symbol: 't₀', label: 'Inflection point', highlight: false },
+    ],
+  };
+
+  return fallbackByCurve[curveType] || fallbackByCurve.logistic;
+}
+
+function normalizeVariablesList(rawVars, formula, curveType) {
+  if (Array.isArray(rawVars) && rawVars.length > 0) {
+    const normalized = [];
+    for (const item of rawVars) {
+      if (typeof item === 'string') {
+        const parts = item.split(/[:=\-–]/);
+        const symbol = String(parts[0] || '').trim();
+        const label = String(parts.slice(1).join(' ') || symbol).trim();
+        if (symbol) normalized.push({ symbol, label, highlight: normalized.length === 0 });
+      } else if (item && typeof item === 'object') {
+        const symbol = String(item.symbol || item.sym || item.name || '').trim();
+        const label = String(item.label || item.meaning || item.description || symbol).trim();
+        if (symbol) {
+          normalized.push({
+            symbol,
+            label,
+            highlight: Boolean(item.highlight),
+          });
+        }
+      }
+    }
+    if (normalized.length > 0) {
+      if (!normalized.some((v) => v.highlight)) {
+        normalized[0].highlight = true;
+      }
+      return normalized.slice(0, 4);
+    }
+  }
+  return extractVariablesFromFormula(formula, curveType);
+}
+
+function buildDefaultDerivationSteps(formula, curveType, topicTitle) {
+  const byCurve = {
+    logarithm: [
+      `Start with the governing relation ${formula}`,
+      'Early ratio gains jump steeply before flattening',
+      `Optimize the ratio to maximize ${topicTitle || 'output'}`,
+    ],
+    sine: [
+      `Model periodic oscillation via ${formula}`,
+      'Period T locks the rise-and-fall rhythm',
+      'Align action with crests instead of fighting dips',
+    ],
+    parabola: [
+      `Relate curvature quadratically via ${formula}`,
+      'Doubling the input multiplies response fourfold',
+      'Pinpoint the threshold where curvature dominates',
+    ],
+    exponential: [
+      `Compound each step using ${formula}`,
+      'Early growth looks flat before the knee bends',
+      'Uninterrupted time in the exponent drives scale',
+    ],
+    logistic: [
+      `Track constrained growth via ${formula}`,
+      'Feedback accelerates past the inflection point',
+      'System stabilizes smoothly at capacity K',
+    ],
+  };
+  return byCurve[curveType] || byCurve.logistic;
+}
+
+function normalizeManimMathProps(scene, topicTitle) {
+  const rawFormula = String(scene.formula || '').trim();
+  const isPlaceholderFormula = !rawFormula || /^(tbd|placeholder|formula|none|n\/a)$/i.test(rawFormula);
+  const rawCurve = String(scene.curveType || '').toLowerCase().trim();
+  const inferredCurve = inferCurveType(`${rawFormula} ${scene.title || ''} ${scene.subtitle || ''} ${topicTitle || ''}`);
+  const curveType = VALID_CURVE_TYPES.includes(rawCurve) ? rawCurve : inferredCurve;
+  const formula = isPlaceholderFormula ? defaultFormulaForCurve(curveType) : rawFormula;
+  const variables = normalizeVariablesList(scene.variables, formula, curveType);
+
+  const rawSteps = Array.isArray(scene.derivationSteps) && scene.derivationSteps.length > 0
+    ? scene.derivationSteps
+    : Array.isArray(scene.bullets) && scene.bullets.length > 0
+      ? scene.bullets
+      : null;
+  const derivationSteps = rawSteps
+    ? rawSteps.map((s) => String(s || '').trim()).filter(Boolean).slice(0, 4)
+    : buildDefaultDerivationSteps(formula, curveType, topicTitle);
+
+  const axisLabels =
+    scene.axisLabels && typeof scene.axisLabels === 'object' && scene.axisLabels.x && scene.axisLabels.y
+      ? { x: String(scene.axisLabels.x).trim(), y: String(scene.axisLabels.y).trim() }
+      : defaultAxisLabelsForCurve(curveType);
+
+  return {
+    manimScene: scene.manimScene || 'EmotionShowcaseScene',
+    formula,
+    curveType,
+    variables,
+    derivationSteps: derivationSteps.length > 0 ? derivationSteps : buildDefaultDerivationSteps(formula, curveType, topicTitle),
+    axisLabels,
+  };
+}
+
+function normalizeMotionDiagramProps(scene, topicTitle, fallbackSteps) {
+  const rawNodes = Array.isArray(scene.nodes) ? scene.nodes : [];
+  const nodes = [];
+  const usedIds = new Set();
+
+  for (let i = 0; i < rawNodes.length; i++) {
+    const n = rawNodes[i];
+    if (!n || typeof n !== 'object') continue;
+    const baseId = String(n.id || `node-${i + 1}`).trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-') || `node-${i + 1}`;
+    const id = usedIds.has(baseId) ? `${baseId}-${i + 1}` : baseId;
+    usedIds.add(id);
+    const label = String(n.label || n.title || `Stage ${i + 1}`).trim();
+    const sublabel = String(n.sublabel || n.detail || n.description || '').trim();
+    const defaultRole = i === 0 ? 'input' : i === rawNodes.length - 1 ? 'output' : i === 1 ? 'core' : 'process';
+    const rawRole = String(n.role || '').toLowerCase().trim();
+    const role = VALID_NODE_ROLES.includes(rawRole) ? rawRole : defaultRole;
+    nodes.push({ id, label, ...(sublabel ? { sublabel } : {}), role });
+  }
+
+  if (nodes.length < 2) {
+    const sourceSteps =
+      Array.isArray(fallbackSteps) && fallbackSteps.length > 0
+        ? fallbackSteps
+        : Array.isArray(scene.steps) && scene.steps.length > 0
+          ? scene.steps
+          : Array.isArray(scene.bullets) && scene.bullets.length > 0
+            ? scene.bullets
+            : null;
+
+    nodes.length = 0;
+    usedIds.clear();
+
+    if (sourceSteps) {
+      sourceSteps.slice(0, 5).forEach((st, idx, arr) => {
+        const obj = typeof st === 'string' ? { title: st, detail: '' } : st || {};
+        const id = `stage-${idx + 1}`;
+        usedIds.add(id);
+        const role = idx === 0 ? 'input' : idx === arr.length - 1 ? 'output' : idx === 1 ? 'core' : 'process';
+        nodes.push({
+          id,
+          label: String(obj.label || obj.title || `Stage ${idx + 1}`).trim(),
+          sublabel: String(obj.sublabel || obj.detail || obj.description || '').trim() || `${topicTitle || 'System'} step`,
+          role,
+        });
+      });
+    } else {
+      const cleanTopic = String(topicTitle || 'System').trim();
+      nodes.push(
+        { id: 'trigger', label: 'Input Signal', sublabel: `${cleanTopic} trigger`, role: 'input' },
+        { id: 'mechanism', label: 'Core Engine', sublabel: 'Constraint & routing', role: 'core' },
+        { id: 'amplify', label: 'Feedback Loop', sublabel: 'Nonlinear gain', role: 'process' },
+        { id: 'outcome', label: 'System Output', sublabel: 'Measurable shift', role: 'output' },
+      );
+      nodes.forEach((n) => usedIds.add(n.id));
+    }
+  }
+
+  const rawEdges = Array.isArray(scene.edges) ? scene.edges : [];
+  const edges = [];
+  for (const e of rawEdges) {
+    if (!e || typeof e !== 'object') continue;
+    const from = String(e.from || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-');
+    const to = String(e.to || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-');
+    if (usedIds.has(from) && usedIds.has(to) && from !== to) {
+      edges.push({
+        from,
+        to,
+        label: String(e.label || 'feeds').trim(),
+      });
+    }
+  }
+
+  if (edges.length === 0) {
+    const defaultLabels = ['triggers', 'transforms', 'drives', 'loops'];
+    for (let i = 0; i < nodes.length - 1; i++) {
+      edges.push({
+        from: nodes[i].id,
+        to: nodes[i + 1].id,
+        label: defaultLabels[i % defaultLabels.length],
+      });
+    }
+    if (nodes.length >= 3) {
+      edges.push({
+        from: nodes[nodes.length - 1].id,
+        to: nodes[1].id,
+        label: 'feedback',
+      });
+    }
+  }
+
+  const timelineSteps =
+    Array.isArray(fallbackSteps) && fallbackSteps.length > 0
+      ? fallbackSteps
+      : nodes.slice(0, 4).map((n, idx) => ({
+          step: String(idx + 1).padStart(2, '0'),
+          title: n.label,
+          detail: n.sublabel || n.role,
+        }));
+
+  return { nodes, edges, timelineSteps };
+}
+
 function defaultArchetypeProps(archetype, scene, topicTitle) {
   const title = scene.title || topicTitle || 'Key Insight';
   const props = {};
@@ -238,7 +569,7 @@ function defaultArchetypeProps(archetype, scene, topicTitle) {
         };
   }
 
-  if (archetype === 'timeline_flow' || archetype === 'motion_diagram') {
+  if (archetype === 'timeline_flow') {
     props.timelineSteps = Array.isArray(scene.timelineSteps) && scene.timelineSteps.length > 0
       ? scene.timelineSteps
       : [
@@ -246,6 +577,13 @@ function defaultArchetypeProps(archetype, scene, topicTitle) {
           { step: '02', title: 'Cascade', detail: 'Rapid amplification' },
           { step: '03', title: 'Outcome', detail: 'Measurable shift' },
         ];
+  }
+
+  if (archetype === 'motion_diagram') {
+    const diagramProps = normalizeMotionDiagramProps(scene, topicTitle, scene.timelineSteps);
+    props.nodes = diagramProps.nodes;
+    props.edges = diagramProps.edges;
+    props.timelineSteps = diagramProps.timelineSteps;
   }
 
   if (archetype === 'callout_stat') {
@@ -261,8 +599,7 @@ function defaultArchetypeProps(archetype, scene, topicTitle) {
   }
 
   if (archetype === 'manim_math') {
-    props.manimScene = scene.manimScene || 'EmotionShowcaseScene';
-    props.formula = scene.formula || 'f(t) = A · e^(-λt) · cos(ωt)';
+    Object.assign(props, normalizeManimMathProps(scene, topicTitle));
   }
 
   return props;
@@ -273,6 +610,45 @@ function formatTimestampMmSs(seconds) {
   const mm = String(Math.floor(s / 60)).padStart(2, '0');
   const ss = String(s % 60).padStart(2, '0');
   return `${mm}:${ss}`;
+}
+
+export function sanitizeHeadline(text) {
+  let out = String(text || '').replace(/\s+/g, ' ').trim();
+  // Collapse accidental repeated interrogatives ("Why Why ...", "How How ...")
+  out = out.replace(/\b(why|how|what|when|where)\s+\1\b/gi, '$1');
+  // Avoid awkward "About Why/How ..." phrasing
+  out = out.replace(/\babout\s+(why|how|what)\b/gi, '$1');
+  return out;
+}
+
+function buildDefaultYoutubeTitles(topicTitle, baseTitle, totalDuration) {
+  const cleanTopic = sanitizeHeadline(topicTitle);
+  const cleanBase = sanitizeHeadline(baseTitle || cleanTopic);
+  const isInterrogative = /^(why|how|what|when|where)\b/i.test(cleanTopic);
+  const strippedCopula = cleanTopic.replace(/^(what\s+is|what\s+are|what's)\s+/i, '').trim();
+  const hasCopulaNoun = strippedCopula !== cleanTopic && strippedCopula.length > 0;
+
+  if (hasCopulaNoun) {
+    return [
+      `${cleanBase} (${Math.round(totalDuration)}s Breakdown)`,
+      `The Hidden Mechanism Driving ${strippedCopula}`,
+      `Why Most People Misread ${strippedCopula}`,
+    ];
+  }
+
+  if (isInterrogative) {
+    return [
+      cleanBase !== cleanTopic ? cleanBase : `${cleanTopic} (${Math.round(totalDuration)}s Breakdown)`,
+      `What Most Explanations Miss: ${cleanTopic}`,
+      `${cleanTopic} — Explained Visually`,
+    ];
+  }
+
+  return [
+    cleanBase !== cleanTopic ? cleanBase : `How ${cleanTopic} Actually Works`,
+    `The Hidden Rule Behind ${cleanTopic}`,
+    `Why Most People Misread ${cleanTopic}`,
+  ];
 }
 
 /**
@@ -396,30 +772,23 @@ export function enforceRetentionRules(rawManifest, opts = {}) {
       };
 
   // Build YouTube SEO seed
-  const baseTitle = String(rawManifest.title || topicTitle).trim();
+  const baseTitle = sanitizeHeadline(rawManifest.title || topicTitle);
   const chapters = scenes.map((sc) => ({
     time: formatTimestampMmSs(sc.start),
     seconds: sc.start,
     title: sc.title,
   }));
 
-  const cleanSubject = topicTitle.replace(/^(why|how|what|when|where)\s+/i, '').trim() || topicTitle;
-  const isInterrogative = /^(why|how|what|when|where)\b/i.test(topicTitle);
-  const defaultTitles = [
-    `${baseTitle} — Explained in ${Math.round(totalDuration)} Seconds`,
-    isInterrogative
-      ? `What Nobody Tells You: ${topicTitle}`
-      : `Why Nobody Tells You This About ${cleanSubject}`,
-    `The Hidden Truth Behind ${cleanSubject}`,
-  ];
+  const defaultTitles = buildDefaultYoutubeTitles(topicTitle, baseTitle, totalDuration);
   const ytSeed = rawManifest.youtube && typeof rawManifest.youtube === 'object'
     ? rawManifest.youtube
     : {};
 
   const youtube = {
-    titles: Array.isArray(ytSeed.titles) && ytSeed.titles.length >= 3
+    titles: (Array.isArray(ytSeed.titles) && ytSeed.titles.length >= 3
       ? ytSeed.titles.slice(0, 3)
-      : defaultTitles,
+      : defaultTitles
+    ).map((t) => sanitizeHeadline(t)),
     description:
       ytSeed.description ||
       `${baseTitle}\n\nChapters:\n${chapters.map((c) => `${c.time} ${c.title}`).join('\n')}`,
@@ -524,6 +893,30 @@ export function validateRetentionManifest(manifest) {
       if (line.length > maxCaptionLineLength) maxCaptionLineLength = line.length;
       if (line.length > MAX_CAPTION_CHARS_PER_LINE) {
         issues.push(`Scene ${sc.id || i + 1} caption line exceeds ${MAX_CAPTION_CHARS_PER_LINE} chars (${line.length})`);
+      }
+    }
+
+    if (sc.archetype === 'manim_math') {
+      if (!sc.formula || !String(sc.formula).trim()) {
+        issues.push(`Scene ${sc.id || i + 1} (manim_math) missing formula`);
+      }
+      if (!VALID_CURVE_TYPES.includes(sc.curveType)) {
+        issues.push(`Scene ${sc.id || i + 1} (manim_math) has invalid curveType "${sc.curveType}"`);
+      }
+      if (!Array.isArray(sc.variables) || sc.variables.length === 0) {
+        issues.push(`Scene ${sc.id || i + 1} (manim_math) missing variables`);
+      }
+      if (!Array.isArray(sc.derivationSteps) || sc.derivationSteps.length === 0) {
+        issues.push(`Scene ${sc.id || i + 1} (manim_math) missing derivationSteps`);
+      }
+    }
+
+    if (sc.archetype === 'motion_diagram') {
+      if (!Array.isArray(sc.nodes) || sc.nodes.length < 2) {
+        issues.push(`Scene ${sc.id || i + 1} (motion_diagram) needs >= 2 structured nodes`);
+      }
+      if (!Array.isArray(sc.edges) || sc.edges.length === 0) {
+        issues.push(`Scene ${sc.id || i + 1} (motion_diagram) missing edges`);
       }
     }
   }

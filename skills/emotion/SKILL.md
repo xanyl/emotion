@@ -4,7 +4,7 @@ description: Create 2D animated explainers, character-rigged stories, hand-drawn
 license: MIT
 metadata:
   short-description: Free open-source AI animation, YouTube series & video studio
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # eMotion — Open-Source AI Animation & Video Studio
@@ -39,9 +39,9 @@ Pick the lowest-friction engine that matches the brief and read only the relevan
 
 ## Core Production Workflows
 
-### A. Prompt-to-YouTube & Curated Daily Series (eMotion v2)
+### A. Prompt-to-YouTube & Curated Daily Series (eMotion v3)
 
-Turn even a 2–3 word prompt into a retention-engineered Cinema Scene video, native `9:16` Short, `1280x720` thumbnail, and YouTube SEO metadata:
+Turn even a 2–3 word prompt into a retention-engineered Cinema Scene video (including dedicated `ManimMathScene` and `MotionDiagramScene` components), native `9:16` Short, `1280x720` thumbnail, and YouTube SEO metadata (`pinnedComment` CTA + 3 A/B/C titles):
 
 ```bash
 node bin/emotion.mjs profile                                      # Inspect OS, GPU/VRAM, encoder, safe concurrency & Ollama model
@@ -53,6 +53,9 @@ node bin/emotion.mjs youtube project/manifest.json --out project/ # Builds thumb
 node bin/emotion.mjs series init ./series.json --name "Space Bites" --cast "nova,atlas"
 node bin/emotion.mjs series add ./series.json --prompt "black holes"
 node bin/emotion.mjs daily ./series.json
+
+# Inspect series, outbox videos, hardware telemetry & character rig workbench in browser:
+node bin/emotion.mjs preview --series ./series.json --outbox ./outbox
 ```
 
 See [14-youtube-series-automation.md](references/14-youtube-series-automation.md) for Windows 11 / Linux / macOS scheduler scripts (`scripts/schedule-windows.ps1`, `scripts/schedule-linux.sh`, `scripts/schedule-macos.sh`) and all 10 Cinema Scene archetypes.
@@ -94,4 +97,4 @@ For multi-scene videos (>15s or 3+ distinct scenes), use the `/swarm` pipeline i
 - [11-manim.md](references/11-manim.md) — Manim CE math/vector scenes & FFmpeg muxing
 - [12-rive.md](references/12-rive.md) — `@rive-app/canvas` & `OpenStateMachine` evaluation
 - [13-swarm-workflow.md](references/13-swarm-workflow.md) — `/swarm` coordinator manifest & worker briefs
-- [14-youtube-series-automation.md](references/14-youtube-series-automation.md) — Hardware auto-tuning, `emotion expand`, Cinema Scene Grammar, YouTube Growth Factory & daily series automation
+- [14-youtube-series-automation.md](references/14-youtube-series-automation.md) — Hardware auto-tuning, `emotion expand`, 10 Cinema Scenes, `pinnedComment` SEO, `emotion preview` Studio Dashboard & daily series automation

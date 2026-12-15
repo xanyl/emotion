@@ -1252,11 +1252,29 @@ async function cmdInstallSkill(argv) {
 
 async function cmdPreview(argv) {
   const {flags, positional} = parseFlags(argv);
-  const {createPreviewServer} = await import('./preview_server.mjs');
-  const port = Number(flags.port || 4173);
+  if (flags.help) {
+    console.log(`Usage: emotion preview [dir] [options]
+
+Launch the zero-dependency eMotion Local Studio Dashboard.
+
+Options:
+  --port <number>    Port to bind (default: 4173, use 0 for ephemeral port)
+  --host <address>   Host interface to bind (default: 127.0.0.1)
+  --series <path>    Path to series.json (default: <dir>/series.json)
+  --outbox <dir>     Path to outbox directory (default: <dir>/outbox)
+`);
+    return;
+  }
+  const {startPreviewServer} = await import('./preview_server.mjs');
+  const port = flags.port !== undefined && flags.port !== true ? Number(flags.port) : 4173;
+  const host = flags.host && flags.host !== true ? String(flags.host) : '127.0.0.1';
   const projectDir = positional[0] ? path.resolve(positional[0]) : process.cwd();
-  const {port: boundPort} = await createPreviewServer({port, projectDir}).listen();
-  console.log(`eMotion Previewer running at http://127.0.0.1:${boundPort} (Ctrl+C to stop)`);
+  const seriesPath = flags.series && flags.series !== true ? path.resolve(String(flags.series)) : null;
+  const outboxDir = flags.outbox && flags.outbox !== true ? path.resolve(String(flags.outbox)) : null;
+  const info = await startPreviewServer({port, host, projectDir, seriesPath, outboxDir});
+  console.log(
+    `eMotion Local Studio Dashboard running at ${info.url} (series=${info.seriesPath}, outbox=${info.outboxDir}) (Ctrl+C to stop)`,
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -1501,6 +1519,7 @@ Commands:
   render         Render using remotion | motion-canvas | manim | drawn | rive | hybrid
   run <manifest> End-to-end pipeline: audio/TTS/lip-sync -> render -> FFmpeg mux -> Visual QA gate
   qa             Run Visual QA & contact sheet inspection (packages/qa/src/visual_qa.mjs)
+  preview [dir]  Launch Local Studio Dashboard [--port 4173] [--host 127.0.0.1] [--series path] [--outbox dir]
   install-skill  Install eMotion skill to Codex, Muse AI/Code, Gemini/Antigravity, or Claude Code
 `);
 }

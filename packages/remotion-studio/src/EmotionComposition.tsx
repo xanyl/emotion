@@ -19,6 +19,8 @@ import {
   DataChartScene,
   DialogueStageScene,
   HookKineticScene,
+  ManimMathScene,
+  MotionDiagramScene,
   TimelineFlowScene,
   VsSplitScene,
   type SceneComponentProps,
@@ -417,23 +419,15 @@ export const EmotionComposition: React.FC<EmotionStudioProps> = (props) => {
       case 'code_terminal':
         return <CodeTerminalScene {...sceneProps} />;
       case 'timeline_flow':
-      case 'motion_diagram':
         return <TimelineFlowScene {...sceneProps} />;
+      case 'motion_diagram':
+        return <MotionDiagramScene {...sceneProps} />;
       case 'callout_stat':
         return <CalloutStatScene {...sceneProps} />;
       case 'broll_kenburns':
         return <BrollKenBurnsScene {...sceneProps} />;
       case 'manim_math':
-        return (
-          <DefaultStageScene
-            {...sceneProps}
-            scene={{
-              ...sceneProps.scene,
-              subtitle: sceneProps.scene.formula || sceneProps.scene.subtitle,
-            }}
-            ratioLabel={props.ratio || (isPortrait ? '9:16' : '16:9')}
-          />
-        );
+        return <ManimMathScene {...sceneProps} />;
       case 'default':
       default:
         return (

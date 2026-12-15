@@ -28,6 +28,8 @@ export type SceneArchetype =
   | 'timeline_flow'
   | 'callout_stat'
   | 'broll_kenburns'
+  | 'manim_math'
+  | 'motion_diagram'
   | 'default';
 
 export type SceneTransition = 'cut' | 'zoom_punch' | 'slide_left' | 'flash';
@@ -143,6 +145,43 @@ export type TimelineStepSpec =
       status?: 'done' | 'active' | 'pending' | string;
     };
 
+export type MathCurveType = 'exponential' | 'logarithm' | 'sine' | 'parabola' | 'logistic';
+
+export interface MathVariableSpec {
+  symbol: string;
+  label: string;
+  highlight?: boolean;
+}
+
+export type DerivationStepSpec =
+  | string
+  | {
+      title?: string;
+      label?: string;
+      formula?: string;
+      detail?: string;
+    };
+
+export type AxisLabelsSpec =
+  | {
+      x?: string;
+      y?: string;
+    }
+  | [string, string];
+
+export interface DiagramNodeSpec {
+  id: string;
+  label: string;
+  sublabel?: string;
+  role?: string;
+}
+
+export interface DiagramEdgeSpec {
+  from: string;
+  to: string;
+  label?: string;
+}
+
 export interface SceneBeat {
   id?: string;
   title?: string;
@@ -162,11 +201,19 @@ export interface SceneBeat {
   vsData?: VsDataSpec;
   codeSnippet?: CodeSnippetSpec;
   timelineSteps?: TimelineStepSpec[];
+  steps?: TimelineStepSpec[];
+  bullets?: string[];
   statValue?: string | number;
   statLabel?: string;
   brollImage?: string;
   brollQuery?: string;
   formula?: string;
+  variables?: MathVariableSpec[];
+  derivationSteps?: DerivationStepSpec[];
+  curveType?: MathCurveType | string;
+  axisLabels?: AxisLabelsSpec;
+  nodes?: DiagramNodeSpec[];
+  edges?: DiagramEdgeSpec[];
   badge?: string;
   accentColor?: string;
   engine?: string;

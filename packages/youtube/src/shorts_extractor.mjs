@@ -139,6 +139,7 @@ function scoreClimaxScene(entry, totalScenes) {
   if (sc.archetype === 'callout_stat' || sc.statValue) score += 5;
   if (sc.archetype === 'hook_kinetic') score += 4;
   if (sc.archetype === 'vs_split' || sc.archetype === 'data_chart') score += 3;
+  if (sc.archetype === 'manim_math' || sc.archetype === 'motion_diagram') score += 2.5;
   if (['dramatic', 'surprised', 'excited', 'angry'].includes(String(sc.emotion || '').toLowerCase())) {
     score += 2;
   }

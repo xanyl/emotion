@@ -1,0 +1,612 @@
+{
+  "title": "AI Architecture Ep. 1: How Attention Transformers Actually Work",
+  "subtitle": "Architecture, Parallelism & Signal Flow",
+  "topic": "Attention Transformers",
+  "series": "AI Architecture",
+  "episodeNumber": 1,
+  "ratio": "16:9",
+  "fps": 30,
+  "engine": "remotion",
+  "character": "nova",
+  "speaker": "nova",
+  "emotion": "curious",
+  "durationSeconds": 35.79,
+  "targetLufs": -16,
+  "targetTp": -1.5,
+  "music": {
+    "mood": "curious_pluck",
+    "bpm": 118,
+    "gainDb": -14,
+    "duckDb": -10
+  },
+  "scenes": [
+    {
+      "id": "scene-1-hook",
+      "archetype": "hook_kinetic",
+      "title": "Attention Transformers",
+      "subtitle": "Cold Open · Under the Hood",
+      "badgeLabel": "COLD OPEN",
+      "character": "nova",
+      "speaker": "nova",
+      "emotion": "excited",
+      "text": "Everyone uses attention transformers—yet few\nsee the trick inside.",
+      "transition": "zoom_punch",
+      "sfx": [
+        {
+          "name": "riser",
+          "time": 0,
+          "intensity": 0.85
+        },
+        {
+          "name": "boom_sub",
+          "time": 0.18,
+          "intensity": 0.9
+        }
+      ],
+      "engine": "remotion",
+      "captionLines": [
+        "Everyone uses attention transformers—yet few",
+        "see the trick inside."
+      ],
+      "start": 0,
+      "end": 3.56,
+      "duration": 3.56,
+      "pauseAfter": 0.12
+    },
+    {
+      "id": "scene-2-stat",
+      "archetype": "callout_stat",
+      "title": "The Surprising Number",
+      "subtitle": "Parallel speedup on modern GPUs",
+      "character": "bit",
+      "speaker": "atlas",
+      "emotion": "surprised",
+      "text": "One design shift unlocked hundred-times\nfaster training.",
+      "statValue": "100x",
+      "statLabel": "Parallel speedup on modern GPUs",
+      "transition": "flash",
+      "sfx": [
+        {
+          "name": "boom_sub",
+          "time": 0.05,
+          "intensity": 0.85
+        },
+        {
+          "name": "ui_click",
+          "time": 0.4,
+          "intensity": 0.65
+        }
+      ],
+      "engine": "remotion",
+      "captionLines": [
+        "One design shift unlocked hundred-times",
+        "faster training."
+      ],
+      "start": 3.56,
+      "end": 6.41,
+      "duration": 2.85,
+      "pauseAfter": 0.12
+    },
+    {
+      "id": "scene-3-dialogue",
+      "archetype": "dialogue_stage",
+      "title": "The Core Question",
+      "subtitle": "Curiosity Gap",
+      "character": "nova",
+      "speaker": "nova",
+      "secondaryCharacter": "bit",
+      "secondarySpeaker": "atlas",
+      "emotion": "curious",
+      "text": "Why couldn’t old models scale? They read one\ntoken at a time!",
+      "transition": "slide_left",
+      "sfx": [
+        {
+          "name": "swoosh_hit",
+          "time": 0,
+          "intensity": 0.75
+        }
+      ],
+      "engine": "remotion",
+      "captionLines": [
+        "Why couldn’t old models scale? They read one",
+        "token at a time!"
+      ],
+      "start": 6.41,
+      "end": 10.41,
+      "duration": 4,
+      "pauseAfter": 0.12
+    },
+    {
+      "id": "scene-4-broll",
+      "archetype": "broll_kenburns",
+      "title": "Zooming In",
+      "subtitle": "Attention Transformers",
+      "character": "chalk",
+      "speaker": "sage",
+      "emotion": "warm",
+      "text": "Sequential loops choked GPUs—until matrix\nmath broke free.",
+      "brollQuery": "server cluster circuit board macro",
+      "transition": "cut",
+      "sfx": [
+        {
+          "name": "whoosh",
+          "time": 0,
+          "intensity": 0.7
+        }
+      ],
+      "engine": "remotion",
+      "captionLines": [
+        "Sequential loops choked GPUs—until matrix",
+        "math broke free."
+      ],
+      "start": 10.41,
+      "end": 13.62,
+      "duration": 3.21,
+      "pauseAfter": 0.12
+    },
+    {
+      "id": "scene-5-vs",
+      "archetype": "vs_split",
+      "title": "Myth vs Reality",
+      "subtitle": "Mental Model Shift",
+      "character": "nova",
+      "speaker": "atlas",
+      "emotion": "skeptical",
+      "text": "Instead of reading word by word, attention\nlinks ideas at once.",
+      "vsData": {
+        "leftLabel": "Sequential Loops",
+        "leftPoints": [
+          "Step-by-step bottleneck",
+          "Fading long memory"
+        ],
+        "rightLabel": "Parallel Matrix Ops",
+        "rightPoints": [
+          "All tokens at once",
+          "Direct context links"
+        ],
+        "winner": "right"
+      },
+      "transition": "slide_left",
+      "sfx": [
+        {
+          "name": "swoosh_hit",
+          "time": 0,
+          "intensity": 0.8
+        }
+      ],
+      "engine": "remotion",
+      "captionLines": [
+        "Instead of reading word by word, attention",
+        "links ideas at once."
+      ],
+      "start": 13.62,
+      "end": 17.62,
+      "duration": 4,
+      "pauseAfter": 0.12
+    },
+    {
+      "id": "scene-6-chart",
+      "archetype": "data_chart",
+      "title": "Effective Context Throughput (Relative)",
+      "subtitle": "Data Breakdown",
+      "character": "bit",
+      "speaker": "sage",
+      "emotion": "thinking",
+      "text": "Throughput jumps when every pair computes in\none matrix pass.",
+      "chartData": {
+        "type": "bar",
+        "title": "Effective Context Throughput (Relative)",
+        "unit": "x",
+        "points": [
+          {
+            "label": "Legacy RNN",
+            "value": 12
+          },
+          {
+            "label": "CNN Seq",
+            "value": 38
+          },
+          {
+            "label": "Parallel Core",
+            "value": 96,
+            "highlight": true
+          }
+        ]
+      },
+      "transition": "zoom_punch",
+      "sfx": [
+        {
+          "name": "pop",
+          "time": 0.1,
+          "intensity": 0.7
+        },
+        {
+          "name": "ui_click",
+          "time": 0.45,
+          "intensity": 0.6
+        }
+      ],
+      "engine": "remotion",
+      "captionLines": [
+        "Throughput jumps when every pair computes in",
+        "one matrix pass."
+      ],
+      "start": 17.62,
+      "end": 21.54,
+      "duration": 3.92,
+      "pauseAfter": 0.12
+    },
+    {
+      "id": "scene-7-code",
+      "archetype": "code_terminal",
+      "title": "In 3 Lines of Logic",
+      "subtitle": "core_kernel.py",
+      "character": "bit",
+      "speaker": "spark",
+      "emotion": "excited",
+      "text": "Three matrix lines route context from any\ntoken to another.",
+      "codeSnippet": {
+        "language": "python",
+        "filename": "core_kernel.py",
+        "lines": [
+          "scores = (Q @ K.T) / math.sqrt(d_k)",
+          "weights = softmax(scores, axis=-1)",
+          "output = weights @ V"
+        ]
+      },
+      "transition": "cut",
+      "sfx": [
+        {
+          "name": "type_tick",
+          "time": 0.1,
+          "intensity": 0.75
+        },
+        {
+          "name": "type_tick",
+          "time": 0.55,
+          "intensity": 0.7
+        },
+        {
+          "name": "type_tick",
+          "time": 1,
+          "intensity": 0.7
+        }
+      ],
+      "engine": "remotion",
+      "captionLines": [
+        "Three matrix lines route context from any",
+        "token to another."
+      ],
+      "start": 21.54,
+      "end": 25.46,
+      "duration": 3.92,
+      "pauseAfter": 0.12
+    },
+    {
+      "id": "scene-8-math",
+      "archetype": "manim_math",
+      "title": "Scaled Dot-Product Attention",
+      "subtitle": "Softmax Routing & Gradient Stability",
+      "formula": "Attention(Q,K,V) = softmax(QKᵀ / √d_k) V",
+      "curveType": "logistic",
+      "axisLabels": {
+        "x": "Dot Score (QKᵀ / √d_k)",
+        "y": "Softmax Weight"
+      },
+      "variables": [
+        {
+          "symbol": "Q",
+          "label": "Query token vector",
+          "highlight": false
+        },
+        {
+          "symbol": "K",
+          "label": "Key context matrix",
+          "highlight": false
+        },
+        {
+          "symbol": "V",
+          "label": "Value feature payload",
+          "highlight": false
+        },
+        {
+          "symbol": "d_k",
+          "label": "Scaling head dimension",
+          "highlight": true
+        }
+      ],
+      "derivationSteps": [
+        "Score every Query–Key pair in one matrix multiply",
+        "Divide by √d_k so softmax gradients stay sharp",
+        "Blend Value vectors using normalized probabilities"
+      ],
+      "manimScene": "EmotionShowcaseScene",
+      "character": "chalk",
+      "speaker": "sage",
+      "emotion": "dramatic",
+      "text": "Scale by root-d to steady gradients, then\nweight values.",
+      "transition": "flash",
+      "sfx": [
+        {
+          "name": "chalk",
+          "time": 0.05,
+          "intensity": 0.72
+        },
+        {
+          "name": "bell",
+          "time": 0.65,
+          "intensity": 0.6
+        }
+      ],
+      "engine": "remotion",
+      "captionLines": [
+        "Scale by root-d to steady gradients, then",
+        "weight values."
+      ],
+      "start": 25.46,
+      "end": 29.02,
+      "duration": 3.56,
+      "pauseAfter": 0.12
+    },
+    {
+      "id": "scene-9-timeline",
+      "archetype": "timeline_flow",
+      "title": "How It Unfolds",
+      "subtitle": "3-Step Mechanism",
+      "character": "nova",
+      "speaker": "nova",
+      "emotion": "curious",
+      "text": "Embed tokens, score context weights, and\npredict next.",
+      "timelineSteps": [
+        {
+          "step": "01",
+          "title": "Tokenize & Embed",
+          "detail": "Map text into vectors"
+        },
+        {
+          "step": "02",
+          "title": "Route Signal",
+          "detail": "Score pairwise context"
+        },
+        {
+          "step": "03",
+          "title": "Project Next",
+          "detail": "Sample top probability"
+        }
+      ],
+      "transition": "slide_left",
+      "sfx": [
+        {
+          "name": "swoosh_hit",
+          "time": 0,
+          "intensity": 0.72
+        },
+        {
+          "name": "pop",
+          "time": 0.5,
+          "intensity": 0.65
+        }
+      ],
+      "engine": "remotion",
+      "captionLines": [
+        "Embed tokens, score context weights, and",
+        "predict next."
+      ],
+      "start": 29.02,
+      "end": 32.23,
+      "duration": 3.21,
+      "pauseAfter": 0.12
+    },
+    {
+      "id": "scene-10-payoff",
+      "archetype": "motion_diagram",
+      "title": "Transformer Routing Architecture",
+      "subtitle": "4-Node Parallel Attention Graph",
+      "character": "nova",
+      "speaker": "nova",
+      "emotion": "happy",
+      "text": "That matrix trick now powers code, vision,\nand reasoning.",
+      "nodes": [
+        {
+          "id": "embed",
+          "label": "Token Embed",
+          "sublabel": "Vectors + position",
+          "role": "input"
+        },
+        {
+          "id": "qkv",
+          "label": "Q / K / V Split",
+          "sublabel": "Linear projections",
+          "role": "process"
+        },
+        {
+          "id": "attn",
+          "label": "Scaled Softmax",
+          "sublabel": "All-to-all weights",
+          "role": "core"
+        },
+        {
+          "id": "logits",
+          "label": "Next Logits",
+          "sublabel": "Sample top token",
+          "role": "output"
+        }
+      ],
+      "edges": [
+        {
+          "from": "embed",
+          "to": "qkv",
+          "label": "projects"
+        },
+        {
+          "from": "qkv",
+          "to": "attn",
+          "label": "QKᵀ / √d_k"
+        },
+        {
+          "from": "attn",
+          "to": "logits",
+          "label": "routes V"
+        },
+        {
+          "from": "logits",
+          "to": "embed",
+          "label": "autoregress"
+        }
+      ],
+      "timelineSteps": [
+        {
+          "step": "01",
+          "title": "Tokenize & Embed",
+          "detail": "Map text into vectors"
+        },
+        {
+          "step": "02",
+          "title": "Route Signal",
+          "detail": "Score pairwise context"
+        },
+        {
+          "step": "03",
+          "title": "Project Next",
+          "detail": "Sample top probability"
+        }
+      ],
+      "transition": "zoom_punch",
+      "sfx": [
+        {
+          "name": "sparkle",
+          "time": 0.1,
+          "intensity": 0.8
+        },
+        {
+          "name": "chime",
+          "time": 0.5,
+          "intensity": 0.75
+        }
+      ],
+      "engine": "remotion",
+      "captionLines": [
+        "That matrix trick now powers code, vision,",
+        "and reasoning."
+      ],
+      "start": 32.23,
+      "end": 35.79,
+      "duration": 3.56,
+      "pauseAfter": 0.12
+    }
+  ],
+  "shortRange": {
+    "start": 0,
+    "end": 25.46,
+    "duration": 25.46,
+    "hookSceneId": "scene-1-hook",
+    "sceneIds": [
+      "scene-1-hook",
+      "scene-2-stat",
+      "scene-3-dialogue",
+      "scene-4-broll",
+      "scene-5-vs",
+      "scene-6-chart",
+      "scene-7-code"
+    ]
+  },
+  "youtube": {
+    "titles": [
+      "How Attention Transformers Replaced Sequential Loops",
+      "The Matrix Trick Powering Attention Transformers",
+      "Inside Attention Transformers: Why GPUs Love It"
+    ],
+    "description": "AI Architecture Ep. 1: How Attention Transformers Actually Work\n\nChapters:\n00:00 Attention Transformers\n00:03 The Surprising Number\n00:06 The Core Question\n00:10 Zooming In\n00:13 Myth vs Reality\n00:17 Effective Context Throughput (Relative)\n00:21 In 3 Lines of Logic\n00:25 Scaled Dot-Product Attention\n00:29 How It Unfolds\n00:32 Transformer Routing Architecture",
+    "tags": [
+      "attention transformers",
+      "ai",
+      "transformers",
+      "machine learning",
+      "architecture"
+    ],
+    "pinnedCommentHook": "Which part of attention transformers surprised you most—parallelism or attention routing?",
+    "chapters": [
+      {
+        "time": "00:00",
+        "seconds": 0,
+        "title": "Attention Transformers"
+      },
+      {
+        "time": "00:03",
+        "seconds": 3.56,
+        "title": "The Surprising Number"
+      },
+      {
+        "time": "00:06",
+        "seconds": 6.41,
+        "title": "The Core Question"
+      },
+      {
+        "time": "00:10",
+        "seconds": 10.41,
+        "title": "Zooming In"
+      },
+      {
+        "time": "00:13",
+        "seconds": 13.62,
+        "title": "Myth vs Reality"
+      },
+      {
+        "time": "00:17",
+        "seconds": 17.62,
+        "title": "Effective Context Throughput (Relative)"
+      },
+      {
+        "time": "00:21",
+        "seconds": 21.54,
+        "title": "In 3 Lines of Logic"
+      },
+      {
+        "time": "00:25",
+        "seconds": 25.46,
+        "title": "Scaled Dot-Product Attention"
+      },
+      {
+        "time": "00:29",
+        "seconds": 29.02,
+        "title": "How It Unfolds"
+      },
+      {
+        "time": "00:32",
+        "seconds": 32.23,
+        "title": "Transformer Routing Architecture"
+      }
+    ]
+  },
+  "retentionReport": {
+    "passed": true,
+    "score": 100,
+    "coldOpenDuration": 3.56,
+    "beatCount": 10,
+    "avgBeatDuration": 3.58,
+    "maxCaptionLineLength": 44,
+    "archetypesUsed": [
+      "hook_kinetic",
+      "callout_stat",
+      "dialogue_stage",
+      "broll_kenburns",
+      "vs_split",
+      "data_chart",
+      "code_terminal",
+      "manim_math",
+      "timeline_flow",
+      "motion_diagram"
+    ],
+    "issues": [],
+    "warnings": []
+  },
+  "meta": {
+    "generator": "@emotion-studio/director",
+    "providerUsed": "heuristic",
+    "modelUsed": "deterministic-v3",
+    "hardwareOptimized": true,
+    "recommendedOllamaModel": "qwen2.5:14b"
+  },
+  "seriesName": "AI Architecture",
+  "visualStyle": "cinema-dark"
+}

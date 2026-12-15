@@ -4,6 +4,8 @@ export {CodeTerminalScene} from './CodeTerminalScene';
 export {DataChartScene} from './DataChartScene';
 export {DialogueStageScene} from './DialogueStageScene';
 export {HookKineticScene} from './HookKineticScene';
+export {ManimMathScene} from './ManimMathScene';
+export {MotionDiagramScene} from './MotionDiagramScene';
 export {TimelineFlowScene} from './TimelineFlowScene';
 export {VsSplitScene} from './VsSplitScene';
 export type {SceneComponentProps} from './sceneTypes';

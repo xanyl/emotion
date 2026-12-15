@@ -1,6 +1,6 @@
 # 01 — Remotion Agent Skills (`packages/remotion-studio`)
 
-Use the **`remotion`** engine (or **`hybrid`** with Remotion as final compositor) for React/TypeScript compositions, Cinema Scene Grammar (8 dedicated React scene components + hybrid Manim/Motion Canvas slots), word-by-word highlight captions, procedural `@remotion/lottie` badges, SVG character lip-sync, and multi-scene assembly.
+Use the **`remotion`** engine (or **`hybrid`** with Remotion as final compositor) for React/TypeScript compositions, Cinema Scene Grammar (10 dedicated React scene components + hybrid Manim/Motion Canvas slots), word-by-word highlight captions, procedural `@remotion/lottie` badges, SVG character lip-sync, and multi-scene assembly.
 
 ## Free & Open-Source Stack
 
@@ -28,6 +28,8 @@ Use the **`remotion`** engine (or **`hybrid`** with Remotion as final compositor
 - `timeline_flow` -> `TimelineFlowScene.tsx` (horizontal/vertical `timelineSteps` nodes connected by a traveling gradient progress beam)
 - `callout_stat` -> `CalloutStatScene.tsx` (giant animated count-up `statValue` + `statLabel` + `@remotion/lottie` pulse badge)
 - `broll_kenburns` -> `BrollKenBurnsScene.tsx` (smooth Ken Burns zoom/pan over `brollImage` or rich procedural SVG backdrop + spotlight vignette)
+- `manim_math` -> `ManimMathScene.tsx` (animated mathematical curve plotter & derivation card from `formula`, `curveType` (`exponential | logarithm | sine | parabola | logistic`), `variables` (`[{ symbol, label, highlight }]`), `derivationSteps`, and `axisLabels`)
+- `motion_diagram` -> `MotionDiagramScene.tsx` (animated Bezier node-graph DAG with active spotlight, directional edge pulses, and feedback arcs from `nodes` (`[{ id, label, sublabel, role }]`) and `edges` (`[{ from, to, label }]`), with fallback to `steps` / `timelineSteps` / `bullets`)
 
 ## Word-Highlight Captions, Lip-Sync & Lottie
 

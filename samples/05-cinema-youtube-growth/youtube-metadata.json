@@ -1,0 +1,111 @@
+{
+  "generatedAt": "2026-12-15T16:04:26.725Z",
+  "topic": "AI Architecture Ep. 1: How Attention Transformers Actually Work",
+  "seriesName": "AI Architecture",
+  "episodeNumber": 1,
+  "seriesLink": "AI Architecture — Episode 01 (https://youtube.com/@emotionstudio/playlists)",
+  "titles": [
+    {
+      "variant": "A",
+      "angle": "Curiosity Gap",
+      "title": "How Attention Transformers Replaced Sequential Loops"
+    },
+    {
+      "variant": "B",
+      "angle": "Direct Value",
+      "title": "The Matrix Trick Powering Attention Transformers"
+    },
+    {
+      "variant": "C",
+      "angle": "Series Hook (AI Architecture)",
+      "title": "Inside Attention Transformers: Why GPUs Love It"
+    }
+  ],
+  "recommendedTitle": "How Attention Transformers Replaced Sequential Loops",
+  "thumbnailHook": "Attention Transformers",
+  "description": "AI Architecture Ep. 1: How Attention Transformers Actually Work\n\nChapters:\n00:00 Attention Transformers\n00:03 The Surprising Number\n00:06 The Core Question\n00:10 Zooming In\n00:13 Myth vs Reality\n00:17 Effective Context Throughput (Relative)\n00:21 In 3 Lines of Logic\n00:25 Scaled Dot-Product Attention\n00:29 How It Unfolds\n00:32 Transformer Routing Architecture\n\nSeries: AI Architecture — Episode 01 (https://youtube.com/@emotionstudio/playlists)\n\n#attentiontransformers #ai #transformers #machinelearning #architecture #aiarchitectureep1howattentiontransformersactuallywork",
+  "chapters": [
+    {
+      "time": "00:00",
+      "seconds": 0,
+      "title": "Attention Transformers"
+    },
+    {
+      "time": "00:04",
+      "seconds": 4,
+      "title": "The Surprising Number"
+    },
+    {
+      "time": "00:06",
+      "seconds": 6,
+      "title": "The Core Question"
+    },
+    {
+      "time": "00:10",
+      "seconds": 10,
+      "title": "Zooming In"
+    },
+    {
+      "time": "00:14",
+      "seconds": 14,
+      "title": "Myth vs Reality"
+    },
+    {
+      "time": "00:18",
+      "seconds": 18,
+      "title": "Effective Context Throughput (Relative)"
+    },
+    {
+      "time": "00:22",
+      "seconds": 22,
+      "title": "In 3 Lines of Logic"
+    },
+    {
+      "time": "00:25",
+      "seconds": 25,
+      "title": "Scaled Dot-Product Attention"
+    },
+    {
+      "time": "00:29",
+      "seconds": 29,
+      "title": "How It Unfolds"
+    },
+    {
+      "time": "00:32",
+      "seconds": 32,
+      "title": "Transformer Routing Architecture"
+    }
+  ],
+  "tags": [
+    "attention transformers",
+    "ai",
+    "transformers",
+    "machine learning",
+    "architecture",
+    "ai architecture ep. 1: how attention transformers actually work",
+    "attention",
+    "actually",
+    "work",
+    "parallelism",
+    "signal",
+    "flow",
+    "surprising",
+    "number",
+    "core",
+    "explainer"
+  ],
+  "hashtags": [
+    "#attentiontransformers",
+    "#ai",
+    "#transformers",
+    "#machinelearning",
+    "#architecture",
+    "#aiarchitectureep1howattentiontransformersactuallywork"
+  ],
+  "pinnedComment": "Which part of attention transformers surprised you most—parallelism or attention routing? Watch the full AI Architecture series playlist here: https://youtube.com/@emotionstudio/playlists",
+  "shortsPitch": {
+    "hook": "Everyone uses attention transformers—yet few\nsee the trick inside.",
+    "climax": "100x Parallel speedup on modern GPUs — The Surprising Number",
+    "pitch": "Native 9:16 cut (AI Architecture vertical cut): lead with \"Everyone uses attention transformers—yet few\nsee the trick inside.\" in the first 3s, then slam straight into \"100x Parallel speedup on modern GPUs — The Surprising Number\" #Shorts"
+  }
+}

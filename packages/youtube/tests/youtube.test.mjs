@@ -52,8 +52,25 @@ test('thumbnail.mjs generates 1280x720 high-CTR PNG with CharacterRig2D & hook t
     assert.equal(dims.height, 720);
     assert.ok(buf.length > 20_000, 'Thumbnail PNG should contain rich visual content');
     assert.equal(res.episodeLabel, 'EP 03 · ORBITAL LAB');
+    assert.equal(res.version, 3);
+    assert.equal(res.formatPill, '8S · 2 BEATS');
     assert.ok(res.hookText.split(/\s+/).length <= 4);
     assert.equal(buildThumbnailHook('How the James Webb Telescope Sees Back in Time'), 'JAMES WEBB TELESCOPE SEES');
+
+    // Explicit formatPill & showFormatPill:false
+    const customPillRes = await generateThumbnail({
+      manifest,
+      formatPill: '45s Deep Dive',
+      outPath: path.join(tmpDir, 'thumbnail-custom-pill.png'),
+    });
+    assert.equal(customPillRes.formatPill, '45S DEEP DIVE');
+
+    const noPillRes = await generateThumbnail({
+      manifest,
+      showFormatPill: false,
+      outPath: path.join(tmpDir, 'thumbnail-no-pill.png'),
+    });
+    assert.equal(noPillRes.formatPill, '');
 
     // Badge text must trim on word boundary without trailing stop words or mid-word truncation
     const longBadgeRes = await generateThumbnail({
@@ -103,26 +120,58 @@ test('metadata.mjs writes youtube-metadata.json and youtube-metadata.md with A/B
     assert.equal(parsed.chapters[0].time, '00:00');
     assert.equal(parsed.chapters.length, 3);
     assert.ok(parsed.tags.length >= 5);
-    assert.ok(parsed.pinnedComment.length > 10);
+    assert.ok(parsed.hashtags.length >= 1 && parsed.hashtags.length <= 15);
+    assert.ok(parsed.pinnedComment.includes('?'), 'pinnedComment should contain a question CTA');
+    assert.ok(parsed.pinnedComment.includes('Orbital Lab'), 'pinnedComment should include series hook');
+    assert.ok(parsed.pinnedComment.includes('https://youtube.com/playlist?list=PL123'), 'pinnedComment should include playlist hook');
+    assert.ok(parsed.shortsPitch?.pitch?.includes('#Shorts'));
     assert.ok(parsed.description.includes('00:00'));
     assert.ok(parsed.seriesLink.includes('Orbital Lab'));
 
     const md = await fsp.readFile(res.mdPath, 'utf8');
     assert.ok(md.includes('## A/B/C Title Options'));
-    assert.ok(md.includes('## Pinned Comment Hook'));
+    assert.ok(md.includes('## Pinned Comment CTA'));
+    assert.ok(md.includes('## Shorts Pitch'));
 
-    // Should NOT duplicate Chapters: when manifest.youtube.description already contains Chapters:
-    const dedupRes = await generateYoutubeMetadata({
+    // Strict deduplication across reruns: feeding generated metadata back must be idempotent
+    const rerunRes = await generateYoutubeMetadata({
       manifest: {
         ...manifest,
         youtube: {
-          description: 'Rocket staging intro.\n\nChapters:\n00:00 The Tank Trap\n00:04 The Rocket Equation',
+          description: parsed.description,
+          pinnedComment: parsed.pinnedComment,
+          tags: [...parsed.tags, '#Rockets', 'ROCKETS'],
         },
       },
-      outDir: path.join(tmpDir, 'dedup'),
+      series: {seriesName: 'Orbital Lab', episodeNumber: 3, youtubePlaylistUrl: 'https://youtube.com/playlist?list=PL123'},
+      outDir: path.join(tmpDir, 'rerun'),
     });
-    const chapterMatches = dedupRes.metadata.description.match(/Chapters:/gi) || [];
-    assert.equal(chapterMatches.length, 1);
+    assert.equal((rerunRes.metadata.description.match(/Chapters:/gi) || []).length, 1);
+    assert.equal((rerunRes.metadata.description.match(/Key beats in this episode:/gi) || []).length, 1);
+    assert.equal((rerunRes.metadata.description.match(/Series:/gi) || []).length, 1);
+    assert.equal(
+      (rerunRes.metadata.pinnedComment.match(/youtube\.com\/playlist\?list=PL123/gi) || []).length,
+      1,
+      'playlist URL must not duplicate on rerun',
+    );
+    assert.equal(rerunRes.metadata.description, parsed.description);
+
+    // Hashtag hygiene: cap <= 15 unique hashtags even with >20 input hashtags & duplicates
+    const manyHashtags = Array.from({length: 22}, (_, i) => `#Topic${i + 1}`).concat(['#topic1', '#TOPIC2']);
+    const capRes = await generateYoutubeMetadata({
+      manifest: {
+        ...manifest,
+        youtube: {
+          description: `Deep dive.\n\n${manyHashtags.join(' ')}`,
+          hashtags: manyHashtags,
+        },
+      },
+      outDir: path.join(tmpDir, 'cap'),
+    });
+    const descHashtags = capRes.metadata.description.match(/#[A-Za-z0-9_]+/g) || [];
+    assert.ok(descHashtags.length <= 15, `Expected <= 15 hashtags in description, got ${descHashtags.length}`);
+    assert.ok(capRes.metadata.hashtags.length <= 15);
+    assert.equal(new Set(descHashtags.map((h) => h.toLowerCase())).size, descHashtags.length);
   } finally {
     await fsp.rm(tmpDir, {recursive: true, force: true});
   }
